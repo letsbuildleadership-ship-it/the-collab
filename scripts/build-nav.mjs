@@ -15,6 +15,7 @@ export const MENU = [
   { label: 'The Co.LLab™', id: 'nav-menu-about', cls: 'nav-more nav-group', items: [
     'The enterprise',
     ['about', 'About The Co.LLab™'],
+    ['enterprise-architecture', 'The Co.LLab™ Strategic Enterprise Architecture', 'Strategic Enterprise Architecture'],
     ['glossary', 'The Co.LLab™ Glossary'],
     ['careers', 'Careers'],
     'The Co.LLab+™',
