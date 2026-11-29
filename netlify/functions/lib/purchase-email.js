@@ -70,6 +70,13 @@ function buildPurchaseEmail(record, session) {
       if (e.engagement && e.engagement.label) lines.push(`Included session: ${e.engagement.label}. We'll be in touch to schedule it.`);
       if (!e.lifetime) lines.push('About 30 days before your term ends, your account will show your options to continue any membership at its regular price.');
       sections.push({ title: e.tier_label ? `${e.tier_label} Partnership` : e.name, lines });
+    } else if (e.kind === 'enterprise') {
+      const en = record.enterprise || {};
+      sections.push({ title: `The Co.LLab™ Enterprise · ${e.tier_label}`, lines: [
+        `Your Enterprise Leadership Infrastructure™ tools are in your portal now, yours to keep.`,
+        `Your team's access runs ${e.term_months >= 1200 ? 'for the life of the enterprise' : `through ${en.expiresAt ? longDate(en.expiresAt) : 'the end of your term'}`}. Add your people from the Enterprise panel in your portal.`,
+        'A separate email with your first steps and kickoff booking link is on its way.',
+      ] });
     } else if (e.kind === 'membership') {
       sections.push({
         title: e.name,

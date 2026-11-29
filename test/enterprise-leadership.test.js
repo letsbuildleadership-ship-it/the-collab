@@ -56,9 +56,10 @@ test('individual membership is not enterprise use; The Co.LLab™ owns the IP; E
 
 test('Enterprise tiers are templated on Partnership: four ranked tiers at the same prices, each keeping the one below', () => {
   assert.deepEqual(eli.engagements.map((e) => e.rank), [1, 2, 3, 4]);
-  assert.deepEqual(eli.engagements.map((e) => e.price_display), pricing.partnerships.map((t) => t.price_display));
+  assert.deepEqual(pricing.enterprise_tiers.map((t) => t.price_display), pricing.partnerships.map((t) => t.price_display));
+  assert.deepEqual(pricing.enterprise_tiers.map((t) => t.rank), [1, 2, 3, 4]);
   eli.engagements.slice(1).forEach((e, i) => assert.ok(e.includes[0] === `Everything in ${eli.engagements[i].name}`, e.key));
-  for (const e of eli.engagements) assert.match(e.payment_link, /^https:\/\/buy\.stripe\.com\//);
+  for (const t of pricing.enterprise_tiers) assert.match(t.payment_link, /^https:\/\/buy\.stripe\.com\//);
 });
 
 test('tool prices follow their type: implementation tools $100, assessments $200, continuity plans $300', () => {

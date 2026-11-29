@@ -11,6 +11,9 @@
   schedule = "0 14 * * 1"
 
 # Daily: emails members a 30, 90 or 365-day check-in on a quest commitment when one comes due (15:20 UTC).
+[functions."enterprise-steps"]
+  schedule = "40 15 * * *"
+
 [functions."checkin-reminders"]
   schedule = "20 15 * * *"
 

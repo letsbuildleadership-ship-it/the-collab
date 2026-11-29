@@ -1329,10 +1329,6 @@
       ],
       "key": "enterprise-assessment",
       "rank": 1,
-      "price_display": "$5,000",
-      "people": "Up to 10 people",
-      "term": "12 months",
-      "payment_link": "https://buy.stripe.com/3cI8wO82ObkheW7dhc9ws1R",
       "phases": "Phase I"
     },
     {
@@ -1352,10 +1348,6 @@
       ],
       "key": "enterprise-development",
       "rank": 2,
-      "price_display": "$10,000",
-      "people": "Up to 25 people",
-      "term": "24 months",
-      "payment_link": "https://buy.stripe.com/00wfZgfvggEBbJV6SO9ws1Q",
       "phases": "Phases I–II"
     },
     {
@@ -1374,10 +1366,6 @@
       ],
       "key": "enterprise-leadership-team",
       "rank": 3,
-      "price_display": "$25,000",
-      "people": "Up to 50 people",
-      "term": "36 months",
-      "payment_link": "https://buy.stripe.com/8x214mfvgcoleW7cd89ws1O",
       "phases": "Phases I–III"
     },
     {
@@ -1397,10 +1385,6 @@
       ],
       "key": "enterprise-preservation",
       "rank": 4,
-      "price_display": "$50,000",
-      "people": "Organization-wide",
-      "term": "Life of the enterprise",
-      "payment_link": "https://buy.stripe.com/8x214m96Sdsp3dp2Cy9ws1P",
       "phases": "Phases I–IV"
     }
   ],
