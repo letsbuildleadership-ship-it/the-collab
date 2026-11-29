@@ -155,6 +155,15 @@ async function buildQuestPdf({ quest, record, result }) {
     para(result.outcome.nextMove);
   }
 
+  // The .LLab Enterprise Systems Library™: IP matched to the phase with the most to build (system analysis).
+  if ((result.outcome.recommendedIp || []).length) {
+    heading('The .LLab IP that builds on what you found');
+    result.outcome.recommendedIp.forEach((it) => {
+      para(`${it.name}${it.price ? ` (${it.price})` : ''}`, { f: bold, size: 10, gap: 1 });
+      para(it.reason, { indent: 12, size: 9.5, color: MUTED, gap: 6 });
+    });
+  }
+
   footer();
   return Buffer.from(await pdf.save());
 }

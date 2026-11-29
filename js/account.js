@@ -939,25 +939,37 @@
     const toolsList = $('free-tools-list');
     toolsList.innerHTML = '';
     const toolCount = (data.freeTools || []).length + (data.openQuests || []).length;
-    if ((data.openQuests || []).length) {
+    // Open quests in two groups: The .LLab Enterprise Systems Library™ (established methods inside The IV Phases™), then the rest.
+    const openGroups = [
+      ['The .LLab Enterprise Systems Library™ · free to start', (data.openQuests || []).filter((q) => q.library), 'enterprise-systems-library.html'],
+      ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library), null],
+    ];
+    openGroups.forEach(([title, list, more]) => {
+      if (!list.length) return;
       const h = document.createElement('h4');
       h.className = 'tool-phase';
-      h.textContent = 'Open quests, free for every member';
+      h.textContent = title;
       const grid = document.createElement('div');
       grid.className = 'grid grid-3';
-      data.openQuests.forEach((oq) => {
+      list.forEach((oq) => {
         const qs = (data.quests || {})[oq.key];
         const label = qs && qs.status === 'done' ? 'View my report' : qs ? 'Continue quest' : 'Start quest';
         const card = itemCard({ name: esc(oq.name), actionsHtml: `<a class="pill pill--solid" href="quest.html?key=${encodeURIComponent(oq.key)}">${label} <span class="arrow">→</span></a>` });
         const desc = document.createElement('p');
         desc.className = 'item-desc';
-        desc.textContent = oq.description;
+        desc.textContent = oq.library ? `${oq.phase}. Applies ${(oq.methods || []).join(', ')}.` : oq.description;
         card.insertBefore(desc, card.querySelector('.item-actions'));
         grid.appendChild(card);
       });
       toolsList.appendChild(h);
+      if (more) {
+        const p = document.createElement('p');
+        p.className = 'item-desc';
+        p.innerHTML = `Each tool's purpose, method, criteria and outputs, and how your answers inform the analysis: <a href="${more}" style="text-decoration:underline;">the library page</a>. Membership runs the full Infrastructure Analysis™ and matches .LLab™ IP to your weakest phase.`;
+        toolsList.appendChild(p);
+      }
       toolsList.appendChild(grid);
-    }
+    });
     PHASE_ORDER.forEach((phase) => {
       const tools = freeByPhase.get(phase) || [];
       if (!tools.length) return;

@@ -6,6 +6,7 @@ const fs = require('fs');
 const { analyze, phaseIndexOfText, phaseIndexOfQuest, PHASES } = require('./quest-analysis');
 const path = require('path');
 const phaseOverlay = require('../../../content/quest-phases.json').quests;
+const pricing = require('./pricing');
 
 // content/quests ships via netlify.toml `included_files`; where it lands differs between
 // the repo (lib/ is three levels deep) and the bundled function (one file in netlify/functions),
@@ -81,8 +82,35 @@ const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const lowerFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
 
 function publicQuest(q) {
-  const { key, title, phase, archetype, intro, nodes, closing, upsell, minAnswered, scaleHint, extend, shortPath, guide, editionOf: edition, direction } = q;
-  return { key, title, phase, archetype, intro, nodes, closing, omni: OMNI, upsell, minAnswered, scaleHint, extend: extend || [], shortPath: shortPath || null, guide: guide || null, editionOf: edition || null, direction: direction || null };
+  const { key, title, phase, archetype, intro, nodes, closing, upsell, minAnswered, scaleHint, extend, shortPath, guide, editionOf: edition, direction, methods, library } = q;
+  return { key, title, phase, archetype, intro, nodes, closing, omni: OMNI, upsell, minAnswered, scaleHint, extend: extend || [], shortPath: shortPath || null, guide: guide || null, editionOf: edition || null, direction: direction || null, methods: methods || [], library: Boolean(library), related: relatedIp(q) };
+}
+
+// The .LLab Enterprise Systems Library™ (content/enterprise-library.json): each library quest names the
+// .LLab™ products that build on it. They come from the pricing registry (name, phase, price) and link to
+// the product's Look inside preview; nothing is sold from here.
+const ROMAN = ['I', 'II', 'III', 'IV'];
+function relatedIp(q) {
+  return (q.related || []).map((k) => pricing.entryForKey(k)).filter(Boolean).map((e) => ({
+    key: e.key, name: e.name, phase: e.phase, price: e.price_display || null, phaseIndex: phaseIndexOfQuest({ phase: e.phase }), href: `all-products.html#ip-${e.key}`,
+  }));
+}
+
+/** Related IP ordered by the member's own phase readiness on this quest: the phase with the most to build first. */
+function recommendIp(q, phaseMap) {
+  const items = relatedIp(q);
+  if (!items.length) return [];
+  const rank = (i) => { const p = (phaseMap || [])[i]; const r = p ? readinessOf(p) : null; return { p, r: r === null ? 101 : r }; };
+  return items
+    .map((it, order) => ({ it, order, ...rank(it.phaseIndex) }))
+    .sort((a, b) => a.r - b.r || a.order - b.order)
+    .slice(0, 3)
+    .map(({ it, p, r }) => ({
+      ...it,
+      reason: r <= 100
+        ? `Phase ${ROMAN[it.phaseIndex]} · ${PHASES[it.phaseIndex]}: ${p.strengths} working and ${p.gaps} to build in your answers. ${it.name} is the .LLab™ IP for this phase.`
+        : `Builds on this assessment in Phase ${ROMAN[it.phaseIndex]} · ${PHASES[it.phaseIndex]}.`,
+    }));
 }
 
 /** The steps a member works on the chosen path: the short path on a long quest, or every step. */
@@ -166,6 +194,7 @@ function outcomeFor(q, answers, p) {
     commitment: answers[q.closing.id] || '',
     omni: a.omni,
     nextMove: q.upsell ? `${q.upsell.name} (${q.upsell.price}) ${lowerFirst(q.upsell.copy)}` : '',
+    recommendedIp: recommendIp(q, a.phaseMap),
   };
 }
 
@@ -180,6 +209,8 @@ function previewFor(o) {
     working: o.strengths.length,
     toBuild: o.improvements.length,
     oneStrength: o.strengths[0] || '',
+    // One pathway, not the analysis: the first .LLab™ product matched to their weakest phase.
+    nextIp: o.recommendedIp && o.recommendedIp[0] ? { key: o.recommendedIp[0].key, name: o.recommendedIp[0].name, href: o.recommendedIp[0].href, phase: o.recommendedIp[0].phase } : null,
   };
 }
 
@@ -220,4 +251,4 @@ function compareRuns(prev, cur) {
   return { since: prev.completedAt, score: scored ? { from: prev.score, to: cur.score, max: cur.max } : null, strengths: { from: prev.strengths, to: cur.strengths }, improvements: { from: prev.improvements, to: cur.improvements }, phases, read };
 }
 
-module.exports = { runSummary, compareRuns, quests, publicQuest, validateAnswers, cleanNotes, outcomeFor, previewFor, pathNodes, pathOf, applyPhases };
+module.exports = { recommendIp, relatedIp, runSummary, compareRuns, quests, publicQuest, validateAnswers, cleanNotes, outcomeFor, previewFor, pathNodes, pathOf, applyPhases };

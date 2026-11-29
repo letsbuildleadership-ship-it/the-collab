@@ -32,6 +32,7 @@ export const MENU = [
     ['products', 'The .LLab™', 'The .LLab™ Home'],
     ['all-products', 'The .LLab Products™'],
     ['collaborating-companies', 'The .LLab Collaborating Enterprises'],
+    ['enterprise-systems-library', 'The .LLab Enterprise Systems Library™'],
     ['facilitator-guide', 'Team Quest Facilitator Guide'],
     ['changelog', 'What Changed'],
     'Research, theory & Intelligence Infrastructure™',

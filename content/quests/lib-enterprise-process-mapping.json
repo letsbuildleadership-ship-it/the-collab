@@ -1,0 +1,144 @@
+{
+ "key": "lib-enterprise-process-mapping",
+ "open": true,
+ "library": true,
+ "title": "The .LLab Enterprise Process Mapping™",
+ "phase": "Phase II · Infrastructure Planning & Management",
+ "archetype": "workbook",
+ "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Lean process mapping, Systems Thinking and Change Management (established, third-party methods) inside The IV Phases™ to one real process in your enterprise.",
+ "pdfTitle": "The .LLab Enterprise Process Mapping™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Lean",
+  "Systems Thinking",
+  "Change Management"
+ ],
+ "related": [
+  "build-plan",
+  "alignment-map",
+  "operating-system"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We agree on which three or four processes create most of the value our customers or community receive.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Each core process starts and ends at a clear point that everyone recognizes.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "Pick one core process. Who does it serve, and what does that person need from it?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Walk that process step by step from request to delivery. Where does it wait, loop back or need rework?"
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "We know which steps add value for the person served and which exist only out of habit.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Before we change a process, we plan who it affects and how they will learn the new way.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Our core processes run the same way no matter who is in the role that day.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We measure how long our core processes take and how often they need rework.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Which one step could you remove, combine or automate this quarter, and who would need to agree?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Our core processes are documented in one place, and the documents are kept current.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Each process owner reviews and updates their process at least once a year.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Who will own the updated process map, and where will a new team member find it?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The one process I will map end to end first, its owner, and the date we will walk it together:"
+ }
+}

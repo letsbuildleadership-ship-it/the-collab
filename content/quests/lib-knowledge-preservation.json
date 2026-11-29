@@ -1,0 +1,143 @@
+{
+ "key": "lib-knowledge-preservation",
+ "open": true,
+ "library": true,
+ "title": "The .LLab Knowledge Preservation Assessment™",
+ "phase": "Phase IV · Preservation",
+ "archetype": "workbook",
+ "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Knowledge Management with continuity and succession planning (established practices) inside The IV Phases™ to what your enterprise knows.",
+ "pdfTitle": "The .LLab Knowledge Preservation Assessment™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Knowledge Management"
+ ],
+ "related": [
+  "legacy-map",
+  "legacy-architecture",
+  "legacy-profile",
+  "values-charter"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We know which knowledge, relationships and know-how make this enterprise distinctive.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Leaders treat preserving that knowledge as part of the work, not an extra task.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "What does this enterprise know that a competitor or successor could not simply buy or copy?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Critical knowledge has a named keeper and a named second holder.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "We have identified the frameworks, methods, brand and content that are our intellectual property.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Which roles hold knowledge that is written nowhere, and who should hold it next?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Capturing knowledge is part of normal weekly work: notes, handovers and recorded decisions.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "New people learn from documented methods, not only from shadowing one person.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "What one habit would capture knowledge every week without adding a meeting?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "We have a continuity plan for the loss of a key person, including who steps in and what they need.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Our intellectual property is recorded and stored where successors can find it.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Where will the enterprise's knowledge record live, who can open it, and how often will it be reviewed?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The one piece of knowledge I will capture or hand on first, with whom, and by when:"
+ }
+}
