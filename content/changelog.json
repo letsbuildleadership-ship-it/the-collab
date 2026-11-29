@@ -2,6 +2,13 @@
   "_readme": "Public changelog (pages/changelog.html and /.netlify/functions/changelog). Every entry says what changed and where it came from. Member feedback is never quoted and members are never named; when the owner closes a member's feedback with a public note, that note is added automatically. Newest first.",
   "entries": [
     {
+      "date": "2026-11-29",
+      "title": "The .LLab Enterprise Systems Library™: established methods inside The IV Phases™",
+      "ip": "The .LLab Enterprise Systems Library™",
+      "source": "IP review",
+      "text": "A new library shows how established enterprise methodologies (Systems Thinking, Lean, ITIL®, COBIT®, DevOps, Agile, Six Sigma, OKRs, Change Management and Knowledge Management) are applied inside each of The IV Phases™, with their sources named and kept separate from Co.LLab™ IP. Six new assessments are free to start in the Member Portal: Organizational Systems, Enterprise Process Mapping, Technology & Infrastructure, Operational Performance, Knowledge Preservation and Enterprise Value Measurement, alongside The .LLab Leadership Infrastructure Diagnostic™. Each explains its purpose, method, inputs, criteria, outputs and how to put it to work, and with Membership the analysis matches the .LLab™ IP that builds on it to the phase where your answers show the most to build."
+    },
+    {
       "date": "2026-11-28",
       "title": "Look inside every IP, and one record across The IV Phases™",
       "ip": "All guided IP",

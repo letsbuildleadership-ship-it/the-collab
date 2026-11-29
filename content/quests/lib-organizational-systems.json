@@ -1,0 +1,144 @@
+{
+ "key": "lib-organizational-systems",
+ "open": true,
+ "library": true,
+ "title": "The .LLab Organizational Systems Assessment™",
+ "phase": "Phase I · Foundations",
+ "archetype": "workbook",
+ "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Systems Thinking and Agile discovery (established, third-party methods) inside The IV Phases™ to show how your enterprise works as one system.",
+ "pdfTitle": "The .LLab Organizational Systems Assessment™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Systems Thinking",
+  "Agile"
+ ],
+ "related": [
+  "foundations-assessment",
+  "strength-map",
+  "alignment-map",
+  "diagnostic"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Everyone who leads here could describe what the enterprise exists to do in the same words.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We can name how our main teams or functions depend on each other, not only what each one does.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "Name one problem that keeps coming back. What in the system, rather than which person, keeps producing it?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Each critical process or decision has one named owner, and people know who it is.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "When one part of the enterprise changes, we check in advance how it will affect the other parts.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Where does work or information pass between teams and get stuck, lost or done twice?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We have regular feedback loops (reviews, check-ins, customer signals) that change how we work.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We test new ways of working in small, short cycles before rolling them out.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Which signal from customers, staff or partners reaches you too late today, and how could it reach you sooner?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "How the enterprise works is written down well enough that a new leader could follow it.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "The knowledge that holds the system together is not held by one person alone.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "If your most connected person left next month, which links in the system would break first?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The one part of the system I will map or change first, who owns it, and by when:"
+ }
+}

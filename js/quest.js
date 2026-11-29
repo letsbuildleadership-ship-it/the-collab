@@ -234,6 +234,22 @@
     listInto('r-strengths', o.strengths);
     listInto('r-improve', o.improvements);
     $('r-next').textContent = o.nextMove ? 'A next move: ' + o.nextMove : '';
+    // The .LLab Enterprise Systems Library™: the .LLab™ IP that builds on this, ordered by their weakest phase.
+    var ipWrap = $('r-ip-wrap');
+    var ips = o.recommendedIp || [];
+    ipWrap.hidden = !ips.length;
+    var ipList = $('r-ip');
+    ipList.textContent = '';
+    ips.forEach(function (it) {
+      var li = el('li');
+      var a = el('a', null, it.name + (it.price ? ' · ' + it.price : ''));
+      a.href = it.href;
+      a.style.textDecoration = 'underline';
+      var s = el('strong'); s.appendChild(a);
+      li.appendChild(s);
+      li.appendChild(el('span', null, it.reason));
+      ipList.appendChild(li);
+    });
     var omni = o.omni;
     $('r-omni-wrap').hidden = !omni;
     if (omni) {
@@ -461,6 +477,17 @@
     var one = $('lk-one');
     one.hidden = !p.oneStrength;
     one.textContent = p.oneStrength ? 'Working: ' + p.oneStrength : '';
+    var lip = $('lk-ip');
+    lip.textContent = '';
+    lip.hidden = !p.nextIp;
+    if (p.nextIp) {
+      lip.appendChild(document.createTextNode('Where to build next: '));
+      var la = el('a', null, p.nextIp.name);
+      la.href = p.nextIp.href;
+      la.style.textDecoration = 'underline';
+      lip.appendChild(la);
+      lip.appendChild(document.createTextNode(' (' + p.nextIp.phase + ')'));
+    }
     $('q-run').hidden = true;
     $('q-locked').hidden = false;
     window.scrollTo(0, 0);
@@ -484,6 +511,15 @@
         $('q-phase').textContent = quest.phase;
         $('q-title').textContent = quest.title;
         $('q-intro').textContent = quest.intro;
+        var qm = $('q-methods');
+        qm.hidden = !(quest.methods && quest.methods.length);
+        if (!qm.hidden) {
+          qm.textContent = 'Established methods applied: ' + quest.methods.join(', ') + '. They are third-party reference practices; the structure and analysis are Co.LLab™ IP. ';
+          var ml = el('a', null, 'About the library');
+          ml.href = 'enterprise-systems-library.html#attribution';
+          ml.style.textDecoration = 'underline';
+          qm.appendChild(ml);
+        }
         document.title = quest.title + ' | The Co.LLab™';
         if (saved && saved.answers) answers = saved.answers;
         if (saved && saved.notes) notes = saved.notes;

@@ -1,0 +1,145 @@
+{
+ "key": "lib-enterprise-value",
+ "open": true,
+ "library": true,
+ "title": "The .LLab Enterprise Value Measurement™",
+ "phase": "Phase IV · Preservation",
+ "archetype": "workbook",
+ "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies OKR-style measures, Systems Thinking and Knowledge Management (established, third-party methods) inside The IV Phases™ to what keeps your enterprise valuable. It is not a financial valuation.",
+ "pdfTitle": "The .LLab Enterprise Value Measurement™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "OKRs",
+  "Systems Thinking",
+  "Knowledge Management"
+ ],
+ "related": [
+  "blueprint",
+  "legacy-architecture",
+  "build-plan",
+  "diagnostic"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We can explain in one sentence what makes this enterprise valuable to the people it serves.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Our purpose and values are written down and shape real decisions, not only marketing.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "What would a successor or partner say is the enterprise's most valuable asset that is not on the balance sheet?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "The enterprise could run for a month without its owner or founder making daily decisions.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Key relationships with customers, partners and suppliers belong to the enterprise, not to one individual.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Which decisions or relationships still depend on the owner, and who could carry each one?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Our core operations are documented and repeatable, so results do not depend on who is working.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We track a few measures of enterprise health, not only revenue, and review them regularly.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Which three measures, beyond revenue, best show whether this enterprise is getting stronger?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Our methods, brand and other intellectual property are recorded and owned by the enterprise.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "We have a written plan for leadership succession or an ownership transition, even if it is years away.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "If you stepped away in three years, what must be true for the enterprise to keep its value and its purpose?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The one step I will take to make this enterprise less dependent on any single person, and by when:"
+ }
+}

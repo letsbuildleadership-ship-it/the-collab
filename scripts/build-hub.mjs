@@ -202,7 +202,8 @@ const main = `<main>
         <div><h3>Together, inside The .LLab™</h3><p>Every finished quest adds to one private record: Phase Readiness across The IV Phases™, your next step in each phase, your Legacy Statement, 30, 90 and 365-day check-ins, comparisons with your earlier runs, and the mission, vision, purpose and values you already wrote offered back in the next IP that asks for them.</p></div>
         <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> every IV Phases™ product (${fourKeys.size}, Phases I to IV), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ line and The .LLab Blueprint™ magazine. <strong>Partner-only IP:</strong> included with Partnership™ levels. <strong>Free tools:</strong> open to everyone.</p></div>
       </div>
-      <p class="fx-peek-note" style="margin-top:1.25rem;">Every product below has a <strong>Look inside</strong> preview: what it is, where it sits in The IV Phases™, what is inside, two sample prompts and how you get it.</p>
+      <p class="fx-peek-note" style="margin-top:1.25rem;"><strong>Not sure where to start?</strong> <a href="enterprise-systems-library.html" style="text-decoration:underline;">The .LLab Enterprise Systems Library™</a> applies established methods inside The IV Phases™ in seven assessments, free to start in your portal, and points you to the products below that build on your own answers.</p>
+      <p class="fx-peek-note" style="margin-top:.75rem;">Every product below has a <strong>Look inside</strong> preview: what it is, where it sits in The IV Phases™, what is inside, two sample prompts and how you get it.</p>
     </div>
   </section>
 

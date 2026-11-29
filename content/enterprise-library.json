@@ -1,0 +1,278 @@
+{
+  "_readme": "The .LLab Enterprise Systems Library™: one source for pages/enterprise-systems-library.html, the library quests (content/quests/lib-*.json) and their IV Phases™ build guides (content/quest-phases.json). Run `node scripts/build-enterprise-library.mjs` after any change. Quest steps are numbered n1, n2, … in the order listed, so only ever APPEND steps (saved answers keep their ids). Third-party methodologies are reference practices only: The Co.LLab™ claims no ownership of them, offers no certification and is not affiliated with or endorsed by their owners. `related` names .LLab™ products from pricing.json; the quest engine orders them by the member's weakest phase.",
+  "name": "The .LLab Enterprise Systems Library™",
+  "layers": [
+    { "name": "Omnidirectional Enterprise™", "role": "The overarching model", "copy": "The economic and collaborative enterprise model: value moves in every direction between enterprises, people, communities, creators, nonprofits, technology, capital and knowledge.", "href": "omnidirectional-enterprise.html", "ours": true },
+    { "name": "The IV Phases™ of Leadership Infrastructure™", "role": "The proprietary architecture", "copy": "How The Co.LLab™ builds an organization: I · Foundations, II · Infrastructure Planning & Management, III · Internal Operating Systems, IV · Preservation. Every .LLab™ product sits in one of the four.", "href": "products.html#phases", "ours": true },
+    { "name": "Methodology Integration Layer", "role": "Established methods, applied inside each phase", "copy": "Recognized practices such as Systems Thinking, Lean, ITIL®, COBIT®, DevOps, Agile, Six Sigma, OKRs, Change Management and Knowledge Management, used where they serve a phase. They are reference methods, not Co.LLab™ IP.", "href": "#phases-methods", "ours": false },
+    { "name": "Enterprise Value & Legacy", "role": "The intended outcome", "copy": "An enterprise whose leadership, operations and knowledge do not depend on one person, so it can grow, change hands and keep its purpose.", "href": "#tools", "ours": true }
+  ],
+  "phases": [
+    { "roman": "I", "name": "Foundations", "question": "What should never be lost as we grow?", "practices": ["Organizational intelligence", "Organizational diagnostics", "Leadership and talent assessment"], "methods": ["systems-thinking", "agile"], "use": "discovery" },
+    { "roman": "II", "name": "Infrastructure Planning & Management", "question": "What depends on a person that should belong to the organization?", "practices": ["Organizational architecture", "Infrastructure planning"], "methods": ["itil", "cobit", "lean", "change-management"] },
+    { "roman": "III", "name": "Internal Operating Systems", "question": "How do we make what matters part of how we operate?", "practices": ["Performance management", "Operational integration"], "methods": ["devops", "six-sigma", "agile", "okrs"] },
+    { "roman": "IV", "name": "Preservation", "question": "What must exist for what we built to continue?", "practices": ["Continuity planning", "Succession", "Intellectual property preservation", "Institutional knowledge transfer", "Enterprise legacy"], "methods": ["knowledge-management"] }
+  ],
+  "methodologies": [
+    { "key": "systems-thinking", "name": "Systems Thinking", "focus": "Organizational interdependence and systems-level analysis", "contributes": "Looks at how the parts of an enterprise affect one another, so recurring problems are traced to structure and feedback loops rather than blamed on individuals.", "origin": "Grew from system dynamics work at MIT in the 1950s and 60s and was popularized for organizations by Peter Senge's The Fifth Discipline (1990). An open body of practice." },
+    { "key": "agile", "name": "Agile", "focus": "Adaptive execution, iterative development and team collaboration", "contributes": "Works in short cycles: discover what people actually need, try something small, learn and adjust. In Phase I it shapes discovery; in Phase III it shapes how teams deliver.", "origin": "Named by the Manifesto for Agile Software Development (2001). An open set of values and principles; no single owner." },
+    { "key": "itil", "name": "ITIL®", "focus": "IT service management, operational infrastructure, incident and change management", "contributes": "Treats technology as services the enterprise relies on: who owns each one, how incidents are handled, and how changes are planned before they are made.", "origin": "A widely used IT service management framework. ITIL® is a registered trademark of AXELOS Limited, part of PeopleCert." },
+    { "key": "cobit", "name": "COBIT®", "focus": "Enterprise IT governance and accountability", "contributes": "Asks who is accountable for technology decisions and risks, and how those decisions stay tied to the enterprise's goals.", "origin": "A governance framework for enterprise information and technology. COBIT® is a registered trademark of ISACA." },
+    { "key": "lean", "name": "Lean", "focus": "Operational efficiency and waste reduction", "contributes": "Maps how work flows to the person served and removes steps that add waiting, rework or effort without adding value.", "origin": "Drawn from the Toyota Production System and named in The Machine That Changed the World (Womack, Jones and Roos, 1990). An open body of practice." },
+    { "key": "change-management", "name": "Change Management", "focus": "Organizational adoption and transitions", "contributes": "Plans the human side of a change: who it affects, what they need to understand, and how the new way becomes normal.", "origin": "A broad field shaped by, among others, Kurt Lewin's work on organizational change and John Kotter's Leading Change (1996). No single owner." },
+    { "key": "devops", "name": "DevOps", "focus": "Collaboration between development and operations, automation and technology delivery", "contributes": "Brings the people who build systems and the people who run them into one working rhythm, with automation for repeated work and fast feedback when something breaks.", "origin": "A community-led movement in software delivery from around 2009. An open set of practices; no single owner." },
+    { "key": "six-sigma", "name": "Six Sigma", "focus": "Process measurement, quality, root-cause analysis and continuous improvement (DMAIC)", "contributes": "Improves a process with data through five steps: Define the problem, Measure it, Analyze the root cause, Improve the process, and Control it so the gain holds.", "origin": "Developed at Motorola in the 1980s. Six Sigma is a trademark of Motorola. The Co.LLab™ offers no Six Sigma training or belts." },
+    { "key": "okrs", "name": "OKRs", "focus": "Strategic alignment and measurable objectives", "contributes": "Sets a few clear Objectives, each with measurable Key Results, so every team can see what matters most and whether it is moving.", "origin": "Objectives and Key Results began at Intel under Andy Grove and were popularized by John Doerr's Measure What Matters (2018). An open practice." },
+    { "key": "knowledge-management", "name": "Knowledge Management", "focus": "Institutional knowledge and continuity", "contributes": "Captures, keeps and passes on what the enterprise knows, including the know-how held in people's heads, so it survives a change of role or owner.", "origin": "A field shaped by Nonaka and Takeuchi's The Knowledge-Creating Company (1995) and described in the international standard ISO 30401. No single owner." }
+  ],
+  "positioning": {
+    "who": [
+      ["Enterprise founders", "Building the first real infrastructure behind an enterprise that has outgrown the founder's memory and energy."],
+      ["Owners planning an exit or transfer", "Making the enterprise run, and keep its value, without the owner at the center of every decision."],
+      ["Executives and leadership teams", "Leading growth, a restructure or a leadership transition without losing what made the enterprise work."],
+      ["Organizations in transition", "Navigating a change of ownership, leadership or scale, including nonprofits and community enterprises."]
+    ],
+    "builds": [
+      ["Leadership infrastructure development", "Phase I to IV"],
+      ["Organizational and talent development", "Phase I · Foundations"],
+      ["Enterprise systems integration", "Phase II · Infrastructure Planning & Management"],
+      ["Operational performance", "Phase III · Internal Operating Systems"],
+      ["Institutional knowledge preservation", "Phase IV · Preservation"],
+      ["Intellectual property and enterprise value preservation", "Phase IV · Preservation"],
+      ["Leadership succession and organizational continuity", "Phase IV · Preservation"]
+    ]
+  },
+  "bands": [
+    { "label": "8–18 · Emerging", "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date." },
+    { "label": "19–30 · Developing", "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm." },
+    { "label": "31–40 · Established", "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it." }
+  ],
+  "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+  "tools": [
+    {
+      "key": "lib-organizational-systems",
+      "name": "The .LLab Organizational Systems Assessment™",
+      "phase": 0,
+      "methods": ["systems-thinking", "agile"],
+      "practices": ["Organizational diagnostics", "Organizational intelligence"],
+      "purpose": "See the enterprise as one connected system before changing any part of it: how work, decisions and information flow, and where one part quietly depends on another.",
+      "methodology": "Applies Systems Thinking (interdependence, feedback loops, root causes in structure) and the discovery habit of Agile (ask, observe, test assumptions in short cycles) inside Phase I of The IV Phases™, then carries the findings through all four phases.",
+      "inputs": ["What the enterprise exists to do", "Your main teams or functions and how work passes between them", "One problem that keeps coming back", "Who holds the links that keep the system together"],
+      "criteria": "Eight statements rated 1 to 5, two in each phase: shared purpose and visible interdependence, ownership and change impact, feedback loops and small tests, written knowledge and shared holders. Four written answers are read for specifics: owners, dates, rhythms and records.",
+      "guidance": ["Answer alone first, then compare with two to four leaders in team mode.", "Start with your lowest-rated phase, not your favorite one.", "Trace one recurring problem through the whole system before assigning any fix.", "Retake it in 90 days: your portal compares the two runs."],
+      "related": ["foundations-assessment", "strength-map", "alignment-map", "diagnostic"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Systems Thinking and Agile discovery (established, third-party methods) inside The IV Phases™ to show how your enterprise works as one system.",
+      "closing": "The one part of the system I will map or change first, who owns it, and by when:",
+      "nodes": [
+        ["s", 0, "Everyone who leads here could describe what the enterprise exists to do in the same words."],
+        ["s", 0, "We can name how our main teams or functions depend on each other, not only what each one does."],
+        ["t", 0, "Name one problem that keeps coming back. What in the system, rather than which person, keeps producing it?"],
+        ["s", 1, "Each critical process or decision has one named owner, and people know who it is."],
+        ["s", 1, "When one part of the enterprise changes, we check in advance how it will affect the other parts."],
+        ["t", 1, "Where does work or information pass between teams and get stuck, lost or done twice?"],
+        ["s", 2, "We have regular feedback loops (reviews, check-ins, customer signals) that change how we work."],
+        ["s", 2, "We test new ways of working in small, short cycles before rolling them out."],
+        ["t", 2, "Which signal from customers, staff or partners reaches you too late today, and how could it reach you sooner?"],
+        ["s", 3, "How the enterprise works is written down well enough that a new leader could follow it."],
+        ["s", 3, "The knowledge that holds the system together is not held by one person alone."],
+        ["t", 3, "If your most connected person left next month, which links in the system would break first?"]
+      ],
+      "guide": [
+        ["A one-page system map: purpose, main functions and how they depend on each other.", "Walk it with your leadership team and correct it together."],
+        ["A named owner for each critical process and hand-off.", "Add a change check: who else is affected before anything changes."],
+        ["Two feedback loops that change how you work, and one small test running.", "Review the test after one short cycle and decide: keep, change or stop."],
+        ["The system map and its owners written where a new leader would look.", "Give each critical link a second holder this quarter."]
+      ]
+    },
+    {
+      "key": "diagnostic",
+      "existing": true,
+      "name": "The .LLab Leadership Infrastructure Diagnostic™",
+      "phase": 3,
+      "spans": "Spans all of The IV Phases™",
+      "methods": [],
+      "practices": ["Leadership and talent assessment", "Organizational diagnostics"],
+      "purpose": "A comprehensive assessment of the enterprise's leadership infrastructure across all of The IV Phases™: what is in place, what is thin and what to build next.",
+      "methodology": "Co.LLab™ IP. It uses The IV Phases™ as its own structure; the free library assessments above and below feed it with what you have already written.",
+      "inputs": ["Your leadership roles and who holds them", "How decisions, accountability and development work today", "Your operating rhythm and your succession record"],
+      "criteria": "The Diagnostic's own sections, one for each of The IV Phases™, with Nonprofit and Small Enterprise editions.",
+      "guidance": ["Take a free library assessment first so carry-forward can offer your earlier answers.", "Use the edition that matches your enterprise.", "Share the report with your leadership team and pick one phase to build this quarter."],
+      "related": ["diagnostic"]
+    },
+    {
+      "key": "lib-enterprise-process-mapping",
+      "name": "The .LLab Enterprise Process Mapping™",
+      "phase": 1,
+      "methods": ["lean", "systems-thinking", "change-management"],
+      "practices": ["Organizational architecture", "Infrastructure planning"],
+      "purpose": "Map the few core processes that create value for the people you serve, find where they wait, loop back or need rework, and plan the change with the people who run them.",
+      "methodology": "Applies Lean value-stream thinking (follow the work to the person served, remove what adds no value) with Systems Thinking and Change Management inside Phase II of The IV Phases™.",
+      "inputs": ["The three or four processes that create most of your value", "One process walked step by step from request to delivery", "Where it waits, repeats or needs rework", "Who must agree to change it"],
+      "criteria": "Eight statements rated 1 to 5 on agreed core processes, clear start and end points, value versus habit, planned change, consistency, measurement, documentation and annual review; four written answers on one real process.",
+      "guidance": ["Walk the process where the work happens, with the people who do it.", "Map how it runs today before drawing how it should run.", "Change one step at a time and tell everyone affected before you do.", "Give every map an owner and a review date."],
+      "related": ["build-plan", "alignment-map", "operating-system"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Lean process mapping, Systems Thinking and Change Management (established, third-party methods) inside The IV Phases™ to one real process in your enterprise.",
+      "closing": "The one process I will map end to end first, its owner, and the date we will walk it together:",
+      "nodes": [
+        ["s", 0, "We agree on which three or four processes create most of the value our customers or community receive."],
+        ["s", 0, "Each core process starts and ends at a clear point that everyone recognizes."],
+        ["t", 0, "Pick one core process. Who does it serve, and what does that person need from it?"],
+        ["t", 1, "Walk that process step by step from request to delivery. Where does it wait, loop back or need rework?"],
+        ["s", 1, "We know which steps add value for the person served and which exist only out of habit."],
+        ["s", 1, "Before we change a process, we plan who it affects and how they will learn the new way."],
+        ["s", 2, "Our core processes run the same way no matter who is in the role that day."],
+        ["s", 2, "We measure how long our core processes take and how often they need rework."],
+        ["t", 2, "Which one step could you remove, combine or automate this quarter, and who would need to agree?"],
+        ["s", 3, "Our core processes are documented in one place, and the documents are kept current."],
+        ["s", 3, "Each process owner reviews and updates their process at least once a year."],
+        ["t", 3, "Who will own the updated process map, and where will a new team member find it?"]
+      ],
+      "guide": [
+        ["A short list of core processes and who each one serves.", "Agree on it with your leadership team in one meeting."],
+        ["A map of one process as it runs today, with its waits and rework marked.", "Walk it with the people who do the work before changing anything."],
+        ["One step removed, combined or automated, and a simple measure of time and rework.", "Check the measure after a month and share what changed."],
+        ["Each process map stored in one place with an owner and a review date.", "Review every map once a year, or when a key person changes role."]
+      ]
+    },
+    {
+      "key": "lib-technology-infrastructure",
+      "name": "The .LLab Technology & Infrastructure Assessment™",
+      "phase": 1,
+      "methods": ["itil", "cobit", "devops"],
+      "practices": ["Infrastructure planning", "Operational integration"],
+      "purpose": "Find out whether the technology the enterprise depends on is owned, governed, run and recoverable, or held together by one person and good luck.",
+      "methodology": "Applies the reference practices of ITIL® (services, incidents, changes), COBIT® (accountability and governance) and DevOps (build-and-run collaboration, automation) inside Phase II of The IV Phases™, at a scale that fits any enterprise.",
+      "inputs": ["The systems and tools you cannot operate without", "Who owns each one and who decides on new technology", "How incidents and changes are handled today", "Where passwords, licenses and vendor records are kept"],
+      "criteria": "Eight statements rated 1 to 5 on critical services, purpose-led decisions, ownership, planned change, incident handling, one build-and-run team, shared records and tested recovery; four written answers on your real systems.",
+      "guidance": ["List your critical systems first; everything else follows from that list.", "Close the highest risk first: usually a single holder of access or records.", "Write down how an incident is reported and fixed before the next one.", "Test a restore of critical data, not only the backup."],
+      "related": ["build-plan", "operating-system", "blueprint"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies ITIL®, COBIT® and DevOps practices (established, third-party methods) inside The IV Phases™ to the technology your enterprise depends on.",
+      "closing": "The one technology risk I will close first, its owner, and by when:",
+      "nodes": [
+        ["s", 0, "We know which technology services the enterprise cannot operate without."],
+        ["s", 0, "Technology decisions are made against the enterprise's purpose and priorities, not only cost or habit."],
+        ["t", 0, "Which three systems or tools would stop the enterprise if they failed today, and who relies on each?"],
+        ["s", 1, "Each critical system has a named owner who is accountable for it, its access and its risks."],
+        ["s", 1, "Changes to important systems are planned, approved and communicated before they happen."],
+        ["t", 1, "Who decides what technology the enterprise adopts or retires, and how are those decisions recorded?"],
+        ["s", 2, "When something breaks, we have a known way to report it, fix it and learn why it happened."],
+        ["s", 2, "The people who build or configure our systems and the people who run them work as one team."],
+        ["t", 2, "Which manual, repeated task in your technology work could be automated or standardized first?"],
+        ["s", 3, "Passwords, licenses, vendor contracts and system records are documented and held by more than one person."],
+        ["s", 3, "We have a tested plan for restoring critical systems and data after an outage or loss."],
+        ["t", 3, "If your technology lead left tomorrow, what would no one else know how to do?"]
+      ],
+      "guide": [
+        ["A list of critical technology services and who relies on each.", "Rank them by what would stop the enterprise first."],
+        ["An accountable owner for each critical system and a simple change approval step.", "Record each technology decision with its owner and date."],
+        ["A written incident routine and one repeated task automated or standardized.", "After each incident, note the cause and one change that prevents it."],
+        ["Shared records of access, licenses and vendors, and a tested restore plan.", "Run a restore test twice a year and fix what it reveals."]
+      ]
+    },
+    {
+      "key": "lib-operational-performance",
+      "name": "The .LLab Operational Performance Assessment™",
+      "phase": 2,
+      "methods": ["okrs", "six-sigma", "agile", "lean"],
+      "practices": ["Performance management", "Operational integration"],
+      "purpose": "Check whether the enterprise sets clear objectives, measures what matters, solves performance problems at the root and keeps the gains, as part of how it operates.",
+      "methodology": "Applies OKRs (objectives with measurable results), Six Sigma's DMAIC cycle (Define, Measure, Analyze, Improve, Control), Agile review cycles and Lean improvement inside Phase III of The IV Phases™.",
+      "inputs": ["This year's objectives and how teams connect to them", "The measures you track and the ones you are missing", "One recurring performance problem", "One improvement that should become a standard"],
+      "criteria": "Eight statements rated 1 to 5 on shared objectives, purpose-led goals, ownership, chosen measures, root-cause problem solving, review rhythm, recorded learning and a rhythm that survives a change of leader; four written answers, including one problem worked through DMAIC.",
+      "guidance": ["Keep to three objectives or fewer, each with two or three measurable results.", "Work one recurring problem through all five DMAIC steps before starting another.", "Review progress in a fixed rhythm, monthly at least.", "Turn each lasting improvement into a written standard with an owner."],
+      "related": ["operating-system", "alignment-map", "build-plan"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies OKRs, Six Sigma's DMAIC cycle, Agile and Lean (established, third-party methods) inside The IV Phases™ to how your enterprise performs.",
+      "closing": "The one result I will move first, how I will measure it, and the date of our first review:",
+      "nodes": [
+        ["s", 0, "We have a small number of objectives for this year that every team can name."],
+        ["s", 0, "Each objective is tied to the enterprise's purpose, not only to revenue or activity."],
+        ["t", 0, "Write one objective for the next quarter and two or three measurable results that would show it was met."],
+        ["s", 1, "Each objective has an owner, and each team knows which results it contributes to."],
+        ["s", 1, "We decide in advance which measures matter most and how often we will review them."],
+        ["t", 1, "Which measure do you track today that no one acts on, and which one do you need but do not track?"],
+        ["s", 2, "When results slip, we define the problem, measure it and find the root cause before acting."],
+        ["s", 2, "Teams review progress in a regular rhythm and adjust the work in short cycles."],
+        ["t", 2, "Take one recurring performance problem: how would you define it, measure it, analyze it, improve it and control it?"],
+        ["s", 3, "What we learn from each improvement is recorded so the next team does not repeat the work."],
+        ["s", 3, "Our performance rhythm would keep running if the person who leads it stepped away."],
+        ["t", 3, "Which improvement from the last year should become a standard, and where will it be written?"]
+      ],
+      "guide": [
+        ["Three objectives or fewer, each tied to purpose, with measurable results.", "Share them so every team can name them."],
+        ["An owner for each objective and an agreed review schedule for each measure.", "Drop one measure no one acts on; add the one you need."],
+        ["A regular review rhythm and one problem worked through Define, Measure, Analyze, Improve, Control.", "Hold the Control step for a full cycle before calling it solved."],
+        ["Lasting improvements written as standards, with a second person able to run the rhythm.", "Review the standards each year with the people who use them."]
+      ]
+    },
+    {
+      "key": "lib-knowledge-preservation",
+      "name": "The .LLab Knowledge Preservation Assessment™",
+      "phase": 3,
+      "methods": ["knowledge-management"],
+      "practices": ["Institutional knowledge transfer", "Continuity planning", "Succession", "Intellectual property preservation"],
+      "purpose": "Find the knowledge, relationships and intellectual property that make the enterprise what it is, and check that they would survive the loss of any one person.",
+      "methodology": "Applies Knowledge Management (capture, keep and pass on what the enterprise knows) with continuity and succession planning inside Phase IV of The IV Phases™.",
+      "inputs": ["What the enterprise knows that others could not simply buy", "Roles that hold knowledge written nowhere", "How knowledge is captured in normal work", "Where your methods, brand and content are recorded"],
+      "criteria": "Eight statements rated 1 to 5 on distinctive knowledge, leadership commitment, named keepers, identified IP, weekly capture, documented learning, a continuity plan and recorded, findable IP; four written answers.",
+      "guidance": ["Start with the role whose loss would hurt most.", "Capture knowledge as part of the week's work, not at someone's exit.", "Record your IP before you need to prove it is yours; ask a qualified advisor about protection.", "Pair this with the free Succession Quest in your portal."],
+      "related": ["legacy-map", "legacy-architecture", "legacy-profile", "values-charter"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies Knowledge Management with continuity and succession planning (established practices) inside The IV Phases™ to what your enterprise knows.",
+      "closing": "The one piece of knowledge I will capture or hand on first, with whom, and by when:",
+      "nodes": [
+        ["s", 0, "We know which knowledge, relationships and know-how make this enterprise distinctive."],
+        ["s", 0, "Leaders treat preserving that knowledge as part of the work, not an extra task."],
+        ["t", 0, "What does this enterprise know that a competitor or successor could not simply buy or copy?"],
+        ["s", 1, "Critical knowledge has a named keeper and a named second holder."],
+        ["s", 1, "We have identified the frameworks, methods, brand and content that are our intellectual property."],
+        ["t", 1, "Which roles hold knowledge that is written nowhere, and who should hold it next?"],
+        ["s", 2, "Capturing knowledge is part of normal weekly work: notes, handovers and recorded decisions."],
+        ["s", 2, "New people learn from documented methods, not only from shadowing one person."],
+        ["t", 2, "What one habit would capture knowledge every week without adding a meeting?"],
+        ["s", 3, "We have a continuity plan for the loss of a key person, including who steps in and what they need."],
+        ["s", 3, "Our intellectual property is recorded and stored where successors can find it."],
+        ["t", 3, "Where will the enterprise's knowledge record live, who can open it, and how often will it be reviewed?"]
+      ],
+      "guide": [
+        ["A short statement of the knowledge and relationships that make the enterprise distinctive.", "Agree on it with the people who hold that knowledge."],
+        ["A keeper and a second holder for each critical area, and a list of your IP.", "Confirm each holder in a conversation, not only on paper."],
+        ["One weekly capture habit and a documented method for each critical role.", "Ask a new team member to learn from the document and say what is missing."],
+        ["A continuity plan and a knowledge record that successors can open.", "Review both each year and whenever a key person changes role."]
+      ]
+    },
+    {
+      "key": "lib-enterprise-value",
+      "name": "The .LLab Enterprise Value Measurement™",
+      "phase": 3,
+      "methods": ["okrs", "systems-thinking", "knowledge-management"],
+      "practices": ["Enterprise legacy", "Intellectual property preservation", "Succession"],
+      "purpose": "Measure the things that make an enterprise able to keep its value and purpose without its owner: clear purpose, shared relationships, repeatable operations, recorded IP and a transition plan. It is a self-assessment of value drivers, not a financial valuation or appraisal.",
+      "methodology": "Applies measurable objectives in the spirit of OKRs, a Systems Thinking view of owner dependence and Knowledge Management of IP inside Phase IV of The IV Phases™, the Enterprise Value & Legacy layer of the model.",
+      "inputs": ["What makes the enterprise valuable to the people it serves", "Decisions and relationships that still depend on the owner", "The measures of enterprise health you track beyond revenue", "Your succession or ownership transition plans, if any"],
+      "criteria": "Eight statements rated 1 to 5 on a clear value proposition, purpose in decisions, owner independence, enterprise-held relationships, repeatable operations, health measures, recorded IP and a written transition plan; four written answers.",
+      "guidance": ["Answer as a successor or partner would see the enterprise, not as its owner.", "Reduce owner dependence one decision or relationship at a time.", "Pick three health measures beyond revenue and review them each quarter.", "For a valuation, sale or legal transfer, work with qualified financial and legal advisors."],
+      "related": ["blueprint", "legacy-architecture", "build-plan", "diagnostic"],
+      "intro": "A free assessment from The .LLab Enterprise Systems Library™. It applies OKR-style measures, Systems Thinking and Knowledge Management (established, third-party methods) inside The IV Phases™ to what keeps your enterprise valuable. It is not a financial valuation.",
+      "closing": "The one step I will take to make this enterprise less dependent on any single person, and by when:",
+      "nodes": [
+        ["s", 0, "We can explain in one sentence what makes this enterprise valuable to the people it serves."],
+        ["s", 0, "Our purpose and values are written down and shape real decisions, not only marketing."],
+        ["t", 0, "What would a successor or partner say is the enterprise's most valuable asset that is not on the balance sheet?"],
+        ["s", 1, "The enterprise could run for a month without its owner or founder making daily decisions."],
+        ["s", 1, "Key relationships with customers, partners and suppliers belong to the enterprise, not to one individual."],
+        ["t", 1, "Which decisions or relationships still depend on the owner, and who could carry each one?"],
+        ["s", 2, "Our core operations are documented and repeatable, so results do not depend on who is working."],
+        ["s", 2, "We track a few measures of enterprise health, not only revenue, and review them regularly."],
+        ["t", 2, "Which three measures, beyond revenue, best show whether this enterprise is getting stronger?"],
+        ["s", 3, "Our methods, brand and other intellectual property are recorded and owned by the enterprise."],
+        ["s", 3, "We have a written plan for leadership succession or an ownership transition, even if it is years away."],
+        ["t", 3, "If you stepped away in three years, what must be true for the enterprise to keep its value and its purpose?"]
+      ],
+      "guide": [
+        ["One sentence of value and purpose a successor could repeat.", "Test it on someone outside the enterprise."],
+        ["A list of owner-held decisions and relationships, each with a named next holder.", "Hand one of them on this quarter."],
+        ["Documented core operations and three health measures beyond revenue.", "Review the measures every quarter with your leadership team."],
+        ["Recorded IP and a written succession or transition plan.", "Review both each year, and with qualified advisors before any transfer."]
+      ]
+    }
+  ]
+}
