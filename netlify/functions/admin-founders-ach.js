@@ -2,7 +2,7 @@
 // Partnership payments (card or ACH):
 //  1. turns on ACH Direct Debit (us_bank_account) in the default payment method configuration,
 //  2. adds checkout.session.async_payment_succeeded/failed to this site's webhook endpoint,
-//  3. sets every existing Founders Payment Link to card + ACH, like the Partnership links.
+//  3. sets every existing Founders and Enterprise Payment Link to card + ACH, like the Partnership links.
 // On-site checkouts and new links use the same list.
 //
 //   curl -H "X-Admin-Token: <ADMIN_TOKEN>" https://<site>/.netlify/functions/admin-founders-ach?dry=1
@@ -16,6 +16,18 @@ function foundersLinks(registry) {
   return (registry.products || [])
     .filter((p) => p.payment_link && pricing.isFoundersKey(p.key))
     .map((p) => ({ key: p.key, url: p.payment_link }));
+}
+
+/** The Co.LLab™ Enterprise tier Payment Links (A–D). */
+function enterpriseLinks(registry) {
+  return (registry.enterprise_tiers || [])
+    .filter((t) => t.payment_link)
+    .map((t) => ({ key: t.key, url: t.payment_link }));
+}
+
+/** Every Payment Link that should pay like the Partnership links: Founders + Enterprise. */
+function cardAchLinks(registry) {
+  return [...foundersLinks(registry), ...enterpriseLinks(registry)];
 }
 
 async function applyAch(stripe, targets, { dry = false } = {}) {
@@ -70,6 +82,8 @@ async function addWebhookEvents(stripe, { dry = false } = {}) {
 exports.enableAch = enableAch;
 exports.addWebhookEvents = addWebhookEvents;
 exports.foundersLinks = foundersLinks;
+exports.enterpriseLinks = enterpriseLinks;
+exports.cardAchLinks = cardAchLinks;
 exports.applyAch = applyAch;
 
 exports.handler = async (event) => {
@@ -81,7 +95,7 @@ exports.handler = async (event) => {
     const stripe = getStripe();
     const ach = await enableAch(stripe, { dry });
     const webhook = await addWebhookEvents(stripe, { dry });
-    const links = await applyAch(stripe, foundersLinks(pricing.registry), { dry });
+    const links = await applyAch(stripe, cardAchLinks(pricing.registry), { dry });
     return json(200, { dry, ach, webhook, links });
   } catch (err) {
     return json(500, { error: err.message });
