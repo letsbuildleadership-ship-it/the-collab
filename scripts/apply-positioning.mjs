@@ -5,8 +5,8 @@ import fs from 'node:fs';
 
 const P = {
   founders: ['The Co.LLab Founders Organization™ · Community Economic Development',
-    'Unequal access to entrepreneurial education, enterprise infrastructure, capital networks, and professional relationships can constrain small-enterprise formation, local investment, economic mobility, and regional development.',
-    'The Co.LLab Founders Organization™ is a standalone BUILD offering: Founders fund the continued building of The Co.LLab™ and its Leadership Infrastructure™, and are permanently recognized. Next, it invests back out through scholarships, angel investment and charitable donations, opening access to entrepreneurial education, capital and Leadership Infrastructure™ for community-based enterprise.'],
+    'Unequal access to entrepreneurial education, enterprise infrastructure, capital networks, and professional relationships can constrain small-enterprise formation, local enterprise growth, economic mobility, and regional development.',
+    'The Co.LLab Founders Organization™ is a standalone BUILD offering: Founders fund the continued building of The Co.LLab™ and its Leadership Infrastructure™, and are permanently recognized. Next, it builds back out through scholarships, enterprise development and charitable giving, opening access to entrepreneurial education, capital and Leadership Infrastructure™ for community-based enterprise.'],
   llab: ['The .LLab · Research & Intellectual Property Development',
     'Fragmented research and weak connections between theory, applied practice, and implementation can slow innovation and prevent intellectual assets from becoming practically useful or commercially applicable.',
     'The .LLab develops research, theory, applied practices, and proprietary intellectual property into structured knowledge resources that support innovation, strategic decision-making, and enterprise development.'],
@@ -17,7 +17,7 @@ const P = {
     'Unequal access to practical enterprise knowledge, analytical resources, and decision-making tools can create barriers to effective planning and commercial execution.',
     'Free Tools provides accessible resources that support enterprise literacy, strategic analysis, organizational capability, and informed resource allocation.'],
   think: ['The .LLab R.A.T.™ · Research And Theory — Strategic Research & Analysis',
-    'Geopolitical realignment, trade policy shifts, market volatility, technological disruption, and regulatory change increase uncertainty for enterprises, investors, and institutions.',
+    'Geopolitical realignment, trade policy shifts, market volatility, technological disruption, and regulatory change increase uncertainty for enterprises, institutions, and the communities they serve.',
     'The .LLab R.A.T.™ analyzes enterprise, economic, political, and geopolitical systems to identify structural shifts, evaluate strategic risks, assess market exposure, and interpret emerging commercial opportunities.'],
   journal: ['Journal · Enterprise, Economics & Geopolitics Magazine',
     'Enterprise, economic, and geopolitical developments are often examined in isolation, obscuring their interconnected effects on markets, industries, labor, technology, and everyday economic conditions.',
@@ -41,7 +41,7 @@ const P = {
     'A member’s products and services are only as useful as the people who can find them.',
     'The Co.LLab+™ is intended to be the e-commerce side of The Co.LLab™, where members list their website, highlight a product or service, and advertise.'],
   tech: ['Technology · The .LLab Legacy Ventures™ · Technology Commercialization & Enterprise Development',
-    'Gaps between technological innovation, intellectual property ownership, capital allocation, regulatory strategy, and commercialization can prevent emerging technologies from achieving market adoption, attracting investment, and generating durable enterprise value.',
+    'Gaps between technological innovation, intellectual property ownership, capital allocation, regulatory strategy, and commercialization can prevent emerging technologies from achieving market adoption, attracting strategic partners, and generating durable enterprise value.',
     'Technology · The .LLab Legacy Ventures™ connects technology development, intellectual property strategy, capital pathways, and enterprise development to support commercialization, market competitiveness, and the long-term economic value of innovative assets.'],
   home: ['The Co.LLab™ · Corporate Positioning',
     'The global economy faces a structural coordination problem: capital, labor, intellectual property, technology, and decision-making authority operate through institutions and markets whose incentives do not always align with productive contribution. Market concentration, information asymmetry, unequal bargaining power, and fragmented governance can constrain competition, impede entrepreneurship, weaken regional economic development, and concentrate the financial returns from innovation.',
@@ -57,8 +57,8 @@ const split = ([label, problem, solution]) => `
 
 const HOME_EXTRA = `
       <div class="split" style="margin-top:2.5rem;">
-        <div><p class="eyebrow">Market conditions</p><p class="subhead" style="max-width:none; margin-top:1rem;">These pressures intersect with geopolitical realignment, supply-chain restructuring, automation, changing investment patterns, and the growing economic importance of intangible assets — raising the strategic importance of productivity, institutional adaptability, intellectual property ownership, effective governance, and access to commercial infrastructure.</p></div>
-        <div><p class="eyebrow">The central economic proposition</p><p class="subhead" style="max-width:none; margin-top:1rem;">Economic performance depends not only on creating value, but on the systems governing how resources are coordinated, intellectual property is owned, decisions are made, innovations reach markets, and returns are captured and reinvested. <strong>Generating value and capturing value are different processes.</strong></p></div>
+        <div><p class="eyebrow">Market conditions</p><p class="subhead" style="max-width:none; margin-top:1rem;">These pressures intersect with geopolitical realignment, supply-chain restructuring, automation, shifting capital flows, and the growing economic importance of intangible assets — raising the strategic importance of productivity, institutional adaptability, intellectual property ownership, effective governance, and access to commercial infrastructure.</p></div>
+        <div><p class="eyebrow">The central economic proposition</p><p class="subhead" style="max-width:none; margin-top:1rem;">Economic performance depends not only on creating value, but on the systems governing how resources are coordinated, intellectual property is owned, decisions are made, innovations reach markets, and value is captured and reinvested. <strong>Generating value and capturing value are different processes.</strong></p></div>
       </div>
       <div class="grid-3" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:2.5rem;">
         <div><p class="eyebrow">The enterprise</p><p style="margin-top:0.75rem;"><strong>The Co.LLab™</strong> — an enterprise infrastructure and intellectual property enterprise developing proprietary products, enterprise models, leadership infrastructure, research, and commercial ventures.</p></div>
