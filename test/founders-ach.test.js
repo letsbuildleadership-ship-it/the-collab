@@ -38,9 +38,10 @@ test('admin-founders-ach turns on ACH and adds the async webhook events once', a
   assert.deepEqual(calls.at(-1)[2].enabled_events, ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed']);
 });
 
-test('deploy-succeeded resets ACH-only Founders links automatically', async () => {
+test('deploy-succeeded resets Founders and Enterprise links to card + ACH automatically', async () => {
   const { run } = require('../netlify/functions/deploy-succeeded');
-  const targets = foundersLinks(pricing.registry);
+  const { cardAchLinks } = require('../netlify/functions/admin-founders-ach');
+  const targets = cardAchLinks(pricing.registry);
   const updates = [];
   const stripe = {
     paymentMethodConfigurations: { list: async () => ({ data: [{ id: 'pmc_1', is_default: true, parent: null, us_bank_account: { available: true } }] }) },
@@ -50,4 +51,25 @@ test('deploy-succeeded resets ACH-only Founders links automatically', async () =
   const r = await run(stripe);
   assert.equal(updates.length, targets.length);
   assert.ok(r.links.every((x) => x.status === 'updated'));
+});
+
+test('Enterprise tiers pay like Partnerships: card + ACH at checkout and on their Payment Links', async () => {
+  const { enterpriseLinks, cardAchLinks } = require('../netlify/functions/admin-founders-ach');
+  const tiers = pricing.enterpriseTiers();
+  assert.ok(tiers.length >= 4);
+  for (const t of tiers) {
+    assert.ok(pricing.isEnterpriseKey(t.key), t.key);
+    assert.ok(pricing.paysLikePartnership(t.key), t.key);
+  }
+  assert.deepEqual(pricing.ENTERPRISE_PAYMENT_METHODS, ['card', 'us_bank_account']);
+  assert.ok(!pricing.isEnterpriseKey('partnership-partner'));
+  const ent = enterpriseLinks(pricing.registry);
+  assert.equal(ent.length, tiers.filter((t) => t.payment_link).length);
+  const all = cardAchLinks(pricing.registry);
+  assert.ok(ent.every((e) => all.some((a) => a.url === e.url)));
+  const updates = [];
+  const stripe = { paymentLinks: { list: async () => ({ data: ent.map((t, i) => ({ id: `ent_${i}`, url: t.url })), has_more: false }), update: async (id, p) => updates.push([id, p]) } };
+  await applyAch(stripe, ent);
+  assert.equal(updates.length, ent.length);
+  assert.ok(updates.every(([, p]) => p.payment_method_types.join() === 'card,us_bank_account'));
 });

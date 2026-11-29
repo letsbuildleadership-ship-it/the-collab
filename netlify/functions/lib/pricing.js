@@ -105,6 +105,17 @@ function isFoundersKey(key) {
   return Boolean(entry && entry.phase_key === 'founders');
 }
 
+/** The Co.LLab™ Enterprise tiers pay like Partnerships too: card or ACH. */
+const ENTERPRISE_PAYMENT_METHODS = FOUNDERS_PAYMENT_METHODS;
+function isEnterpriseKey(key) {
+  return (registry.enterprise_tiers || []).some((t) => t.key === key);
+}
+
+/** Keys whose checkouts are set to card + ACH, the same list as the Partnership Payment Links. */
+function paysLikePartnership(key) {
+  return isFoundersKey(key) || isEnterpriseKey(key);
+}
+
 /** Bonus product keys automatically granted alongside a membership purchase. */
 function grantsForKey(key) {
   const entry = entryForKey(key);
@@ -429,6 +440,9 @@ module.exports = {
   recognitionLevels,
   designationNodes,
   isFoundersKey,
+  isEnterpriseKey,
+  paysLikePartnership,
+  ENTERPRISE_PAYMENT_METHODS,
   FOUNDERS_PAYMENT_METHODS,
   partnershipKeys,
   partnershipGrantKeys,

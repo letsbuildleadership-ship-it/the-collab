@@ -1,13 +1,13 @@
 // Netlify event function: runs automatically after every successful deploy.
-// Keeps Founders Organization Payment Links paying like Partnerships (card or ACH):
+// Keeps Founders Organization and Enterprise Payment Links paying like Partnerships (card or ACH):
 // same idempotent steps as admin-founders-ach, no owner token needed.
 const pricing = require('./lib/pricing');
-const { enableAch, addWebhookEvents, applyAch, foundersLinks } = require('./admin-founders-ach');
+const { enableAch, addWebhookEvents, applyAch, cardAchLinks } = require('./admin-founders-ach');
 
 async function run(stripe) {
   const ach = await enableAch(stripe);
   const webhook = await addWebhookEvents(stripe);
-  const links = await applyAch(stripe, foundersLinks(pricing.registry));
+  const links = await applyAch(stripe, cardAchLinks(pricing.registry));
   return { ach, webhook, links };
 }
 
