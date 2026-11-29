@@ -1,6 +1,6 @@
 {
  "key": "eli-role-knowledge-transfer-plan",
- "open": true,
+ "open": false,
  "collection": "eli",
  "title": "The .LLab Role Knowledge Transfer Plan™",
  "phase": "Phase IV · Preservation",
@@ -133,6 +133,13 @@
    "phase": 3,
    "type": "text",
    "prompt": "Where will this plan be kept, and who will review it next?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
   }
  ],
  "closing": {

@@ -1,6 +1,6 @@
 {
  "key": "eli-ip-inventory",
- "open": true,
+ "open": false,
  "collection": "eli",
  "title": "The .LLab Institutional IP Inventory™",
  "phase": "Phase I · Foundations",
@@ -133,6 +133,13 @@
    "phase": 3,
    "type": "text",
    "prompt": "Which asset would be most costly to lose, and what one step protects it this quarter?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
   }
  ],
  "closing": {

@@ -1,6 +1,6 @@
 {
  "key": "eli-decision-rights-map",
- "open": true,
+ "open": false,
  "collection": "eli",
  "title": "The .LLab Decision Rights & Accountability Map™",
  "phase": "Phase II · Infrastructure Planning & Management",
@@ -133,6 +133,13 @@
    "phase": 3,
    "type": "text",
    "prompt": "Who will own the decision map, and where will it be published?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
   }
  ],
  "closing": {

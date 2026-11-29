@@ -43,7 +43,7 @@ const freeQuests = () => freeTools.map((t) => quests.get(t.key));
 test('every free tool has a quest, and every paid IP has one', () => {
   for (const t of freeTools) assert.ok(quests.get(t.key), t.key);
   const paid = [...quests.values()].filter((q) => q.archetype === 'workbook' && !q.open && !q.editionOf);
-  assert.equal(paid.length, 39);
+  assert.equal(paid.length, 49);
   for (const q of paid) assert.ok(pricing.entryForKey(q.key), q.key);
   // Industry editions are unlocked by the product they are an edition of.
   for (const q of [...quests.values()].filter((x) => x.editionOf)) assert.ok(pricing.entryForKey(q.editionOf), q.key);

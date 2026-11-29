@@ -1,6 +1,6 @@
 {
  "key": "eli-operating-cadence-builder",
- "open": true,
+ "open": false,
  "collection": "eli",
  "title": "The .LLab Operating Cadence & OKR Builder™",
  "phase": "Phase III · Internal Operating Systems",
@@ -133,6 +133,13 @@
    "phase": 3,
    "type": "text",
    "prompt": "Where will the quarter's scores and lessons be kept for the next leadership team?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
   }
  ],
  "closing": {

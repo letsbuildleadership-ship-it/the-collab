@@ -22,9 +22,10 @@ test('five pillars with the exact names, and every tool mapped to a pillar and a
 
 test('new tools are open quests matching their source and never duplicate existing IP', () => {
   for (const t of eli.tools) {
-    assert.ok(!productKeys.has(t.key), `${t.key} is not an existing product`);
+    const pr = pricing.products.find((p) => p.key === t.key);
+    assert.ok(pr && pr.line === eli.name && pr.price_display, `${t.key} is its own .LLab™ product`);
     const q = quests.get(t.key);
-    assert.ok(q && q.open && q.collection === 'eli' && !q.library, `${t.key} is an open ELI quest`);
+    assert.ok(q && !q.open && q.collection === 'eli' && !q.library, `${t.key} is a product quest`);
     assert.deepEqual(q.nodes.map((n) => n.prompt), t.nodes.map((n) => n[2]), `${t.key} matches its source (rebuild)`);
     assert.equal(q.nodes.filter((n) => n.type === 'scale').length, 8, `${t.key} scores 8–40 like the library bands`);
   }
