@@ -43,14 +43,14 @@ test('no validation, certification or ownership claims; methodologies attributed
   }
 });
 
-test('individual membership is not enterprise use; The Co.LLab™ owns the IP; Enterprise stays separate from Partnership', () => {
+test('individual membership is not enterprise use; The Co.LLab™ owns the IP; Enterprise sits under Strategic Partnership beside Partnership', () => {
   assert.match(ent, /use across an enterprise comes with an Enterprise tier/);
   assert.match(ent, /We own it\. <strong>You use it\./);
   for (const html of [page, ent]) assert.doesNotMatch(html, /Enterprise License/);
   for (const e of ['Enterprise Assessment', 'Enterprise Development', 'Leadership &amp; Team Infrastructure', 'Enterprise Preservation']) assert.ok(ent.includes(e), e);
   const nav = fs.readFileSync('scripts/build-nav.mjs', 'utf8');
-  assert.match(nav, /label: 'Enterprise', id: 'nav-menu-enterprise'/);
-  assert.match(nav, /label: 'Partnership™', id: 'nav-menu-partnership'/);
+  assert.match(nav, /label: 'Strategic Partnership™', id: 'nav-menu-partnership'[\s\S]*\['partnership', 'Partnership™'\][\s\S]*\['enterprise', 'The Co.LLab™ Enterprise'/);
+  assert.doesNotMatch(nav, /nav-menu-enterprise/);
   assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /pages\/enterprise\.html/);
 });
 

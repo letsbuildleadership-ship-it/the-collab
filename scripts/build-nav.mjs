@@ -50,15 +50,7 @@ export const MENU = [
     ['technology', 'Technology · The .LLab Legacy Ventures™'],
     ['impact', 'The .LLab Impact™'],
   ] },
-  { label: 'Enterprise', id: 'nav-menu-enterprise', cls: 'nav-more nav-group', items: [
-    ['enterprise', 'The Co.LLab™ Enterprise', 'The Co.LLab™ Enterprise'],
-    'Engagements',
-    ['enterprise#engagements', 'Assessment, Development, Leadership & Team, Preservation', 'The Four Engagements'],
-    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
-    ['enterprise#ownership', 'Ownership & Use', 'Ownership & Use'],
-    ['enterprise#inquiry', 'Enterprise Inquiry', 'Enterprise Inquiry'],
-  ] },
-  { label: 'Partnership™', id: 'nav-menu-partnership', cls: 'nav-more nav-group', items: [
+  { label: 'Strategic Partnership™', id: 'nav-menu-partnership', cls: 'nav-more nav-group', items: [
     ['partnership', 'Partnership™'],
     'For enterprises',
     ['partnership#why-partner', 'Why Partner With Us', 'Why Partner With Us'],
@@ -68,6 +60,11 @@ export const MENU = [
     'Partner with confidence',
     ['partnership#terms', 'Clear Terms', 'Clear Terms'],
     ['partnership#partner-wall', 'Our Partners', 'Our Partners'],
+    'The Co.LLab™ Enterprise',
+    ['enterprise', 'The Co.LLab™ Enterprise', 'The Co.LLab™ Enterprise'],
+    ['enterprise#engagements', 'Assessment, Development, Leadership & Team, Preservation', 'The Four Tiers'],
+    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
+    ['enterprise#ownership', 'Ownership & Use', 'Ownership & Use'],
     ['contact', 'Contact Us', 'Talk to Us About Partnership'],
   ] },
   { label: 'Founders Organization™', id: 'nav-menu-founders', cls: 'nav-more nav-group', items: [
