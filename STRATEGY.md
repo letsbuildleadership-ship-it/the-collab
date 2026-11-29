@@ -1,6 +1,21 @@
 # The Co.LLab™ — Strategy on one page
 *Enterprise analysis · marketing · commerce. Prices come from `content/pricing.json` (never hand-edit). Deep psychology/ad detail: `docs/marketing-strategy.md`.*
 
+## 0. Governing reference — The Co.LLab™ Strategic Enterprise Architecture
+Live at `pages/enterprise-architecture.html`. It governs business development, IP creation, website work, enterprise partnerships and investment materials. Descriptor: **The Co.LLab™: Building Leadership Infrastructure** — an enterprise systems development enterprise connecting leadership, talent, IP, technology and operations.
+
+| Layer | What it is |
+|---|---|
+| 1 · Omnidirectional Enterprise™ | The governing economic and collaborative model; seven Currents (Investment, Licensing, Living IP, Infrastructure, Creative, Sponsorship [coming soon], Impact via the Founders Organization). |
+| 2 · Strategic Enterprise Architecture | Five pillars: 01 Leadership & Talent Infrastructure · 02 Organizational Architecture · 03 Operational & Technology Infrastructure · 04 Intellectual Property & Knowledge Systems · 05 Enterprise Value & Legacy. Pillars are areas, **never** membership tiers or products. |
+| 3 · The IV Phases™ (Four Phases of Leadership Infrastructure™) | I Foundations · II Infrastructure Planning & Management · III Internal Operating Systems · IV Preservation. Every pillar is operationalized through all four (pillar × phase matrix on the page, each cell → existing .LLab IP). Never rename. |
+| 4 · Methodology integration | Systems Thinking, ITIL®, Six Sigma®, DevOps, Agile, Lean, COBIT®, OKRs, Change Management, Knowledge Management — third-party, attributed, mapped to pillar + phase; no certification or ownership claimed. |
+| 5 · IP, technology & membership | Quests → Snapshot/Analysis → next step per phase → check-ins/retakes → Legacy Statement. Only describe what is implemented. |
+| 6 · Enterprise value & legacy | Performance, institutional knowledge, continuity, transferability, enterprise value. |
+
+**Commercial channels:** Membership · IP Commerce · Enterprise Engagements (delivered through Partnership™ levels as licensed IP) · Strategic Partnerships. The Founders Organization stays outside all four (not a tier, not an investment).
+**Rule for new work:** tag every new product, page or offer with its pillar(s) and phase, in addition to node × phase (§2), and add it to the matrix on the architecture page when it ships.
+
 ## 1. Enterprise analysis
 **What it is:** an enterprise that commercializes proprietary IP (owned by Ashley E. Clasby) as leadership infrastructure, organized by **The IV Phases™**: Foundations → Planning → Operating Systems → Preservation. Core framework: **Omnidirectional Enterprise™** (value moves in every direction between enterprises, nonprofits, communities, people, technology, capital, knowledge + IP, creators).
 
