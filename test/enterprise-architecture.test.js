@@ -40,6 +40,7 @@ test('architecture page: four channels, seven Currents, Founders stays separate,
   for (const c of ['Collaboration', 'Licensing', 'Living IP', 'Infrastructure', 'Creative', 'Sponsorship', 'Impact']) assert.ok(body.includes(`The ${c} Current`), c);
   assert.match(body, /not a membership tier/);
   assert.match(body, /Strategic Partnerships &amp; Collaboration/);
+  for (const k of ['Enterprise collaborations', 'IP licensing', 'Sponsorships', 'Shared infrastructure', 'Commercial collaboration', 'Venture capital strategic partnerships']) assert.ok(body.includes(`<h3>${k}</h3>`), k);
   assert.ok(!/\bcompan(y|ies)\b/i.test(body), 'enterprise, never company');
   assert.ok(!/\$\d/.test(body), 'prices live on offer pages only');
 });
