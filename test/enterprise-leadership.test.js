@@ -1,0 +1,53 @@
+// Enterprise Leadership Infrastructure™: five pillars × The IV Phases™, open quests, separate Enterprise Offering.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const eli = require('../content/enterprise-leadership.json');
+const pricing = require('../content/pricing.json');
+const { quests } = require('../netlify/functions/lib/quests.js');
+
+const page = fs.readFileSync('pages/enterprise-leadership-infrastructure.html', 'utf8');
+const ent = fs.readFileSync('pages/enterprise.html', 'utf8');
+const productKeys = new Set(pricing.products.map((p) => p.key));
+
+test('five pillars with the exact names, and every tool mapped to a pillar and a phase', () => {
+  assert.deepEqual(eli.pillars.map((p) => p.name), ['Leadership & Talent Infrastructure', 'Organizational Architecture', 'Operational & Technology Infrastructure', 'Intellectual Property & Knowledge Systems', 'Enterprise Value & Legacy']);
+  for (const t of eli.tools) {
+    assert.ok(eli.pillars.some((p) => p.n === t.pillar), t.key);
+    assert.ok([0, 1, 2, 3].includes(t.phase), t.key);
+    for (const f of ['purpose', 'audience', 'instructions', 'measures', 'related', 'closing']) assert.ok(t[f] && t[f].length, `${t.key} has ${f}`);
+  }
+  for (const p of eli.pillars) assert.ok(eli.tools.some((t) => t.pillar === p.n), `pillar ${p.n} has new IP`);
+});
+
+test('new tools are open quests matching their source and never duplicate existing IP', () => {
+  for (const t of eli.tools) {
+    assert.ok(!productKeys.has(t.key), `${t.key} is not an existing product`);
+    const q = quests.get(t.key);
+    assert.ok(q && q.open && q.collection === 'eli' && !q.library, `${t.key} is an open ELI quest`);
+    assert.deepEqual(q.nodes.map((n) => n.prompt), t.nodes.map((n) => n[2]), `${t.key} matches its source (rebuild)`);
+    assert.equal(q.nodes.filter((n) => n.type === 'scale').length, 8, `${t.key} scores 8–40 like the library bands`);
+  }
+});
+
+test('the public pages preview but do not expose assessment items', () => {
+  for (const t of eli.tools) for (const [, , prompt] of t.nodes) assert.ok(!page.includes(prompt.replace(/&/g, '&amp;')), `${t.key} item not public`);
+});
+
+test('no validation, certification or ownership claims; methodologies attributed', () => {
+  for (const html of [page, ent]) {
+    assert.match(html, /have not been scientifically validated/);
+    assert.match(html, /offers no certification/);
+    assert.doesNotMatch(html, /\b(scientifically validated|certified|accredited) (assessment|instrument|program)/i);
+  }
+});
+
+test('individual membership is not an organizational license; Enterprise stays separate from Partnership', () => {
+  assert.match(ent, /does not license the IP for use across an organization/);
+  assert.match(ent, /Enterprise License/);
+  for (const e of ['Enterprise Assessment', 'Enterprise Development', 'Leadership &amp; Team Infrastructure', 'Enterprise Preservation']) assert.ok(ent.includes(e), e);
+  const nav = fs.readFileSync('scripts/build-nav.mjs', 'utf8');
+  assert.match(nav, /label: 'Enterprise', id: 'nav-menu-enterprise'/);
+  assert.match(nav, /label: 'Partnership™', id: 'nav-menu-partnership'/);
+  assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /pages\/enterprise\.html/);
+});

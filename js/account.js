@@ -942,7 +942,8 @@
     // Open quests in two groups: The .LLab Enterprise Systems Library™ (established methods inside The IV Phases™), then the rest.
     const openGroups = [
       ['The .LLab Enterprise Systems Library™ · free to start', (data.openQuests || []).filter((q) => q.library), 'enterprise-systems-library.html'],
-      ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library), null],
+      ['Enterprise Leadership Infrastructure™ · free to start', (data.openQuests || []).filter((q) => q.collection === 'eli'), 'enterprise-leadership-infrastructure.html'],
+      ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library && q.collection !== 'eli'), null],
     ];
     openGroups.forEach(([title, list, more]) => {
       if (!list.length) return;
@@ -957,7 +958,7 @@
         const card = itemCard({ name: esc(oq.name), actionsHtml: `<a class="pill pill--solid" href="quest.html?key=${encodeURIComponent(oq.key)}">${label} <span class="arrow">→</span></a>` });
         const desc = document.createElement('p');
         desc.className = 'item-desc';
-        desc.textContent = oq.library ? `${oq.phase}. Applies ${(oq.methods || []).join(', ')}.` : oq.description;
+        desc.textContent = (oq.library || oq.collection === 'eli') ? `${oq.phase}. Applies ${(oq.methods || []).join(', ')}.` : oq.description;
         card.insertBefore(desc, card.querySelector('.item-actions'));
         grid.appendChild(card);
       });

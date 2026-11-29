@@ -1,0 +1,143 @@
+{
+ "key": "eli-team-effectiveness-review",
+ "open": true,
+ "collection": "eli",
+ "title": "The .LLab Team Effectiveness Review™",
+ "phase": "Phase III · Internal Operating Systems",
+ "archetype": "workbook",
+ "intro": "A tool from Enterprise Leadership Infrastructure™ (Pillar 01 · Leadership & Talent Infrastructure). Show a team how well it decides, commits and follows through, and agree on the two working practices that would most improve it. It applies Agile and Change Management (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.",
+ "pdfTitle": "The .LLab Team Effectiveness Review™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Agile",
+  "Change Management"
+ ],
+ "related": [
+  "alignment-map",
+  "operating-system",
+  "decision-principles-playbook"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Everyone on this team can state the team's purpose in the same words.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We know which decisions this team makes and which belong elsewhere.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "In one sentence, what is this team for that no other team in the enterprise does?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "We disagree openly in the meeting rather than afterwards.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Once we decide, everyone supports the decision, including those who argued against it.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Name a recent decision the team made but did not carry out. What got in the way?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Every decision leaves the room with one owner and a deadline.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We hold each other to commitments without waiting for the leader to do it.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Which two working practices would most improve how this team performs?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "We review how we work together at least once a quarter.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "A new member could learn how this team works from something written down.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Where will the team's working agreements live, and who keeps them current?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The two practices our team will adopt, the owner of each, and our review date:"
+ }
+}

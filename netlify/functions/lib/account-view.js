@@ -118,7 +118,7 @@ function buildAccountView(record, now) {
     // Companies that license Co.LLab™ IP or hold a Membership can join the .LLab Collaborating Companies.
     directoryEligible: require('./directory').isEligible(record),
     // Quests open to every signed-in member that are not tied to a product (for example .LLab AV Productions™).
-    openQuests: [...questLib.quests.values()].filter((q) => q.open).map((q) => ({ key: q.key, name: q.title, phase: q.phase, description: q.intro, library: Boolean(q.library), methods: q.methods || [] })),
+    openQuests: [...questLib.quests.values()].filter((q) => q.open).map((q) => ({ key: q.key, name: q.title, phase: q.phase, description: q.intro, library: Boolean(q.library), collection: q.collection || null, methods: q.methods || [] })),
     questKeys: [...questLib.quests.keys()],
     quests: Object.fromEntries(Object.entries(record.quests || {}).map(([k, v]) => [k, { status: v.status, completedAt: v.completedAt || null, runs: v.status === 'done' ? 1 + (v.history || []).length : (v.history || []).length }])),
     // Industry editions of a product's quest (e.g. the Diagnostic's Nonprofit edition), unlocked with it.

@@ -34,6 +34,7 @@ export const MENU = [
     ['all-products', 'The .LLab Products™'],
     ['collaborating-companies', 'The .LLab Collaborating Enterprises'],
     ['enterprise-systems-library', 'The .LLab Enterprise Systems Library™'],
+    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™'],
     ['facilitator-guide', 'Team Quest Facilitator Guide'],
     ['changelog', 'What Changed'],
     'Research, theory & Intelligence Infrastructure™',
@@ -48,6 +49,14 @@ export const MENU = [
     ['commercial-transport', 'The .LLab Transport™'],
     ['technology', 'Technology · The .LLab Legacy Ventures™'],
     ['impact', 'The .LLab Impact™'],
+  ] },
+  { label: 'Enterprise', id: 'nav-menu-enterprise', cls: 'nav-more nav-group', items: [
+    ['enterprise', 'The Co.LLab™ Enterprise', 'The Co.LLab™ Enterprise'],
+    'Engagements',
+    ['enterprise#engagements', 'Assessment, Development, Leadership & Team, Preservation', 'The Four Engagements'],
+    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
+    ['enterprise#licensing', 'Licensing', 'Enterprise Licensing'],
+    ['enterprise#inquiry', 'Enterprise Inquiry', 'Enterprise Inquiry'],
   ] },
   { label: 'Partnership™', id: 'nav-menu-partnership', cls: 'nav-more nav-group', items: [
     ['partnership', 'Partnership™'],
