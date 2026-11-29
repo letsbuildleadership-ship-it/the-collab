@@ -1208,7 +1208,7 @@
       "range": true
     }
   ],
-  "_enterprise_readme": "The Co.LLab™ Enterprise tiers (pages/enterprise.html), templated on Partnership: ranked, cumulative, one-time. Each grants the Enterprise Leadership Infrastructure™ tools for its phases to the purchaser to keep, and to up to `people` teammates (invited by email from the portal) for `term_months` (1200 = life of the enterprise). Fulfilled automatically by lib/fulfill.js; welcome and step emails by lib/enterprise-email.js and the daily enterprise-steps function.",
+  "_enterprise_readme": "The Co.LLab™ Enterprise tiers (pages/enterprise.html), templated on Partnership: ranked, cumulative, one-time. Every tier integrates all four of The IV Phases™ (like Partnership, tiers differ by people, term and depth of engagement) and grants every Enterprise Leadership Infrastructure™ tool to the purchaser to keep, and to up to `people` teammates (invited by email from the portal) for `term_months` (1200 = life of the enterprise). Fulfilled automatically by lib/fulfill.js; welcome and step emails by lib/enterprise-email.js and the daily enterprise-steps function.",
   "enterprise_tiers": [
     {
       "key": "enterprise-assessment",
@@ -1216,7 +1216,7 @@
       "tier_label": "Enterprise Assessment",
       "letter": "A",
       "rank": 1,
-      "phases": 1,
+      "phases": 4,
       "price_display": "$5,000",
       "people": 10,
       "term_months": 12,
@@ -1229,7 +1229,7 @@
       "tier_label": "Enterprise Development",
       "letter": "B",
       "rank": 2,
-      "phases": 2,
+      "phases": 4,
       "price_display": "$10,000",
       "people": 25,
       "term_months": 24,
@@ -1242,7 +1242,7 @@
       "tier_label": "Leadership & Team Infrastructure",
       "letter": "C",
       "rank": 3,
-      "phases": 3,
+      "phases": 4,
       "price_display": "$25,000",
       "people": 50,
       "term_months": 36,

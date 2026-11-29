@@ -67,12 +67,10 @@ function buildIndex() {
 
 const ELI_LINE = 'Enterprise Leadership Infrastructure™';
 const PHASE_ORDER = ['foundations', 'infrastructure-planning', 'operating-systems', 'preservation'];
-/** Enterprise Leadership Infrastructure™ tools a tier grants: every tool in its phases (tier A = Phase I … D = I–IV). */
+/** Every Enterprise tier integrates all four of The IV Phases™: it grants every Enterprise Leadership Infrastructure™ tool. */
 function enterpriseGrantKeysFor(key) {
-  const t = (registry.enterprise_tiers || []).find((x) => x.key === key);
-  if (!t) return [];
-  const phases = new Set(PHASE_ORDER.slice(0, t.phases || 1));
-  return (registry.products || []).filter((p) => p.line === ELI_LINE && phases.has(p.phase_key)).map((p) => p.key);
+  if (!(registry.enterprise_tiers || []).some((x) => x.key === key)) return [];
+  return (registry.products || []).filter((p) => p.line === ELI_LINE && PHASE_ORDER.includes(p.phase_key)).map((p) => p.key);
 }
 function enterpriseTiers() {
   return registry.enterprise_tiers || [];

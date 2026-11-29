@@ -60,7 +60,7 @@ function steps(record, stepKey) {
       subject: `Welcome to The Co.LLab™ Enterprise · ${e.tierLabel}`,
       kicker: `Tier ${e.letter} · ${e.tierLabel}`,
       title: 'Your engagement has started.',
-      intro: `${PHASES.slice(0, e.phases).join(', ')}. Your tools are in your portal now${lifetime ? ', and your enterprise uses them for the life of the enterprise' : `, and your team uses them through ${longDate(e.expiresAt)}`}.`,
+      intro: `All four of The IV Phases™, from Foundations to Preservation. Every tool is in your portal now${lifetime ? ', and your enterprise uses them for the life of the enterprise' : `, and your team uses them through ${longDate(e.expiresAt)}`}.`,
       steps: [
         'Sign in to your Member Portal™ with the button below and set a password.',
         `Add your people in the Enterprise panel of your portal (up to ${e.people >= 500 ? 'your whole organization' : e.people}). Each person is emailed their own access.`,
@@ -88,7 +88,7 @@ function steps(record, stepKey) {
       title: 'Choose what comes next.',
       intro: `Your team's access ends on ${longDate(e.expiresAt)}. The tools you bought stay yours.`,
       steps: [
-        next ? `Continue into ${next.tier_label} (${next.price_display}), which adds the next phase for more people and a longer term.` : 'Renew your tier for another term.',
+        next ? `Continue into ${next.tier_label} (${next.price_display}), which adds people, a longer term and deeper engagement.` : 'Renew your tier for another term.',
         'Re-take your Phase I tools now and compare them with your first results in your portal.',
         'Book a review session with The Co.LLab™.',
       ],
@@ -135,7 +135,7 @@ function inviteEmail(owner, member) {
     subject: `${sponsor} added you to The Co.LLab™ Enterprise`,
     kicker: `${e.tierLabel} · team access`,
     title: 'You have been added to your enterprise\'s engagement.',
-    intro: `${sponsor} gave you access to the Enterprise Leadership Infrastructure™ tools in ${PHASES.slice(0, e.phases).join(', ')}${(pricing.entryForKey(e.key) || {}).term_months >= 1200 ? '' : `, through ${longDate(e.expiresAt)}`}.`,
+    intro: `${sponsor} gave you access to every Enterprise Leadership Infrastructure™ tool, across all four of The IV Phases™${(pricing.entryForKey(e.key) || {}).term_months >= 1200 ? '' : `, through ${longDate(e.expiresAt)}`}.`,
     steps: [
       'Open your Member Portal™ with the button below and set a password.',
       'Complete the Leadership Bench & Readiness Assessment™ first. Your answers stay private to you unless you join a team.',

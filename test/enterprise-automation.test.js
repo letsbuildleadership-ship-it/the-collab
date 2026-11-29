@@ -27,8 +27,9 @@ const call = async (token, method, body) => {
 
 test.beforeEach(() => { fakeStore.reset(); sent.length = 0; });
 
-test('each tier grants the tools for its phases, cumulatively (A=3, B=6, C=8, D=10)', () => {
-  assert.deepEqual(pricing.registry.enterprise_tiers.map((t) => pricing.enterpriseGrantKeysFor(t.key).length), [3, 6, 8, 10]);
+test('every tier integrates all four phases: all 10 tools, every phase email', () => {
+  assert.deepEqual(pricing.registry.enterprise_tiers.map((t) => pricing.enterpriseGrantKeysFor(t.key).length), [10, 10, 10, 10]);
+  assert.ok(pricing.registry.enterprise_tiers.every((t) => t.phases === 4));
 });
 
 test('purchase grants the tools, sends welcome steps and an owner notice, once', async () => {
@@ -60,12 +61,12 @@ test('the purchaser adds people by email: each gets access and an email; the tie
   assert.ok(!membershipStatus.effectiveEntitlements(a2).includes('eli-leadership-bench-assessment'));
 });
 
-test('step emails follow the tier: A gets Phase I only; D gets every phase; renewal only for terms that end', async () => {
+test('step emails: every tier gets all four phases; renewal only for terms that end', async () => {
   const day = 86400000;
   const start = Date.UTC(2026, 0, 1);
   const a = (await fulfillCheckoutSession(session('cs_a', 'x', start), [tier('enterprise-assessment').stripe_price_id])).record;
   const keysAt = (r, d) => stepsFn.dueSteps(r.enterprise, start + d * day).map((x) => x.key);
-  assert.deepEqual(keysAt(a, 200).filter((k) => k.startsWith('phase')), ['phase-1']);
+  assert.deepEqual(keysAt(a, 200).filter((k) => k.startsWith('phase')), ['phase-1', 'phase-2', 'phase-3', 'phase-4']);
   assert.ok(keysAt(a, 340).includes('renewal'));
   fakeStore.reset();
   const d = (await fulfillCheckoutSession(session('cs_d', 'x', start), [tier('enterprise-preservation').stripe_price_id])).record;

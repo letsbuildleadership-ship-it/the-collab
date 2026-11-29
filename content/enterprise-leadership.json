@@ -1321,15 +1321,15 @@
         "04",
         "05"
       ],
-      "phase": "Phase I · Foundations",
+      "phase": "The IV Phases™",
       "includes": [
-        "Leadership and governance assessments with the leadership team",
-        "Comparison of leader and manager ratings across the five pillars",
-        "A written findings report with priorities by phase"
+        "Every tool across The IV Phases™, from Foundations to Preservation",
+        "A Phase I findings report across the five pillars",
+        "Phase II–IV steps by email, with a working session to book at each phase"
       ],
       "key": "enterprise-assessment",
       "rank": 1,
-      "phases": "Phase I"
+      "phases": "Phases I–IV"
     },
     {
       "letter": "B",
@@ -1339,16 +1339,15 @@
         "02",
         "03"
       ],
-      "phase": "Phase II · Infrastructure Planning & Management",
+      "phase": "The IV Phases™",
       "includes": [
         "Everything in Enterprise Assessment",
-        "Decision rights, governance and operating-cadence design",
-        "Change readiness planning for each initiative",
-        "A written infrastructure plan with owners and dates"
+        "A written infrastructure plan for Phases II–IV: decision rights, governance and change readiness",
+        "A working session in every phase"
       ],
       "key": "enterprise-development",
       "rank": 2,
-      "phases": "Phases I–II"
+      "phases": "Phases I–IV"
     },
     {
       "letter": "C",
@@ -1357,16 +1356,15 @@
       "pillars": [
         "01"
       ],
-      "phase": "Phase III · Internal Operating Systems",
+      "phase": "The IV Phases™",
       "includes": [
         "Everything in Enterprise Development",
-        "Facilitated Team Effectiveness Reviews",
-        "Leadership bench and development planning",
-        "Management practice and operating rhythm adoption"
+        "Facilitated Team Effectiveness Reviews and leadership bench development",
+        "Operating rhythm built in Phase III and carried into Phase IV"
       ],
       "key": "enterprise-leadership-team",
       "rank": 3,
-      "phases": "Phases I–III"
+      "phases": "Phases I–IV"
     },
     {
       "letter": "D",
@@ -1376,12 +1374,11 @@
         "04",
         "05"
       ],
-      "phase": "Phase IV · Preservation",
+      "phase": "The IV Phases™",
       "includes": [
         "Everything in Leadership & Team Infrastructure",
-        "Role knowledge transfer plans for critical roles",
-        "Succession readiness and leadership transition planning",
-        "An institutional IP inventory"
+        "Knowledge transfer, succession and transition plans for every critical role",
+        "Organization-wide use for the life of the enterprise"
       ],
       "key": "enterprise-preservation",
       "rank": 4,
@@ -1411,7 +1408,7 @@
     ]
   ],
   "pricing": {
-    "_note": "Each tier includes everything in the tier below, and your enterprise uses the IP for that tier's people and term, the same structure as Partnership™. Purchase is followed by a written engagement agreement confirming scope and schedule.",
+    "_note": "Every tier integrates all four of The IV Phases™ and every tool. Each tier includes everything in the tier below and adds people, term and depth of engagement, the same structure as Partnership™. Purchase is followed by a written engagement agreement confirming scope and schedule.",
     "tools": "Individual tools are priced by type: implementation tools $100, assessments $200, continuity plans $300."
   }
 }
