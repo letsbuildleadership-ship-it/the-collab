@@ -32,15 +32,15 @@ test('architecture page: methodologies are attributed, never claimed', () => {
   assert.match(body, /ITIL® is a registered trademark of the PeopleCert group/);
   assert.match(body, /Six Sigma® is a registered trademark of Motorola/);
   assert.match(body, /not guaranteed results/);
-  assert.match(body, /no equity, ownership or financial return/);
   assert.match(body, /COBIT® is a registered trademark of ISACA/);
 });
 
 test('architecture page: four channels, seven Currents, Founders stays separate, enterprise language', () => {
   for (const c of ['Membership', 'IP Commerce', 'Enterprise Engagements', 'Strategic Partnerships']) assert.ok(body.includes(c), c);
-  for (const c of ['Investment', 'Licensing', 'Living IP', 'Infrastructure', 'Creative', 'Sponsorship', 'Impact']) assert.ok(body.includes(`The ${c} Current`), c);
+  for (const c of ['Collaboration', 'Licensing', 'Living IP', 'Infrastructure', 'Creative', 'Sponsorship', 'Impact']) assert.ok(body.includes(`The ${c} Current`), c);
   assert.match(body, /not a membership tier/);
-  assert.match(body, /Nothing here is an offer of securities/);
+  assert.match(body, /Strategic Partnerships &amp; Collaboration/);
+  for (const k of ['Enterprise collaborations', 'IP licensing', 'Sponsorships', 'Shared infrastructure', 'Commercial collaboration', 'Venture capital strategic partnerships']) assert.ok(body.includes(`<h3>${k}</h3>`), k);
   assert.ok(!/\bcompan(y|ies)\b/i.test(body), 'enterprise, never company');
   assert.ok(!/\$\d/.test(body), 'prices live on offer pages only');
 });
@@ -51,4 +51,15 @@ test('architecture page is in the menu, sitemap, glossary and linked from Home, 
   assert.match(read('pages/glossary.html'), /id="strategic-enterprise-architecture"/);
   assert.match(read('index.html'), /pages\/enterprise-architecture\.html/);
   for (const f of ['about', 'partnership', 'products']) assert.match(read(`pages/${f}.html`).replace(/<header class="site-header">[\s\S]*?<\/header>/, ''), /enterprise-architecture\.html/, f);
+});
+
+test('site-wide: no investment-solicitation language on public pages', () => {
+  const pages = ['index.html', ...fs.readdirSync(path.join(__dirname, '..', 'pages')).filter((f) => f.endsWith('.html')).map((f) => `pages/${f}`)];
+  for (const f of pages) {
+    if (f === 'pages/oe-research.html') continue; // bibliography of published economics research
+    const text = read(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/[Ii]nvestment in (new ideas|intangible assets)/g, '');
+    assert.ok(!/\binvest(or|ors|ment|ments|ing|s)?\b/i.test(text), `${f}: investment language`);
+    assert.ok(!/\b(securities|equity stake|dividends?)\b/i.test(text), `${f}: securities language`);
+  }
+  assert.ok(!/Investment/.test(read('js/oe-figures.js')), 'figure key uses the Collaboration Current');
 });

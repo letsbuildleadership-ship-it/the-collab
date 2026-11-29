@@ -56,6 +56,7 @@ export const MENU = [
     ['partnership#tiers', 'Partnership Levels & Pricing', 'Partnership Levels & Pricing'],
     ['partnership#included', "What Your Enterprise Gets", "What Your Enterprise Gets"],
     ['partnership#partner-ip', 'Partner-Only IP', 'Partner-Only IP'],
+    ['enterprise-architecture#partners', 'Strategic Partnerships & Collaboration', 'Strategic Partnerships'],
     'Partner with confidence',
     ['partnership#terms', 'Clear Terms', 'Clear Terms'],
     ['partnership#partner-wall', 'Our Partners', 'Our Partners'],
@@ -64,7 +65,7 @@ export const MENU = [
   { label: 'Founders Organization™', id: 'nav-menu-founders', cls: 'nav-more nav-group', items: [
     ['founders', 'The Co.LLab Founders Organization™', 'The Co.LLab Founders Organization™'],
     ['founders-purpose', 'The Co.LLab Founders Organization™ · Purpose', 'Purpose'],
-    ['founders-strategy', 'The Co.LLab Founders Organization™ · Investment Strategy', 'Investment Strategy'],
+    ['founders-strategy', 'The Co.LLab Founders Organization™ · Community Strategy', 'Community Strategy'],
   ] },
   { label: 'Get in touch', id: 'nav-menu-contact', cls: 'nav-more nav-group', items: [
     ['contact', 'Contact Us'],

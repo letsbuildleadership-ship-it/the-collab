@@ -27,7 +27,7 @@ const CURRENTS = [
   [1, 'o90', 'core'], [1, 'i210', 'core'], [2, 'core', 'i30'], [2, 'i30', 'o90'], [3, 'o90', 'i30'],
   [4, 'core', 'i330'], [4, 'i330', 'i150'], [5, 'i150', 'o270'], [6, 'o90', 'i150'], [6, 'o90', 'i90'], [7, 'o270', 'o330'],
 ];
-const CURRENT_NAMES = ['Investment', 'Licensing', 'Living IP', 'Infrastructure', 'Creative', 'Sponsorship', 'Impact'];
+const CURRENT_NAMES = ['Collaboration', 'Licensing', 'Living IP', 'Infrastructure', 'Creative', 'Sponsorship', 'Impact'];
 
 const inner = (s) => s.slice(s.indexOf('>') + 1, s.lastIndexOf('</svg>'));
 

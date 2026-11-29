@@ -6,7 +6,7 @@ Live at `pages/enterprise-architecture.html`. It governs business development, I
 
 | Layer | What it is |
 |---|---|
-| 1 · Omnidirectional Enterprise™ | The governing economic and collaborative model; seven Currents (Investment, Licensing, Living IP, Infrastructure, Creative, Sponsorship [coming soon], Impact via the Founders Organization). |
+| 1 · Omnidirectional Enterprise™ | The governing economic and collaborative model; seven Currents (Collaboration, Licensing, Living IP, Infrastructure, Creative, Sponsorship [coming soon], Impact via the Founders Organization). |
 | 2 · Strategic Enterprise Architecture | Five pillars: 01 Leadership & Talent Infrastructure · 02 Organizational Architecture · 03 Operational & Technology Infrastructure · 04 Intellectual Property & Knowledge Systems · 05 Enterprise Value & Legacy. Pillars are areas, **never** membership tiers or products. |
 | 3 · The IV Phases™ (Four Phases of Leadership Infrastructure™) | I Foundations · II Infrastructure Planning & Management · III Internal Operating Systems · IV Preservation. Every pillar is operationalized through all four (pillar × phase matrix on the page, each cell → existing .LLab IP). Never rename. |
 | 4 · Methodology integration | Systems Thinking, ITIL®, Six Sigma®, DevOps, Agile, Lean, COBIT®, OKRs, Change Management, Knowledge Management — third-party, attributed, mapped to pillar + phase; no certification or ownership claimed. |
