@@ -182,24 +182,24 @@
       "name": "The .LLab Governance & Communication Review™",
       "phase": "Phase I · Foundations",
       "phase_key": "foundations",
-      "price_display": "$150",
+      "price_display": "$200",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Assess whether the enterprise is governed, not only managed: how direction is set, how leaders are held to account, and how information reaches the people who need it.",
       "pdf_file": "eli-governance-review.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR9Mi0ptVZT",
-      "payment_link": "https://buy.stripe.com/fZucN4aaW8858xJ5OK9ws1A"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9LhGCanXR",
+      "payment_link": "https://buy.stripe.com/bJe3cu3My741g0bdhc9ws1J"
     },
     {
       "key": "eli-ip-inventory",
       "name": "The .LLab Institutional IP Inventory™",
       "phase": "Phase I · Foundations",
       "phase_key": "foundations",
-      "price_display": "$150",
+      "price_display": "$100",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Identify the methods, processes, materials and know-how that make your enterprise distinct, and decide which to document, protect, teach or license.",
       "pdf_file": "eli-ip-inventory.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR9owBLJKTZ",
-      "payment_link": "https://buy.stripe.com/eVqaEW96Scol01db949ws1z"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9gyqR8BHF",
+      "payment_link": "https://buy.stripe.com/9B66oGfvg741g0ba509ws1H"
     },
     {
       "key": "eli-leadership-bench-assessment",
@@ -218,24 +218,24 @@
       "name": "The .LLab Change Readiness Assessment™",
       "phase": "Phase II · Infrastructure Planning & Management",
       "phase_key": "infrastructure-planning",
-      "price_display": "$75",
+      "price_display": "$200",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Check, before a change begins, whether the people, leadership sponsorship and practical support are in place for it to hold.",
       "pdf_file": "eli-change-readiness-assessment.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR9cEC1t03b",
-      "payment_link": "https://buy.stripe.com/dRm3cu5UG9c9aFRfpk9ws1y"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9ddatCHfd",
+      "payment_link": "https://buy.stripe.com/dRmaEW4QCbkh6pB2Cy9ws1I"
     },
     {
       "key": "eli-decision-rights-map",
       "name": "The .LLab Decision Rights & Accountability Map™",
       "phase": "Phase II · Infrastructure Planning & Management",
       "phase_key": "infrastructure-planning",
-      "price_display": "$125",
+      "price_display": "$100",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Make it clear, in writing, who recommends, who decides, who must be consulted and who is informed for the decisions that matter most.",
       "pdf_file": "eli-decision-rights-map.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR91Yhqib5J",
-      "payment_link": "https://buy.stripe.com/4gMbJ0aaWcol7tFb949ws1E"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR98izD8MLl",
+      "payment_link": "https://buy.stripe.com/7sYfZg6YK0FDaFR7WS9ws1K"
     },
     {
       "key": "eli-leadership-transition-plan",
@@ -254,24 +254,24 @@
       "name": "The .LLab Team Effectiveness Review™",
       "phase": "Phase III · Internal Operating Systems",
       "phase_key": "operating-systems",
-      "price_display": "$150",
+      "price_display": "$200",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Show a team how well it decides, commits and follows through, and agree on the two working practices that would most improve it.",
       "pdf_file": "eli-team-effectiveness-review.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR9692vri1f",
-      "payment_link": "https://buy.stripe.com/eVq14m4QCdspeW74KG9ws1D"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9sBRiNFV2",
+      "payment_link": "https://buy.stripe.com/14AaEWdn8dsp15h6SO9ws1M"
     },
     {
       "key": "eli-operating-cadence-builder",
       "name": "The .LLab Operating Cadence & OKR Builder™",
       "phase": "Phase III · Internal Operating Systems",
       "phase_key": "operating-systems",
-      "price_display": "$150",
+      "price_display": "$100",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Build a working rhythm of weekly, monthly and quarterly reviews tied to a small set of objectives and measurable key results.",
       "pdf_file": "eli-operating-cadence-builder.pdf",
-      "stripe_price_id": "price_1UgwaFAK6n3ctuR9SRtoasw1",
-      "payment_link": "https://buy.stripe.com/dRm00i0Amcol9BN90W9ws1B"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9UHsg0kFz",
+      "payment_link": "https://buy.stripe.com/8x200i1Eq5ZX3dpa509ws1N"
     },
     {
       "key": "eli-role-knowledge-transfer-plan",
@@ -290,12 +290,12 @@
       "name": "The .LLab Succession Readiness Assessment™",
       "phase": "Phase IV · Preservation",
       "phase_key": "preservation",
-      "price_display": "$250",
+      "price_display": "$300",
       "line": "Enterprise Leadership Infrastructure™",
       "description": "Assess whether the enterprise has the plans, people and documents to survive a planned or unplanned change at the top.",
       "pdf_file": "eli-succession-readiness-assessment.pdf",
-      "stripe_price_id": "price_1UgwaGAK6n3ctuR9rTXjDpuc",
-      "payment_link": "https://buy.stripe.com/14A14m6YKewteW72Cy9ws1G"
+      "stripe_price_id": "price_1Ugws6AK6n3ctuR9FUtyBiy1",
+      "payment_link": "https://buy.stripe.com/28EeVcbf01JH5lxfpk9ws1L"
     },
     {
       "key": "creator-identity-map",

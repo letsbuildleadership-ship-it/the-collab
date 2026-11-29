@@ -52,3 +52,17 @@ test('individual membership is not an organizational license; Enterprise stays s
   assert.match(nav, /label: 'Partnership™', id: 'nav-menu-partnership'/);
   assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /pages\/enterprise\.html/);
 });
+
+test('Enterprise tiers are templated on Partnership: four ranked tiers at the same prices, each keeping the one below', () => {
+  assert.deepEqual(eli.engagements.map((e) => e.rank), [1, 2, 3, 4]);
+  assert.deepEqual(eli.engagements.map((e) => e.price_display), pricing.partnerships.map((t) => t.price_display));
+  eli.engagements.slice(1).forEach((e, i) => assert.ok(e.includes[0] === `Everything in ${eli.engagements[i].name}`, e.key));
+  for (const e of eli.engagements) assert.match(e.payment_link, /^https:\/\/buy\.stripe\.com\//);
+});
+
+test('tool prices follow their type: implementation tools $100, assessments $200, continuity plans $300', () => {
+  const price = (k) => pricing.products.find((p) => p.key === k).price_display;
+  for (const k of ['eli-decision-rights-map', 'eli-operating-cadence-builder', 'eli-role-knowledge-transfer-plan', 'eli-ip-inventory']) assert.equal(price(k), '$100', k);
+  for (const k of ['eli-leadership-bench-assessment', 'eli-team-effectiveness-review', 'eli-governance-review', 'eli-change-readiness-assessment']) assert.equal(price(k), '$200', k);
+  for (const k of ['eli-succession-readiness-assessment', 'eli-leadership-transition-plan']) assert.equal(price(k), '$300', k);
+});

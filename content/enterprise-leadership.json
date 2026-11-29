@@ -1326,7 +1326,14 @@
         "Leadership and governance assessments with the leadership team",
         "Comparison of leader and manager ratings across the five pillars",
         "A written findings report with priorities by phase"
-      ]
+      ],
+      "key": "enterprise-assessment",
+      "rank": 1,
+      "price_display": "$5,000",
+      "people": "Up to 10 people",
+      "term": "12 months",
+      "payment_link": "https://buy.stripe.com/3cI8wO82ObkheW7dhc9ws1R",
+      "phases": "Phase I"
     },
     {
       "letter": "B",
@@ -1338,10 +1345,18 @@
       ],
       "phase": "Phase II · Infrastructure Planning & Management",
       "includes": [
+        "Everything in Enterprise Assessment",
         "Decision rights, governance and operating-cadence design",
         "Change readiness planning for each initiative",
         "A written infrastructure plan with owners and dates"
-      ]
+      ],
+      "key": "enterprise-development",
+      "rank": 2,
+      "price_display": "$10,000",
+      "people": "Up to 25 people",
+      "term": "24 months",
+      "payment_link": "https://buy.stripe.com/00wfZgfvggEBbJV6SO9ws1Q",
+      "phases": "Phases I–II"
     },
     {
       "letter": "C",
@@ -1352,10 +1367,18 @@
       ],
       "phase": "Phase III · Internal Operating Systems",
       "includes": [
+        "Everything in Enterprise Development",
         "Facilitated Team Effectiveness Reviews",
         "Leadership bench and development planning",
         "Management practice and operating rhythm adoption"
-      ]
+      ],
+      "key": "enterprise-leadership-team",
+      "rank": 3,
+      "price_display": "$25,000",
+      "people": "Up to 50 people",
+      "term": "36 months",
+      "payment_link": "https://buy.stripe.com/8x214mfvgcoleW7cd89ws1O",
+      "phases": "Phases I–III"
     },
     {
       "letter": "D",
@@ -1367,10 +1390,18 @@
       ],
       "phase": "Phase IV · Preservation",
       "includes": [
+        "Everything in Leadership & Team Infrastructure",
         "Role knowledge transfer plans for critical roles",
         "Succession readiness and leadership transition planning",
         "An institutional IP inventory"
-      ]
+      ],
+      "key": "enterprise-preservation",
+      "rank": 4,
+      "price_display": "$50,000",
+      "people": "Organization-wide",
+      "term": "Life of the enterprise",
+      "payment_link": "https://buy.stripe.com/8x214m96Sdsp3dp2Cy9ws1P",
+      "phases": "Phases I–IV"
     }
   ],
   "access": [
@@ -1392,21 +1423,11 @@
     [
       "Enterprise License",
       "Organizational use",
-      "Use of the collection across teams, in internal training or facilitated by your own staff. Granted only in a written Enterprise agreement with The Co.LLab™."
+      "Use of the collection across teams, in internal training or facilitated by your own staff. Included in every Enterprise tier for that tier's people and term."
     ]
   ],
   "pricing": {
-    "_note": "Engagement fees are published starting points; each engagement and license is scoped in a written agreement.",
-    "license": [
-      "Enterprise License",
-      "from $3,500/yr",
-      "Up to 25 people in one organization, internal use and staff facilitation of the collection; additional people and multi-year terms by agreement."
-    ],
-    "engagements": {
-      "A": "from $7,500",
-      "B": "from $15,000",
-      "C": "from $12,000",
-      "D": "from $10,000"
-    }
+    "_note": "Each tier includes everything in the tier below and an Enterprise License for its people and term, the same structure as Partnership™. Purchase is followed by a written engagement agreement confirming scope and schedule.",
+    "tools": "Individual tools are priced by type: implementation tools $100, assessments $200, continuity plans $300."
   }
 }
