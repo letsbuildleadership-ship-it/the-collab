@@ -946,6 +946,86 @@
         ["Documented core operations and three health measures beyond revenue.", "Review the measures every quarter with your leadership team."],
         ["Recorded IP and a written succession or transition plan.", "Review both each year, and with qualified advisors before any transfer."]
       ]
+    },
+    "eli-leadership-bench-assessment": {
+      "guide": [
+        ["A written list of critical roles and who could step into each.", "Agree on it with your leadership team in one meeting."],
+        ["A development plan for each emerging leader, with an owner and a review date.", "Start with the role that has no successor."],
+        ["Scheduled development time and real stretch assignments.", "Put one on the calendar this month."],
+        ["A bench review twice a year and a written interim plan for the top role.", "Store both where the board or owner can find them."]
+      ]
+    },
+    "eli-team-effectiveness-review": {
+      "guide": [
+        ["A shared statement of the team's purpose and decision scope.", "Write it together; keep it to one page."],
+        ["A norm for open disagreement and full commitment after a decision.", "Name it out loud at the start of each meeting for a month."],
+        ["Owner and deadline on every decision, tracked in one list.", "Review the list at the start of the next meeting."],
+        ["A quarterly team review and written working agreements.", "Book the next review before this session ends."]
+      ]
+    },
+    "eli-decision-rights-map": {
+      "guide": [
+        ["A list of key recurring decisions and who decides each in practice.", "Draft it from the last 90 days of real decisions."],
+        ["Written decision rights and approval limits by level.", "Agree them with the leadership team; publish one page."],
+        ["Decisions made at the mapped level and communicated within a week.", "Track escalations for one month."],
+        ["A decision map reviewed after any structural change.", "Name an owner and store it with your governance documents."]
+      ]
+    },
+    "eli-governance-review": {
+      "guide": [
+        ["Written priorities and an independent review of direction.", "Even a small enterprise can name an advisor."],
+        ["Agendas, written outcomes and written role descriptions.", "Start with the top three leadership roles."],
+        ["Decisions explained, information that does not depend on one person.", "Set one standing communication rhythm."],
+        ["Current governance documents in one place, reviewed yearly.", "Assign an owner and a review month."]
+      ]
+    },
+    "eli-operating-cadence-builder": {
+      "guide": [
+        ["Three or fewer objectives with measurable key results.", "Draft them in one leadership session."],
+        ["One owner per key result, linked to team goals.", "Publish the owners."],
+        ["A fixed weekly review and a visible scoreboard.", "Keep the meeting under 30 minutes."],
+        ["Quarter-end scoring and a written record of lessons.", "Store the record with last quarter's."]
+      ]
+    },
+    "eli-change-readiness-assessment": {
+      "guide": [
+        ["A two-sentence case for change and a committed sponsor.", "Confirm the sponsor's time before launch."],
+        ["A map of who is affected and a plan in small, reversible steps.", "Test the first step with one team."],
+        ["Training before go-live and one place to report problems.", "Publish the reporting channel."],
+        ["Measures at 30 and 90 days and documented new practice.", "Book the 90-day review now."]
+      ]
+    },
+    "eli-ip-inventory": {
+      "guide": [
+        ["A list of distinct methods and know-how.", "Ask customers and staff what you do differently."],
+        ["An owner and a decided use for each asset.", "Mark each internal, teach or license."],
+        ["Usable documentation and confidentiality practice.", "Start with the single most important method."],
+        ["Secure storage, version control and professional advice.", "Book a consultation with an IP attorney if licensing is likely."]
+      ]
+    },
+    "eli-role-knowledge-transfer-plan": {
+      "guide": [
+        ["A list of unique tasks and key relationships.", "The role holder drafts it in one sitting."],
+        ["Recorded access and explained judgment calls.", "Use a password manager, never a document, for credentials."],
+        ["A named successor practicing core tasks; written routines.", "Schedule one shadowing session a month."],
+        ["A plan kept with the role and reviewed every six months.", "Store it with the role description."]
+      ]
+    },
+    "eli-succession-readiness-assessment": {
+      "guide": [
+        ["An emergency succession plan and shared access to essentials.", "Write a one-page emergency plan this month."],
+        ["A transition timeline and candidates in development.", "Name candidates privately with the owner or board."],
+        ["Shared key relationships and clear successor authority.", "Introduce a second contact to your top relationships."],
+        ["A yearly reviewed plan and professional advice.", "Book the annual review."]
+      ]
+    },
+    "eli-leadership-transition-plan": {
+      "guide": [
+        ["A decided scope and timeline, and what must be preserved.", "Write both in one page."],
+        ["Responsibilities assigned and measurable milestones.", "Review the milestones quarterly."],
+        ["The incoming leader deciding early; a planned communication order.", "Draft the announcement sequence."],
+        ["A defined post-handover role and 90-day and one-year reviews.", "Put both reviews on the calendar."]
+      ]
     }
   }
 }

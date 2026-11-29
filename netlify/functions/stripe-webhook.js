@@ -13,6 +13,7 @@ const { fulfillCheckoutSession, revokeMembership, reactivateMembership, cancelRe
 const COMPLETED = new Set(['paid', 'no_payment_required']);
 const store = require('./lib/store');
 const { sendPurchaseConfirmation } = require('./lib/purchase-email');
+const { sendEnterpriseWelcome } = require('./lib/enterprise-welcome');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -57,6 +58,7 @@ exports.handler = async (event) => {
         await cancelReplacedSubscriptions(result, stripe);
         // Confirmation email is sent only here (not in verify-session), once per session.
         await sendPurchaseConfirmation(result, session);
+        await sendEnterpriseWelcome(result, session);
         break;
       }
 

@@ -1,0 +1,150 @@
+{
+ "key": "eli-operating-cadence-builder",
+ "open": false,
+ "collection": "eli",
+ "title": "The .LLab Operating Cadence & OKR Builder™",
+ "phase": "Phase III · Internal Operating Systems",
+ "archetype": "workbook",
+ "intro": "A tool from Enterprise Leadership Infrastructure™ (Pillar 03 · Operational & Technology Infrastructure). Build a working rhythm of weekly, monthly and quarterly reviews tied to a small set of objectives and measurable key results. It applies OKRs and Lean (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.",
+ "pdfTitle": "The .LLab Operating Cadence & OKR Builder™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "OKRs",
+  "Lean"
+ ],
+ "related": [
+  "operating-system",
+  "build-plan",
+  "alignment-map"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We have no more than three objectives for this quarter, and everyone knows them.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "Each objective has measurable key results, not activities.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "Write your top objective for the quarter and two key results you could score with a number."
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Each key result has exactly one owner.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Team goals visibly connect to the enterprise's objectives.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Which current goal is really an activity? Rewrite it as a result."
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We review progress weekly in a short, fixed meeting.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Progress is visible to the whole team without asking anyone.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Describe your weekly, monthly and quarterly review: who attends, how long, what is decided."
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "At quarter end, we score our key results and record what we learned.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Our operating rhythm would continue if its organizer were away for a month.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Where will the quarter's scores and lessons be kept for the next leadership team?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "Our objectives for this quarter, the owner of each key result, and the date of our first weekly review:"
+ }
+}

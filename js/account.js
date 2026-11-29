@@ -821,11 +821,64 @@
   }
 
 
+
+  /* The Co.LLab™ Enterprise: the purchaser's roster (add people by email; each is emailed
+   * their access and first steps) or a teammate's access line. */
+  async function enterpriseApi(body) {
+    const res = await fetch('/.netlify/functions/enterprise-team', body
+      ? { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+      : { credentials: 'include' });
+    let data = {};
+    try { data = await res.json(); } catch (e) { /* empty */ }
+    return { ok: res.ok, data };
+  }
+  const enterpriseDate = (iso) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  function enterpriseHtml(v) {
+    if (v.role === 'member') {
+      return `<div class="founder-card" style="margin-top:2rem;"><div class="founder-card-badge">The Co.LLab™ Enterprise · ${esc(v.tierLabel)}</div>
+        <h3 style="margin:0.75rem 0 0;">Access through your enterprise</h3>
+        <p class="founder-card-copy">${v.sponsorName ? `${esc(v.sponsorName)} added you. ` : ''}Your Enterprise Leadership Infrastructure™ tools are below in your quests, through ${esc(enterpriseDate(v.expiresAt))}.</p></div>`;
+    }
+    const left = Math.max(0, v.people - v.members.length);
+    const members = v.members.map((m) => `<li style="display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:0.5rem 0; border-top:1px solid var(--hairline);"><span>${esc(m.email)}</span><button type="button" class="pill mini" data-ent-remove="${esc(m.email)}">Remove</button></li>`).join('');
+    return `<div class="founder-card" style="margin-top:2rem;"><div class="founder-card-badge">The Co.LLab™ Enterprise · Tier ${esc(v.letter)} · ${esc(v.tierLabel)}</div>
+      <h3 style="margin:0.75rem 0 0;">Your enterprise engagement</h3>
+      <p class="founder-card-copy">${esc(v.peopleLabel)} · ${v.lifetime ? 'for the life of the enterprise' : `through ${esc(enterpriseDate(v.expiresAt))}`}. Your tools: ${v.tools.map((t) => `<a href="quest.html?key=${encodeURIComponent(t.key)}" style="text-decoration:underline;">${esc(t.name.replace('The .LLab ', ''))}</a>`).join(', ')}.</p>
+      <span class="founder-card-label" style="display:block; margin-top:1.25rem;">Your people · ${v.members.length + 1} of ${v.people >= 500 ? 'your organization' : v.people + 1}</span>
+      <ul style="list-style:none; padding:0; margin:0.5rem 0 0;"><li style="padding:0.5rem 0;">You (purchaser)</li>${members}</ul>
+      ${left ? `<form id="ent-add" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;"><input id="ent-emails" type="text" required placeholder="Emails, separated by commas" style="flex:1; min-width:220px; background:transparent; border:1px solid var(--hairline-strong); border-radius:999px; padding:0.55em 1em; color:inherit;" /><button class="pill pill--solid" type="submit">Add and email them <span class="arrow">→</span></button></form>
+      <p class="founder-card-copy" style="font-size:0.8rem;">Each person is emailed their access and first steps. ${v.people >= 500 ? '' : `${left} places left.`}</p>` : ''}
+      <p class="subhead" id="ent-error" style="font-size:0.85rem;" hidden></p></div>`;
+  }
+  async function loadEnterprise() {
+    const wrap = $('enterprise-group');
+    if (!wrap) return;
+    const r = await enterpriseApi();
+    if (!r.ok || r.data.role === 'none') { wrap.hidden = true; return; }
+    const draw = (v) => {
+      wrap.innerHTML = enterpriseHtml(v);
+      wrap.hidden = false;
+      const form = $('ent-add');
+      if (form) form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const emails = $('ent-emails').value.split(/[\s,;]+/).filter(Boolean);
+        const res = await enterpriseApi({ action: 'add', emails });
+        if (res.ok) draw(res.data); else { $('ent-error').textContent = res.data.error || 'Something went wrong.'; $('ent-error').hidden = false; }
+      });
+      wrap.querySelectorAll('[data-ent-remove]').forEach((b) => b.addEventListener('click', async () => {
+        const res = await enterpriseApi({ action: 'remove', email: b.getAttribute('data-ent-remove') });
+        if (res.ok) draw(res.data);
+      }));
+    };
+    draw(r.data);
+  }
+
   function renderDashboard(data) {
     data.activityProgress = data.activityProgress || {};
     state.data = data;
 
     $('account-email').textContent = data.email;
+    loadEnterprise();
     const freeNote = $('free-member-note');
     if (freeNote) freeNote.hidden = data.memberType !== 'free';
     const verifyNote = $('email-verify-note');
@@ -942,7 +995,8 @@
     // Open quests in two groups: The .LLab Enterprise Systems Library™ (established methods inside The IV Phases™), then the rest.
     const openGroups = [
       ['The .LLab Enterprise Systems Library™ · free to start', (data.openQuests || []).filter((q) => q.library), 'enterprise-systems-library.html'],
-      ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library), null],
+      ['Enterprise Leadership Infrastructure™ · free to start', (data.openQuests || []).filter((q) => q.collection === 'eli'), 'enterprise-leadership-infrastructure.html'],
+      ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library && q.collection !== 'eli'), null],
     ];
     openGroups.forEach(([title, list, more]) => {
       if (!list.length) return;
@@ -957,7 +1011,7 @@
         const card = itemCard({ name: esc(oq.name), actionsHtml: `<a class="pill pill--solid" href="quest.html?key=${encodeURIComponent(oq.key)}">${label} <span class="arrow">→</span></a>` });
         const desc = document.createElement('p');
         desc.className = 'item-desc';
-        desc.textContent = oq.library ? `${oq.phase}. Applies ${(oq.methods || []).join(', ')}.` : oq.description;
+        desc.textContent = (oq.library || oq.collection === 'eli') ? `${oq.phase}. Applies ${(oq.methods || []).join(', ')}.` : oq.description;
         card.insertBefore(desc, card.querySelector('.item-actions'));
         grid.appendChild(card);
       });

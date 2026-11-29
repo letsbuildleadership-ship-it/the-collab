@@ -44,6 +44,34 @@ function slug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+/**
+ * The Co.LLab™ Enterprise: the purchaser keeps the tier's tools; up to `people`
+ * teammates get them for the term (enterprise-team.js). A higher tier never
+ * downgrades; the roster and step history carry over.
+ */
+function applyEnterprise(record, entry, session) {
+  const purchasedAt = session.created ? new Date(session.created * 1000) : new Date();
+  const expiresAt = addMonths(purchasedAt, entry.term_months || 12).toISOString();
+  const prior = record.enterprise || {};
+  const keepPrior = prior.key && pricing.entryForKey(prior.key) && (pricing.entryForKey(prior.key).rank || 0) > (entry.rank || 0) && prior.expiresAt > purchasedAt.toISOString();
+  const tier = keepPrior ? pricing.entryForKey(prior.key) : entry;
+  const keys = pricing.enterpriseGrantKeysFor(tier.key);
+  record.enterprise = {
+    key: tier.key,
+    tierLabel: tier.tier_label,
+    letter: tier.letter,
+    phases: tier.phases,
+    people: tier.people,
+    purchasedAt: prior.sessionId === session.id ? prior.purchasedAt : purchasedAt.toISOString(),
+    expiresAt: prior.expiresAt && prior.expiresAt > expiresAt ? prior.expiresAt : expiresAt,
+    sessionId: session.id,
+    grantedKeys: keys,
+    members: prior.members || [],
+    stepsSent: prior.sessionId === session.id ? prior.stepsSent || [] : [],
+  };
+  return keys;
+}
+
 function applyPartnership(record, entry, session) {
   const purchasedAt = session.created ? new Date(session.created * 1000) : new Date();
   const termMonths = entry.term_months || 12;
@@ -161,6 +189,10 @@ async function fulfillCheckoutSession(session, priceIds) {
       if (credit > 0 && record.founder) {
         record.founder.partnershipCreditUsed = { amount: credit, sessionId: session.id || null, at: new Date().toISOString() };
       }
+    }
+
+    if (entry.kind === 'enterprise') {
+      for (const k of applyEnterprise(record, entry, session)) grantedKeys.push(k);
     }
 
     // One-time products (e.g. a Founder level) can include free .LLab products.

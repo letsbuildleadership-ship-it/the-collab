@@ -11,6 +11,9 @@
   schedule = "0 14 * * 1"
 
 # Daily: emails members a 30, 90 or 365-day check-in on a quest commitment when one comes due (15:20 UTC).
+[functions."enterprise-steps"]
+  schedule = "40 15 * * *"
+
 [functions."checkin-reminders"]
   schedule = "20 15 * * *"
 
@@ -367,6 +370,66 @@
 
 [[redirects]]
   from = "/content/library/diagnostic.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-change-readiness-assessment.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-decision-rights-map.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-governance-review.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-ip-inventory.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-leadership-bench-assessment.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-leadership-transition-plan.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-operating-cadence-builder.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-role-knowledge-transfer-plan.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-succession-readiness-assessment.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/eli-team-effectiveness-review.pdf"
   to = "/404"
   status = 404
   force = true

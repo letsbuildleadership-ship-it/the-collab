@@ -73,6 +73,16 @@ const ALL_DOCS = [
   'legacy-infrastructure-plan',
   'legacy-operating-systems-manual',
   'legacy-preservation-vault',
+  'eli-leadership-bench-assessment',
+  'eli-team-effectiveness-review',
+  'eli-decision-rights-map',
+  'eli-governance-review',
+  'eli-operating-cadence-builder',
+  'eli-change-readiness-assessment',
+  'eli-ip-inventory',
+  'eli-role-knowledge-transfer-plan',
+  'eli-succession-readiness-assessment',
+  'eli-leadership-transition-plan',
 ];
 
 // Runs inside the rendered page. Finds every place a customer is meant to

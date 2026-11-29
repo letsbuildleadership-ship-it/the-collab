@@ -1,0 +1,149 @@
+{
+ "key": "eli-change-readiness-assessment",
+ "open": false,
+ "collection": "eli",
+ "title": "The .LLab Change Readiness Assessment™",
+ "phase": "Phase II · Infrastructure Planning & Management",
+ "archetype": "workbook",
+ "intro": "A tool from Enterprise Leadership Infrastructure™ (Pillar 03 · Operational & Technology Infrastructure). Check, before a change begins, whether the people, leadership sponsorship and practical support are in place for it to hold. It applies Change Management and DevOps (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.",
+ "pdfTitle": "The .LLab Change Readiness Assessment™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Change Management",
+  "DevOps"
+ ],
+ "related": [
+  "build-plan",
+  "operating-system"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We can explain in two sentences why this change is needed now.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "A senior leader visibly sponsors this change and will stay involved.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "What is the change, and what happens if we do not make it?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "We know exactly who this change affects and how their work will differ.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "The change is planned in small steps that can be tested and reversed.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Who is most affected, and what will they need to stop, start or continue?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "People affected will be trained before they are expected to use the new way.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "There is a clear place to report problems once the change goes live.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "What resistance do you expect, and what would address the reason behind it?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "We have decided how we will know, at 90 days, that the change has held.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "The new way will be documented so it survives turnover.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "What measure will you check at 30 and 90 days, and who will check it?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The change, its sponsor, the first small step, and its launch date:"
+ }
+}

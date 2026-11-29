@@ -56,7 +56,24 @@ function buildIndex() {
     if (p.stripe_price_id) byPriceId.set(p.stripe_price_id, p.key);
   }
 
+  // The Co.LLab™ Enterprise tiers (A–D), templated on Partnership.
+  for (const t of registry.enterprise_tiers || []) {
+    byKey.set(t.key, { ...t, kind: 'enterprise' });
+    if (t.stripe_price_id) byPriceId.set(t.stripe_price_id, t.key);
+  }
+
   return { byKey, byPriceId };
+}
+
+const ELI_LINE = 'Enterprise Leadership Infrastructure™';
+const PHASE_ORDER = ['foundations', 'infrastructure-planning', 'operating-systems', 'preservation'];
+/** Every Enterprise tier integrates all four of The IV Phases™: it grants every Enterprise Leadership Infrastructure™ tool. */
+function enterpriseGrantKeysFor(key) {
+  if (!(registry.enterprise_tiers || []).some((x) => x.key === key)) return [];
+  return (registry.products || []).filter((p) => p.line === ELI_LINE && PHASE_ORDER.includes(p.phase_key)).map((p) => p.key);
+}
+function enterpriseTiers() {
+  return registry.enterprise_tiers || [];
 }
 
 let cached = null;
@@ -419,4 +436,7 @@ module.exports = {
   partnershipRank,
   eligibleReleaseKeys,
   membershipKeys,
+  enterpriseGrantKeysFor,
+  enterpriseTiers,
+  ELI_LINE,
 };

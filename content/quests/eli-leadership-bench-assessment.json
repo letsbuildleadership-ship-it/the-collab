@@ -1,0 +1,150 @@
+{
+ "key": "eli-leadership-bench-assessment",
+ "open": false,
+ "collection": "eli",
+ "title": "The .LLab Leadership Bench & Readiness Assessment™",
+ "phase": "Phase I · Foundations",
+ "archetype": "workbook",
+ "intro": "A tool from Enterprise Leadership Infrastructure™ (Pillar 01 · Leadership & Talent Infrastructure). Find out how deep your leadership bench really is: who could step into each critical role, how ready they are, and what development would close the gap. It applies Systems Thinking and Knowledge Management (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.",
+ "pdfTitle": "The .LLab Leadership Bench & Readiness Assessment™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "Systems Thinking",
+  "Knowledge Management"
+ ],
+ "related": [
+  "strength-map",
+  "leadership-identity-profile",
+  "foundations-assessment"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We have named the roles the enterprise could not run without for 90 days.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "For each of those roles, at least one other person could step in within a month.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "List your critical roles. Beside each, name who could step in today, or write 'no one'."
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "We judge leadership readiness against written expectations, not personal impressions.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Every emerging leader has a development plan with one owner and a review date.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Which one critical role has no ready successor, and what would make someone ready within a year?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Managers spend scheduled time developing the people who could replace them.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "We give emerging leaders real decisions to make, with support, before they need to.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "What stretch assignment could your strongest emerging leader take on this quarter?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "We review the leadership bench at least twice a year at the leadership level.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "If our top leader left tomorrow, an interim plan already exists in writing.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Where will the bench review live, who owns it, and when is the next one?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The one critical role I will build a successor for first, the person, and our first development conversation date:"
+ }
+}

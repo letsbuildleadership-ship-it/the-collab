@@ -1,0 +1,150 @@
+{
+ "key": "eli-decision-rights-map",
+ "open": false,
+ "collection": "eli",
+ "title": "The .LLab Decision Rights & Accountability Map™",
+ "phase": "Phase II · Infrastructure Planning & Management",
+ "archetype": "workbook",
+ "intro": "A tool from Enterprise Leadership Infrastructure™ (Pillar 02 · Organizational Architecture). Make it clear, in writing, who recommends, who decides, who must be consulted and who is informed for the decisions that matter most. It applies COBIT® and Systems Thinking (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.",
+ "pdfTitle": "The .LLab Decision Rights & Accountability Map™",
+ "minAnswered": 0.6,
+ "scaleHint": "Rate each statement 1 to 5: 1 = not in place, 3 = in place in parts, 5 = in place, practiced and written down.",
+ "methods": [
+  "COBIT®",
+  "Systems Thinking"
+ ],
+ "related": [
+  "decision-principles-playbook",
+  "alignment-map",
+  "build-plan"
+ ],
+ "upsell": null,
+ "bands": [
+  {
+   "label": "8–18 · Emerging",
+   "copy": "The parts are there, but much of it still depends on people rather than systems. Start with your lowest phase: one owner, one written step and one review date."
+  },
+  {
+   "label": "19–30 · Developing",
+   "copy": "Real infrastructure is in place in places. The gaps sit between the parts: name each one, give it an owner and give it a rhythm."
+  },
+  {
+   "label": "31–40 · Established",
+   "copy": "A strong base. The work now is to keep it current, teach it to others and make sure it outlasts the people who built it."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "We have listed the recurring decisions that most affect our results.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n2",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "scale",
+   "prompt": "For each of those decisions, exactly one role has the final say.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n3",
+   "section": "Phase I · Foundations",
+   "phase": 0,
+   "type": "text",
+   "prompt": "List five decisions that often stall or come back to the top leader. Who decides each today?"
+  },
+  {
+   "id": "n4",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "Spending and approval limits are written down for each management level.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n5",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "scale",
+   "prompt": "People know whom they must consult before a decision, and whom they only need to inform.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n6",
+   "section": "Phase II · Infrastructure Planning & Management",
+   "phase": 1,
+   "type": "text",
+   "prompt": "Which decision should move to a lower level, and what would that person need to make it well?"
+  },
+  {
+   "id": "n7",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "Decisions are made at the level written in our map, not escalated out of habit.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n8",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "scale",
+   "prompt": "When a decision is made, the people affected hear about it within a week.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n9",
+   "section": "Phase III · Internal Operating Systems",
+   "phase": 2,
+   "type": "text",
+   "prompt": "Where do decisions get made twice or undone later? Why?"
+  },
+  {
+   "id": "n10",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "Our decision map is reviewed after every change in structure or leadership.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n11",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "scale",
+   "prompt": "A new manager can find out what they may decide without asking.",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "n12",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Who will own the decision map, and where will it be published?"
+  },
+  {
+   "id": "n13",
+   "section": "Phase IV · Preservation",
+   "phase": 3,
+   "type": "text",
+   "prompt": "Which customers, partners or community members would notice this work, and how would it protect revenue or the long-term value of the enterprise?"
+  }
+ ],
+ "closing": {
+  "id": "commit",
+  "type": "text",
+  "prompt": "The first decision we will move, the role that will now own it, and the date it takes effect:"
+ }
+}

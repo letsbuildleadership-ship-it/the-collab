@@ -82,8 +82,8 @@ const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const lowerFirst = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
 
 function publicQuest(q) {
-  const { key, title, phase, archetype, intro, nodes, closing, upsell, minAnswered, scaleHint, extend, shortPath, guide, editionOf: edition, direction, methods, library } = q;
-  return { key, title, phase, archetype, intro, nodes, closing, omni: OMNI, upsell, minAnswered, scaleHint, extend: extend || [], shortPath: shortPath || null, guide: guide || null, editionOf: edition || null, direction: direction || null, methods: methods || [], library: Boolean(library), related: relatedIp(q) };
+  const { key, title, phase, archetype, intro, nodes, closing, upsell, minAnswered, scaleHint, extend, shortPath, guide, editionOf: edition, direction, methods, library, collection } = q;
+  return { key, title, phase, archetype, intro, nodes, closing, omni: OMNI, upsell, minAnswered, scaleHint, extend: extend || [], shortPath: shortPath || null, guide: guide || null, editionOf: edition || null, direction: direction || null, methods: methods || [], library: Boolean(library), collection: collection || null, related: relatedIp(q) };
 }
 
 // The .LLab Enterprise Systems Library™ (content/enterprise-library.json): each library quest names the

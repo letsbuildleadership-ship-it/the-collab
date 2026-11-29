@@ -83,7 +83,9 @@ function partnershipReleaseKeys(record) {
 }
 
 function effectiveEntitlements(record, now) {
-  const stored = [...((record && record.entitlements) || []), ...partnershipReleaseKeys(record), ...((record && record.seatGrantedKeys) || [])];
+  const eo = record && record.enterpriseOf;
+  const enterpriseKeys = eo && eo.expiresAt > (now ? new Date(now) : new Date()).toISOString() ? eo.keys || [] : [];
+  const stored = [...((record && record.entitlements) || []), ...partnershipReleaseKeys(record), ...((record && record.seatGrantedKeys) || []), ...enterpriseKeys];
   const memberships = (record && record.memberships) || {};
   const active = new Set(activeMembershipKeys(record, now));
 
