@@ -26,10 +26,13 @@ test('architecture page: every IP link opens a real product preview', () => {
 });
 
 test('architecture page: methodologies are attributed, never claimed', () => {
-  for (const m of ['Systems Thinking', 'ITIL®', 'Six Sigma', 'DevOps', 'Agile', 'Lean', 'COBIT®', 'OKRs', 'Change Management', 'Knowledge Management']) assert.ok(body.includes(`<th scope="row">${m}</th>`), m);
+  for (const m of ['Systems Thinking', 'ITIL®', 'Six Sigma®', 'DevOps', 'Agile', 'Lean', 'COBIT®', 'OKRs', 'Change Management', 'Knowledge Management']) assert.ok(body.includes(`<th scope="row">${m}</th>`), m);
   assert.match(body, /do not own them/);
   assert.match(body, /do not offer certification or accreditation/);
-  assert.match(body, /ITIL® is a registered trademark of AXELOS Limited/);
+  assert.match(body, /ITIL® is a registered trademark of the PeopleCert group/);
+  assert.match(body, /Six Sigma® is a registered trademark of Motorola/);
+  assert.match(body, /not guaranteed results/);
+  assert.match(body, /no equity, ownership or financial return/);
   assert.match(body, /COBIT® is a registered trademark of ISACA/);
 });
 
