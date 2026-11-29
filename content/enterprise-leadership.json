@@ -1418,16 +1418,16 @@
     [
       "The .LLab Membership™",
       "Individual use",
-      "Every Enterprise Leadership Infrastructure™ tool unlocked, with the full Infrastructure Analysis™, PDF reports, retake comparisons and every IV Phases™ product. Membership covers your own use; it does not license the IP for use across an organization."
+      "Every Enterprise Leadership Infrastructure™ tool unlocked, with the full Infrastructure Analysis™, PDF reports, retake comparisons and every IV Phases™ product. Membership covers your own use; use across an enterprise comes with an Enterprise tier."
     ],
     [
-      "Enterprise License",
-      "Organizational use",
-      "Use of the collection across teams, in internal training or facilitated by your own staff. Included in every Enterprise tier for that tier's people and term."
+      "Enterprise tiers",
+      "Enterprise use",
+      "Your enterprise uses the collection across its teams, in internal training and in sessions your own staff lead, for the people and term of its tier."
     ]
   ],
   "pricing": {
-    "_note": "Each tier includes everything in the tier below and an Enterprise License for its people and term, the same structure as Partnership™. Purchase is followed by a written engagement agreement confirming scope and schedule.",
+    "_note": "Each tier includes everything in the tier below, and your enterprise uses the IP for that tier's people and term, the same structure as Partnership™. Purchase is followed by a written engagement agreement confirming scope and schedule.",
     "tools": "Individual tools are priced by type: implementation tools $100, assessments $200, continuity plans $300."
   }
 }

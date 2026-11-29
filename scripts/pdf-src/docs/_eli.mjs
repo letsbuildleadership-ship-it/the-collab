@@ -32,6 +32,6 @@ export function eliDoc(key) {
       key, outFile: `${key}.pdf`, docTitle: t.name,
       cover: { eyebrow: `${pr.phase} — Enterprise Leadership Infrastructure™`, title: `The .LLab ${lead} <strong>${rest.replace('™', '')}</strong>™`, subtitle: e(t.purpose), phase: `${ROMAN[t.phase]} · ${PH[t.phase]}`, price: pr.price_display, footerRight: `Pillar ${t.pillar} · ${pillar.name}` },
     },
-    contentHtml: foundationsDoc({ title: t.name, tagline: `Enterprise Leadership Infrastructure™ · Pillar ${t.pillar} · ${pillar.name}`, intro: e(t.purpose), steps, principle: e(pillar.question), closing: 'Organizational use across teams requires an Enterprise License from The Co.LLab™.' }),
+    contentHtml: foundationsDoc({ title: t.name, tagline: `Enterprise Leadership Infrastructure™ · Pillar ${t.pillar} · ${pillar.name}`, intro: e(t.purpose), steps, principle: e(pillar.question), closing: 'The Co.LLab™ owns this IP; you use it. Use across an enterprise comes with a tier of The Co.LLab™ Enterprise.' }),
   };
 }

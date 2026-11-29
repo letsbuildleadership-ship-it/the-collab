@@ -55,7 +55,7 @@ export const MENU = [
     'Engagements',
     ['enterprise#engagements', 'Assessment, Development, Leadership & Team, Preservation', 'The Four Engagements'],
     ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
-    ['enterprise#licensing', 'Licensing', 'Enterprise Licensing'],
+    ['enterprise#ownership', 'Ownership & Use', 'Ownership & Use'],
     ['enterprise#inquiry', 'Enterprise Inquiry', 'Enterprise Inquiry'],
   ] },
   { label: 'Partnership™', id: 'nav-menu-partnership', cls: 'nav-more nav-group', items: [
