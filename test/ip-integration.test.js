@@ -60,7 +60,7 @@ test('the preview says plainly what is included with Membership and what is a se
   assert.match(cardOf('values-charter'), /Included with The \.LLab Membership™/);
   assert.match(cardOf('creator-identity-map'), /not included in The \.LLab Membership™/);
   assert.match(cardOf('blueprint-phase1'), /Not included in The \.LLab Membership™/);
-  assert.match(cardOf('legacy-preservation-vault'), /Partner-only IP\. Included with/);
+  assert.match(cardOf('legacy-preservation-vault'), /Partnership IP\. Included with [^<]*, or buy it on its own to keep\. Not part of The \.LLab Membership™/);
 });
 
 test('the shop explains how IP works inside The .LLab; the .LLab page links to it', () => {

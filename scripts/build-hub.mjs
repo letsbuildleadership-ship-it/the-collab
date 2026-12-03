@@ -16,6 +16,8 @@ const FOUR = new Set(['strength-map', 'values-charter', 'leadership-identity-pro
 const isCreator = (p) => /^creator|^creative/.test(p.key);
 const BUILD = 'The .LLab Creator Business Build™';
 const isBuild = (p) => p.line === 'creator-build';
+const ELI = 'Enterprise Leadership Infrastructure™';
+const isEli = (p) => p.line === ELI;
 const isFounders = (p) => (p.phase || '').includes('The Co.LLab Founders Organization™') && !p.retired_from_sale;
 
 import { PDFDocument } from 'pdf-lib';
@@ -67,13 +69,13 @@ const add = (o) => items.push(o);
 const partnerLevels = (key) => reg.partnerships.filter((t) => (t.grants || []).includes(key)).map((t) => t.tier_label);
 
 for (const t of reg.partnerships) {
-  add({ kind: 'partner', group: 'Partnerships', cats: ['partnerships'], badge: 'Partnership™', line: 'Partnership™', name: t.tier_label, tag: `${t.headline || ''} ${t.legacy_line || ''}`.trim(), meta: `${t.seats} seat${t.seats === 1 ? '' : 's'} · ${t.term_months >= 1200 ? 'Lifetime' : `${t.term_months / 12} year${t.term_months === 12 ? '' : 's'}`} of membership`, price: t.price_display, sort: dollars(t.price_display), buttons: buy(t.payment_link), mark: t.tier_label });
+  add({ kind: 'partner', fam: 'partnerships', group: 'Partnerships', cats: ['partnerships'], badge: 'Partnership™', line: 'Partnership™', name: t.tier_label, tag: `${t.headline || ''} ${t.legacy_line || ''}`.trim(), meta: `${t.seats} seat${t.seats === 1 ? '' : 's'} · ${t.term_months >= 1200 ? 'Lifetime' : `${t.term_months / 12} year${t.term_months === 12 ? '' : 's'}`} of membership`, price: t.price_display, sort: dollars(t.price_display), buttons: buy(t.payment_link), mark: t.tier_label });
 }
 for (const m of reg.memberships) {
-  add({ kind: 'member', group: 'Memberships', cats: ['memberships'], badge: 'Membership', line: 'Membership', name: m.name, tag: tagline(m.description), meta: m.unlocks_catalog ? 'Every IV Phases™ product, plus the Infrastructure Analysis™' : '', price: m.plans.map((pl) => pl.price_display).join(' · '), sort: dollars(m.plans[0].price_display), buttons: m.plans.map((pl) => buy(pl.payment_link, pl.price_display)).join(''), mark: m.name.replace(/™$/, '') });
+  add({ kind: 'member', fam: 'memberships', group: 'Memberships', cats: ['memberships'], badge: 'Membership', line: 'Membership', name: m.name, tag: tagline(m.description), meta: m.unlocks_catalog ? 'Every IV Phases™ product, plus the Infrastructure Analysis™' : '', price: m.plans.map((pl) => pl.price_display).join(' · '), sort: dollars(m.plans[0].price_display), buttons: m.plans.map((pl) => buy(pl.payment_link, pl.price_display)).join(''), mark: m.name.replace(/™$/, '') });
 }
 for (const p of reg.products.filter(isFounders)) {
-  add({ kind: 'product', group: 'The Co.LLab Founders Organization™', cats: ['founders'], badge: 'The Co.LLab Founders Organization™', line: 'The Co.LLab Founders Organization™', name: p.name.replace(/^The Co\.LLab Founders Organization™ — /, ''), tag: tagline(p.description), meta: '', price: p.price_display, sort: dollars(p.price_display), buttons: buy(p.payment_link), mark: p.name.replace(/^The Co\.LLab Founders Organization™ — /, '') });
+  add({ kind: 'product', fam: 'founders', group: 'The Co.LLab Founders Organization™', cats: ['founders'], badge: 'The Co.LLab Founders Organization™', line: 'The Co.LLab Founders Organization™', name: p.name.replace(/^The Co\.LLab Founders Organization™ — /, ''), tag: tagline(p.description), meta: '', price: p.price_display, sort: dollars(p.price_display), buttons: buy(p.payment_link), mark: p.name.replace(/^The Co\.LLab Founders Organization™ — /, '') });
 }
 
 // "Look inside": a preview of each IP before purchase, built only from the product's own published
@@ -84,12 +86,13 @@ const sectionName = (s) => String(s).replace(/^The IV Phases™ · ([IV]+) · (.
 function accessLine(p, kind) {
   if (kind === 'partner-ip') {
     const levels = partnerLevels(p.key);
-    return `Partner-only IP. Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}${p.payment_link ? '; also licensed on its own here' : ''}. Not part of The .LLab Membership™.`;
+    return `Partnership IP. Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}${p.payment_link ? ', or buy it on its own to keep' : ''}. Not part of The .LLab Membership™.`;
   }
   if (kind === 'blueprint') return 'A separate purchase, licensed to keep. Not included in The .LLab Membership™.';
   if (isBuild(p)) return (p.build_sections || []).includes('*')
     ? 'Included with The .LLab Membership™ (every part, open while you are a member and in Partnership™ levels), or buy the complete collection to keep: every part in one license.'
     : 'Included with The .LLab Membership™ (open while you are a member and in Partnership™ levels), or buy this part on its own to keep. The complete collection includes every part.';
+  if (isEli(p)) return `Included with The .LLab Membership™ (open while you are a member and in Partnership™ levels), or buy it on its own to keep. Part of ${ELI}.`;
   if (fourKeys.has(p.key)) return 'Included with The .LLab Membership™ (every IV Phases™ product, open while you are a member and in Partnership™ levels), or buy it on its own to keep.';
   if (isCreator(p)) return 'A separate purchase, licensed to keep: The .LLab Creators™ line is not included in The .LLab Membership™.';
   return 'A separate purchase, licensed to keep.';
@@ -124,9 +127,10 @@ const productItem = async (p, extra = {}) => {
   const kind = (extra.cats || []).includes('partner-ip') ? 'partner-ip' : (extra.cats || []).includes('blueprint') ? 'blueprint' : 'product';
   const pc = phaseCat(p.phase_key);
   const creator = isCreator(p);
-  const line = isBuild(p) ? BUILD : creator ? 'The .LLab Creators™' : FOUR.has(p.key) ? 'The IV Phases™' : 'The .LLab Blueprint™';
+  const fam = kind === 'partner-ip' ? 'partner-ip' : kind === 'blueprint' ? 'blueprint' : isBuild(p) ? 'business-build' : creator ? 'creators' : isEli(p) ? 'eli' : 'iv-phases';
+  const line = isBuild(p) ? BUILD : creator ? 'The .LLab Creators™' : isEli(p) ? ELI : FOUR.has(p.key) ? 'The IV Phases™' : 'The .LLab Blueprint™';
   return {
-    kind: 'product', group: 'Products', cats: [pc, creator ? 'creators' : null, isBuild(p) ? 'business-build' : null, ...(extra.cats || [])].filter(Boolean), badge: extra.badge || (pc ? `Phase ${pc.replace('phase-', '').toUpperCase()}` : 'Product'), isNew: Boolean(p.new),
+    kind: 'product', fam, group: 'Products', cats: [pc, creator ? 'creators' : null, isBuild(p) ? 'business-build' : null, ...(extra.cats || [])].filter(Boolean), badge: extra.badge || (pc ? `Phase ${pc.replace('phase-', '').toUpperCase()}` : 'Product'), isNew: Boolean(p.new),
     line, name: p.name, tag: tagline(p.description),
     meta: [/blueprint-/.test(p.key) ? 'PDF magazine' : isBuild(p) ? 'Implementation guide · PDF · read online' : 'Infrastructure planning IP · fillable PDF', n ? `${n} pages` : null, hasQuest(p.key) ? 'Guided quest' : null, 'Licensed to keep'].filter(Boolean).join(' · '),
     price: p.price_display, sort: dollars(p.price_display), buttons: buy(p.payment_link), img: cover(p.key, path.join(root, 'content/library', p.pdf_file || 'none')), mark: p.name, key: p.key, peek: peekHtml(p, kind, n), ...extra.override,
@@ -139,7 +143,7 @@ for (const ph of PHASES) for (const p of prods.filter((x) => x.phase_key === ph.
 for (const p of prods.filter(isBuild)) add(await productItem(p, { badge: (p.build_sections || []).includes('*') ? 'Complete' : undefined }));
 for (const p of reg.partner_ip || []) {
   const levels = partnerLevels(p.key);
-  add(await productItem(p, { badge: 'Partner-only IP', cats: ['partner-ip'], override: { line: 'Partner-only IP · a product', tag: p.description, meta: `Infrastructure planning IP · fillable PDF${hasQuest(p.key) ? ' · Guided quest' : ''} · Licensed to keep · Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}` } }));
+  add(await productItem(p, { badge: 'Partnership IP', cats: ['partner-ip'], override: { line: 'Partnership IP · or buy on its own', tag: p.description, meta: `Infrastructure planning IP · fillable PDF${hasQuest(p.key) ? ' · Guided quest' : ''} · Licensed to keep · Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}` } }));
 }
 for (const p of reg.blueprint_series || []) {
   const m = /^blueprint-phase(\d)$/.exec(p.key);
@@ -147,7 +151,7 @@ for (const p of reg.blueprint_series || []) {
 }
 for (const t of free) {
   const ph = phaseOfText(t.phase);
-  add({ kind: 'product', group: 'Free tools', cats: ['free', ph ? `phase-${ph.no.toLowerCase()}` : null].filter(Boolean), badge: 'Free', line: 'Free tool', name: t.name, tag: tagline(t.description), meta: 'Free PDF · No account needed', price: 'Free', sort: 0, buttons: `<a class="fx-btn fx-btn--ghost" href="..${esc(t.file)}" target="_blank" rel="noopener">Open</a>`, img: cover(t.key, path.join(root, t.file.replace(/^\//, ''))), mark: t.name });
+  add({ kind: 'product', fam: 'free', group: 'Free tools', cats: ['free', ph ? `phase-${ph.no.toLowerCase()}` : null].filter(Boolean), badge: 'Free', line: 'Free tool', name: t.name, tag: tagline(t.description), meta: 'Free PDF · No account needed', price: 'Free', sort: 0, buttons: `<a class="fx-btn fx-btn--ghost" href="..${esc(t.file)}" target="_blank" rel="noopener">Open</a>`, img: cover(t.key, path.join(root, t.file.replace(/^\//, ''))), mark: t.name });
 }
 
 const tile = (o, i) => {
@@ -180,12 +184,51 @@ const tile = (o, i) => {
           </div>
         </article>`;
 };
-const GROUP_NOTE = { Partnerships: 'One purchase, seats for your team, and a place in the Omnidirectional Enterprise™.', Memberships: 'Monthly or yearly access, with the Infrastructure Analysis™.', Products: 'Infrastructure planning IP, licensed to keep.', 'Free tools': 'Open to everyone. No account needed.', 'The Co.LLab Founders Organization™': 'Benefactor partnerships in Omnidirectional Enterprise™: build The Co.LLab™, sustain community.' };
-const gridHtml = items.map((o, i) => ((i === 0 || items[i - 1].group !== o.group) ? `<div class="fx-group" data-heading="${esc(o.group)}"><h2>${esc(o.group)}</h2><p>${esc(GROUP_NOTE[o.group] || '')}</p></div>\n        ` : '') + tile(o, i)).join('\n        ');
+// Product families: where each category begins and ends. Zone 1 is The .LLab™ itself; zone 2 is
+// The Co.LLab™ beyond it (Partnership™ and the Founders Organization). Access says how you get it.
+const grantNames = [...new Set(reg.products.filter(isFounders).flatMap((p) => p.grants || []))].map((k) => (reg.products.find((x) => x.key === k) || {}).name).filter(Boolean);
+const FAMS = [
+  { id: 'memberships', zone: 1, name: 'Memberships', access: 'Monthly or yearly', note: 'The .LLab Membership™ is the platform: it analyzes what you enter and shows you how to strengthen your enterprise. It opens every family marked Included.' },
+  { id: 'iv-phases', zone: 1, name: 'The IV Phases™ IP', access: 'Included · or buy each', note: 'Infrastructure planning IP for Phases I to IV, licensed to keep.' },
+  { id: 'eli', zone: 1, name: ELI, access: 'Included · or buy each', note: 'Leadership, governance and succession tools for the enterprise, by phase.' },
+  { id: 'business-build', zone: 1, name: BUILD, access: 'Included · or buy each', note: 'Form, build, run and preserve a digital enterprise, A to Z.' },
+  { id: 'creators', zone: 1, name: 'The .LLab Creators™', access: 'Separate purchase', note: 'Infrastructure planning IP for creators. Not part of The .LLab Membership™.' },
+  { id: 'blueprint', zone: 1, name: 'The .LLab Blueprint™ magazine', access: 'Separate purchase', note: 'The magazine series, one issue per phase. Not part of The .LLab Membership™.' },
+  { id: 'free', zone: 1, name: 'Free tools', access: 'Free', note: 'Open to everyone. No account needed.' },
+  { id: 'partnerships', zone: 2, name: 'Partnerships', access: 'Seats + Membership', note: 'One purchase, seats for your team, The .LLab Membership™ and Partnership IP, and a place in the Omnidirectional Enterprise™.' },
+  { id: 'partner-ip', zone: 2, name: 'Partnership IP', access: 'With Partnership™ · or buy each', note: 'Included with Partnership™ levels, or buy any one on its own. Not part of The .LLab Membership™.' },
+  { id: 'founders', zone: 2, name: 'The Co.LLab Founders Organization™', access: 'Builds The Co.LLab™', note: `Benefactor partnerships in Omnidirectional Enterprise™: build The Co.LLab™, sustain community.${grantNames.length ? ` Founding levels come with .LLab IP, such as ${grantNames[0]}.` : ''}` },
+];
+const famOf = Object.fromEntries(FAMS.map((f, i) => [f.id, { ...f, i }]));
+for (const o of items) { const f = famOf[o.fam]; o.group = f.name; if (!o.cats.includes(f.id)) o.cats.push(f.id); }
+items.sort((x, y) => famOf[x.fam].i - famOf[y.fam].i);
+const famItems = (id) => items.filter((o) => o.fam === id);
+const money = (n) => `$${n.toLocaleString('en-US')}`;
+const range = (f) => {
+  if (f.id === 'free') return 'Free';
+  if (f.id === 'memberships') { const m = Math.min(...reg.memberships.flatMap((x) => x.plans.map((pl) => dollars(pl.price_display)))); return `From ${money(m)}`; }
+  const v = famItems(f.id).map((o) => o.sort).filter((n) => n > 0);
+  if (!v.length) return '';
+  const lo = Math.min(...v), hi = Math.max(...v);
+  return lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
+};
+const mapCard = (f) => `<li class="hub-fam hub-fam--z${f.zone}${/^Included/.test(f.access) ? ' hub-fam--in' : ''}"><a href="#${f.id}"><span class="hub-fam-no">${String(famOf[f.id].i + 1).padStart(2, '0')}</span><b>${esc(f.name)}</b><span class="hub-fam-facts"><span>${famItems(f.id).length} ${famItems(f.id).length === 1 ? 'item' : 'items'}</span><span>${esc(range(f))}</span></span><span class="hub-fam-access">${esc(f.access)}</span></a></li>`;
+const zoneHtml = (z, title, sub) => `<div class="hub-zone hub-zone--${z}"><p class="hub-zone-head"><strong>${title}</strong><span>${sub}</span></p><ol class="hub-fams">${FAMS.filter((f) => f.zone === z).map(mapCard).join('')}</ol></div>`;
+const mapHtml = `
+  <section class="band hub-map" id="families" aria-labelledby="families-h">
+    <div class="wrap">
+      <p class="eyebrow">The product families</p>
+      <h2 class="headline" id="families-h" style="margin-top:1.25rem; max-width:24ch;">Where each family <strong>begins and ends.</strong></h2>
+      ${zoneHtml(1, 'Inside The .LLab™', 'The platform and its IP')}
+      ${zoneHtml(2, 'The Co.LLab™ beyond The .LLab™', 'Partnership™ and the Founders Organization')}
+      <p class="hub-legend"><span class="hub-key hub-key--in">Included</span> opens with The .LLab Membership™ · <span class="hub-key">Separate purchase</span> licensed to keep, never in Membership · Every IP product can also be bought on its own.</p>
+    </div>
+  </section>`;
+const gridHtml = items.map((o, i) => ((i === 0 || items[i - 1].group !== o.group) ? (() => { const f = famOf[o.fam]; return `<div class="fx-group fx-group--z${f.zone}" data-heading="${esc(o.group)}"><p class="fx-group-no">${String(f.i + 1).padStart(2, '0')} · ${f.zone === 1 ? 'Inside The .LLab™' : 'The Co.LLab™ beyond The .LLab™'}</p><h2>${esc(o.group)}</h2><p>${esc(f.note)}</p><span class="fx-group-access${/^Included/.test(f.access) ? ' is-in' : ''}">${esc(f.access)}</span></div>\n        `; })() : '') + tile(o, i)).join('\n        ');
 
 const FILTERS = [
   ['all', 'All'], ['phase-i', 'Phase I · Foundations'], ['phase-ii', 'Phase II · Planning'], ['phase-iii', 'Phase III · Operating'], ['phase-iv', 'Phase IV · Preservation'],
-  ['creators', 'The .LLab Creators™'], ['business-build', BUILD], ['partner-ip', 'Partner-only IP'], ['free', 'Free tools'], ['memberships', 'Memberships'], ['partnerships', 'Partnerships'], ['blueprint', 'Blueprint™ magazine'], ['founders', 'The Co.LLab Founders Organization™'],
+  ...FAMS.map((f) => [f.id, f.id === 'blueprint' ? 'Blueprint™ magazine' : f.name]),
 ];
 const count = (f) => (f === 'all' ? items.length : items.filter((o) => o.cats.includes(f)).length);
 
@@ -200,15 +243,17 @@ const main = `<main>
     </div>
   </section>
 
+${mapHtml}
+
   <section class="band hub-how" id="how-ip-works" aria-label="How the IP works in The .LLab">
     <div class="wrap">
       <p class="eyebrow">How the IP works in The .LLab™</p>
       <h2 class="headline" style="margin-top:1.25rem; max-width:26ch;">The IP is the method. <strong>The .LLab™ is where you work it.</strong></h2>
-      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Each product is a proprietary methodology and tool. Membership is the environment that lets you access, apply and progress through them together, across The IV Phases™.</p>
+      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Each product is a proprietary methodology and tool. The .LLab Membership™ is the platform: it analyzes what you enter and shows you how to strengthen your enterprise, across The IV Phases™.</p>
       <div class="hub-how-grid">
         <div><h3>On its own</h3><p>Buy any product to keep: the licensed fillable PDF, its guided quest in your Member Portal and the Infrastructure Analysis™ of your own answers to it.</p></div>
         <div><h3>Together, inside The .LLab™</h3><p>Every finished quest adds to one private record: Phase Readiness across The IV Phases™, your next step in each phase, your Legacy Statement, 30, 90 and 365-day check-ins, comparisons with your earlier runs, and the mission, vision, purpose and values you already wrote offered back in the next IP that asks for them.</p></div>
-        <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> every IV Phases™ product (${fourKeys.size}, Phases I to IV), every part of ${BUILD} (${prods.filter(isBuild).length - 1} parts and the complete collection), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ line and The .LLab Blueprint™ magazine. <strong>Partner-only IP:</strong> included with Partnership™ levels. <strong>Free tools:</strong> open to everyone.</p></div>
+        <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> The IV Phases™ IP (${fourKeys.size}), ${ELI} (${prods.filter(isEli).length}) and ${BUILD} (${prods.filter(isBuild).length - 1} parts and the complete collection), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ and The .LLab Blueprint™ magazine. <strong>Partnership IP:</strong> included with Partnership™ levels, or buy it on its own. <strong>Free tools:</strong> open to everyone.</p></div>
       </div>
       <p class="fx-peek-note" style="margin-top:1.25rem;"><strong>Not sure where to start?</strong> <a href="enterprise-systems-library.html" style="text-decoration:underline;">The .LLab Enterprise Systems Library™</a> applies established methods inside The IV Phases™ in seven assessments, free to start in your portal, and points you to the products below that build on your own answers.</p>
       <p class="fx-peek-note" style="margin-top:.75rem;">Every product below has a <strong>Look inside</strong> preview: what it is, where it sits in The IV Phases™, what is inside, two sample prompts and how you get it.</p>

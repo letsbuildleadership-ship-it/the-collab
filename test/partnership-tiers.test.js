@@ -299,7 +299,7 @@ test('each partner-only IP is a labeled product in the catalog and says which Pa
     const card = hub.slice(hub.indexOf(`<h3>${ip.name}</h3>`));
     assert.ok(hub.includes(`<h3>${ip.name}</h3>`), `${ip.key} is in the catalog`);
     const at = hub.indexOf(`<h3>${ip.name}</h3>`);
-    assert.match(hub.slice(Math.max(0, at - 700), at), /Partner-only IP · a product/, `${ip.key}: labeled`);
+    assert.match(hub.slice(Math.max(0, at - 700), at), /Partnership IP · or buy on its own/, `${ip.key}: labeled as Partnership IP that is also sold on its own`);
     const said = (/Included with ([^<]*?)</.exec(card) || [])[1] || '';
     assert.equal(said.replace(/ and /, ', ').split(', ').join('|'), levels.join('|'), `${ip.key}: included-with line`);
     assert.ok(hub.includes(`href="${ip.payment_link}"`), `${ip.key}: order link`);
