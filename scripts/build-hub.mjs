@@ -104,7 +104,7 @@ function peekHtml(p, kind, nPages) {
   k('What it is', `<p>${esc(p.description || '')}</p>`);
   if (q) {
     const i = phaseIndexOfQuest(q);
-    if (isBuild(p) && (p.build_sections || []).includes('*')) k('Where it sits', `<p>All of The IV Phases™, from formation to an operating digital enterprise: the Build Roadmap, Steps A to Y, in order.</p>`);
+    if (isBuild(p) && (p.build_sections || []).includes('*')) k('Where it sits', `<p>All of The IV Phases™, from formation to an operating digital enterprise: the Build Roadmap, in order.</p>`);
     else k('Where it sits', `<p>${esc(q.phase || p.phase || '')}. The question this phase answers: “${esc(LEGACY_QUESTION[i])}”</p>`);
     const secs = [...new Set(q.nodes.map((n) => n.section).filter(Boolean))].map(sectionName);
     const steps = q.nodes.length + 1;
