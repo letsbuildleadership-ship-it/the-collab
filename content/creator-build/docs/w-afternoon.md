@@ -173,4 +173,4 @@ This gives your site permission to ask Stripe "did this customer pay?" so it can
 
 ## What you finished
 
-A live site on your own domain where a customer can find your products, pay, and receive the file or book the session, without you lifting a finger. When you are ready to go deeper (design, more pages, a membership), the [Website Engineering Method](doc:w-method) and [Model B](doc:w-model-b) build on this same setup.
+A live site on your own domain where a customer can find your products, pay, and receive the file, without you lifting a finger. When you are ready to go deeper (design, more pages, a membership), the [Website Engineering Method](doc:w-method) and [Model B](doc:w-model-b) build on this same setup.

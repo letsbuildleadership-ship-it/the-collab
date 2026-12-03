@@ -1,8 +1,8 @@
 {
   "business": {
     "name": "Example Studio",
-    "tagline": "Prints, guides and coaching for working artists",
-    "description": "Example Studio helps working artists price, sell and protect their work.",
+    "tagline": "Guides and templates for working creators",
+    "description": "Example Studio helps working creators price, sell and protect their work.",
     "email": "hello@example.com",
     "location": "Des Moines, Iowa",
     "instagram": ""
@@ -13,32 +13,32 @@
     "accent": "#ff6a2e"
   },
   "home": {
-    "headline": "Make a living from the work you love",
-    "sentence": "Practical guides and coaching for artists who are ready to sell.",
+    "headline": "Make a living from what you create",
+    "sentence": "Practical guides and templates for creators who are ready to sell.",
     "button": "Shop now",
     "points": [
       {
         "title": "The problem",
-        "text": "Most artists were never taught how to price or sell their work."
+        "text": "Most creators were never taught how to price or sell their work."
       },
       {
         "title": "What we do",
-        "text": "Short, plain guides and one-on-one sessions that get you selling."
+        "text": "Short, plain guides and templates that get you selling."
       },
       {
         "title": "Why us",
-        "text": "Built by a working artist who has done it."
+        "text": "Built by a working creator who has done it."
       }
     ]
   },
   "about": {
-    "story": "Example Studio started in 2026 to give artists the business tools nobody handed us.",
-    "approach": "Every guide is short, tested, and written for people who would rather be making art."
+    "story": "Example Studio started in 2026 to give creators the business tools nobody handed us.",
+    "approach": "Every guide is short, tested, and written for people who would rather be creating."
   },
   "products": [
     {
       "id": "pricing-guide",
-      "name": "The Artist Pricing Guide",
+      "name": "The Creator Pricing Guide",
       "oneLine": "Price your work with confidence in one evening.",
       "price": "$25",
       "description": "A 20-page guide with a pricing formula, worked examples and a one-page price sheet.",
@@ -50,25 +50,39 @@
       "format": "PDF, ready to download right after purchase",
       "stripeLink": "",
       "file": "pricing-guide.pdf"
-    }
-  ],
-  "services": [
+    },
     {
-      "id": "coaching",
-      "name": "One-on-One Coaching Session",
-      "oneLine": "Sixty minutes on your pricing, shop and next step.",
-      "price": "$90",
-      "description": "We look at your work, your prices and your shop together, and you leave with three next steps.",
+      "id": "shop-checklist",
+      "name": "The Creator Shop Setup Checklist",
+      "oneLine": "Open your online shop with nothing missed.",
+      "price": "$15",
+      "description": "Every step to open an online shop, in order, from product photos to launch day.",
       "includes": [
-        "60-minute video call",
-        "Written summary within two days"
+        "40-item checklist",
+        "Launch-day timeline"
       ],
+      "format": "PDF, ready to download right after purchase",
       "stripeLink": "",
-      "bookingLink": ""
+      "file": "shop-checklist.pdf"
+    },
+    {
+      "id": "licensing-template",
+      "name": "The Creator Licensing Template",
+      "oneLine": "License your work with plain-language terms.",
+      "price": "$40",
+      "description": "A fill-in license for selling or licensing your work, with a guide to each clause.",
+      "includes": [
+        "Editable license template",
+        "Clause-by-clause guide"
+      ],
+      "format": "PDF, ready to download right after purchase",
+      "stripeLink": "",
+      "file": "licensing-template.pdf"
     }
   ],
+  "services": [],
   "policies": {
-    "refunds": "Digital products can be refunded within 14 days if the file did not work for you. Coaching can be moved or refunded with 24 hours' notice.",
+    "refunds": "Digital products can be refunded within 14 days if the file did not work for you.",
     "lastUpdated": "2026-12-01"
   }
 }
