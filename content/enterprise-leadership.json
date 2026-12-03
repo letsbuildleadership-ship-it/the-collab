@@ -1,6 +1,6 @@
 {
-  "_readme": "Enterprise Leadership Infrastructure™: one source for pages/enterprise-leadership-infrastructure.html (the .LLab™ collection), pages/enterprise.html (the corporate Enterprise Offering), the collection's quests (content/quests/eli-*.json) and their IV Phases™ build guides (content/quest-phases.json). Run `node scripts/build-enterprise-leadership.mjs` then `node scripts/build-nav.mjs` after any change. Quest steps are numbered n1, n2, … in the order listed, so only ever APPEND steps. `phase` is 0–3 (I–IV). `existing` maps IP that already exists (pricing.json products and lib-* library quests) to each pillar; it is reused, never duplicated. Third-party methodologies are reference practices only (see content/enterprise-library.json methodologies): no ownership, certification, accreditation or validation is claimed. Scores are structured self-assessment, not a scientifically validated instrument.",
-  "name": "Enterprise Leadership Infrastructure™",
+  "_readme": "The .LLab Enterprise Leadership Infrastructure™: one source for pages/enterprise-leadership-infrastructure.html (the .LLab™ collection), pages/enterprise.html (the corporate Enterprise Offering), the collection's quests (content/quests/eli-*.json) and their IV Phases™ build guides (content/quest-phases.json). Run `node scripts/build-enterprise-leadership.mjs` then `node scripts/build-nav.mjs` after any change. Quest steps are numbered n1, n2, … in the order listed, so only ever APPEND steps. `phase` is 0–3 (I–IV). `existing` maps IP that already exists (pricing.json products and lib-* library quests) to each pillar; it is reused, never duplicated. Third-party methodologies are reference practices only (see content/enterprise-library.json methodologies): no ownership, certification, accreditation or validation is claimed. Scores are structured self-assessment, not a scientifically validated instrument.",
+  "name": "The .LLab Enterprise Leadership Infrastructure™",
   "hierarchy": [
     [
       "Omnidirectional Enterprise™",
@@ -13,7 +13,7 @@
       "enterprise-architecture.html"
     ],
     [
-      "Enterprise Leadership Infrastructure™",
+      "The .LLab Enterprise Leadership Infrastructure™",
       "The body of IP for leadership, talent, teams and organizational development.",
       "enterprise-leadership-infrastructure.html"
     ],
@@ -1399,7 +1399,7 @@
     [
       "The .LLab Membership™",
       "Individual use",
-      "Every Enterprise Leadership Infrastructure™ tool unlocked, with the full Infrastructure Analysis™, PDF reports, retake comparisons and every IV Phases™ product. Membership covers your own use; use across an enterprise comes with an Enterprise tier."
+      "Every .LLab Enterprise Leadership Infrastructure™ tool unlocked, with the full Infrastructure Analysis™, PDF reports, retake comparisons and every IV Phases™ product. Membership covers your own use; use across an enterprise comes with an Enterprise tier."
     ],
     [
       "Enterprise tiers",
