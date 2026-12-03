@@ -1,0 +1,133 @@
+{
+  "key": "business-build-toolkit",
+  "title": "The .LLab Creator Business Build™ · The Business Infrastructure Toolkit",
+  "phase": "Phase II · Infrastructure Planning & Management",
+  "archetype": "workbook",
+  "intro": "The platforms for each part of the build (legal, banking, Workspace, domain and hosting, AI, payments and operations), labelled by how The Co.LLab™ used them, with costs to confirm and no referral links.",
+  "pdfTitle": "The .LLab Creator Business Build™ · The Business Infrastructure Toolkit",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "g-t-overview",
+      "section": "How to Read the Toolkit",
+      "phase": 1,
+      "type": "text",
+      "prompt": "How to Read the Toolkit: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-legal",
+      "section": "Legal Formation Resources",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Legal Formation Resources: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-banking",
+      "section": "Banking & Financial Infrastructure",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Banking & Financial Infrastructure: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-workspace",
+      "section": "Business Administration: Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Business Administration: Google Workspace: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-technology",
+      "section": "Domain & Website Technology",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Domain & Website Technology: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-ai",
+      "section": "Artificial Intelligence",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Artificial Intelligence: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-payments",
+      "section": "Commerce & Payments",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Commerce & Payments: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-operations",
+      "section": "Communication & Customer Operations",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Communication & Customer Operations: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "What does your business model need from its tools: selling products, services, a membership, or all three?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which platform choices follow from your legal structure and from where your customers are?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "How will the platforms you chose connect: website, payments, email and customer records?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which tasks will automation or AI handle, and which stay with a person on your team?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "What is the monthly and yearly cost of your platform stack, and when will you review it against revenue?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "How would you move your data, domain and content to another platform if you had to?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "The platform needs that follow from your model and structure.",
+      "Mark which Toolkit categories you need now."
+    ],
+    [
+      "A chosen platform for each category, with costs confirmed.",
+      "Confirm each price on the provider’s own page."
+    ],
+    [
+      "A map of how the platforms connect.",
+      "Connect payments to the website in test mode first."
+    ],
+    [
+      "A cost review date and an exit plan for each platform.",
+      "Export your data from each platform once to prove you can."
+    ]
+  ]
+}

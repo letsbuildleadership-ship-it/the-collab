@@ -23,8 +23,14 @@ function membershipActive(record, now) {
   return !!(m && m.status === 'active');
 }
 
+// A TRIARCH™ tier is the Leadership Infrastructure™ products of its phase; the
+// parts of The .LLab Creator Business Build™ open with Membership but are not tier steps.
+function tierKeys(phase) {
+  return pricing.fourPhasesKeys().filter((k) => { const e = pricing.entryForKey(k) || {}; return e.phase === phase && e.line !== pricing.BUILD_LINE; });
+}
+
 function tierCompleted(record, tierDef) {
-  const keys = pricing.fourPhasesKeys().filter((k) => (pricing.entryForKey(k) || {}).phase === tierDef.phase);
+  const keys = tierKeys(tierDef.phase);
   if (!keys.length) return false;
   const progress = record.activityProgress || {};
   return keys.every((k) => new Set(progress[k] || []).size >= STEPS_PER_ITEM);
@@ -62,9 +68,7 @@ function rewardsStatus(record, now) {
     const pick = picks[t.tier] || null;
     const completed = tierCompleted(record, t);
     const canPick = active && completed && !pick;
-    const products = pricing
-      .fourPhasesKeys()
-      .filter((k) => (pricing.entryForKey(k) || {}).phase === t.phase)
+    const products = tierKeys(t.phase)
       .map((k) => ({ key: k, name: pricing.entryForKey(k).name, stepsDone: Math.min(STEPS_PER_ITEM, new Set(progress[k] || []).size), stepsTotal: STEPS_PER_ITEM }));
     return {
       tier: t.tier,

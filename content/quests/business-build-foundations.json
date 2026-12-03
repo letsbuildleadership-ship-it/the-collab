@@ -1,0 +1,147 @@
+{
+  "key": "business-build-foundations",
+  "title": "The .LLab Creator Business Build™ · Phase I · Foundations",
+  "phase": "Phase I · Foundations",
+  "archetype": "workbook",
+  "intro": "Make the business real, in order: concept, customer and model, legal structure and formation, registration, tax ID and initial planning (Build Roadmap Steps A to D).",
+  "pdfTitle": "The .LLab Creator Business Build™ · Phase I · Foundations",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "step-a",
+      "section": "Step A · Establish the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step A · Establish the business: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-a-check",
+      "section": "Step A · Establish the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step A: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-b",
+      "section": "Step B · Select the legal structure",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step B deliverable: A Legal Structure Decision note saved to 01 Foundations / Legal. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-b-check",
+      "section": "Step B · Select the legal structure",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step B: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-c",
+      "section": "Step C · Register the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step C deliverable: The approved formation document (PDF), filing receipt and the entity record screenshot, saved to 01 Foundations / Legal. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-c-check",
+      "section": "Step C · Register the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step C: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-d",
+      "section": "Step D · Obtain applicable tax identification",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step D · Obtain applicable tax identification: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-d-check",
+      "section": "Step D · Obtain applicable tax identification",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step D: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "g-p1-business-model",
+      "section": "Business Model",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Business Model: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p1-initial-planning",
+      "section": "Initial Planning",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Initial Planning: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which bank account, records system and domain does your new business need next, and by when?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Where will the formation documents, EIN letter and registrations be kept, and who can reach them?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "How will customers find, buy and receive your first product or service once the business is formed?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which tools or platforms will run the business model you chose?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Which filings, renewals and reports does your structure require each year, and when are they due?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "If you could not run the business tomorrow, who would need the formation records, and how would they find them?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "A formed, registered business with its EIN and a documented model.",
+      "File each step and record it in the Build Log."
+    ],
+    [
+      "The bank, records and domain the new business needs next.",
+      "Open the business bank account (Step E) next."
+    ],
+    [
+      "The first offer and how customers will buy it.",
+      "Write the first product or service description."
+    ],
+    [
+      "A calendar of filings, renewals and reports.",
+      "Add every due date to the shared calendar."
+    ]
+  ]
+}

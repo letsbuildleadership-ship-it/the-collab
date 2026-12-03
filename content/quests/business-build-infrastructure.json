@@ -1,0 +1,175 @@
+{
+  "key": "business-build-infrastructure",
+  "title": "The .LLab Creator Business Build™ · Phase II · Infrastructure Planning & Management",
+  "phase": "Phase II · Infrastructure Planning & Management",
+  "archetype": "workbook",
+  "intro": "Put the administrative and technical base in place: business banking and finance, records, domain and technology, Workspace and the website architecture (Steps E to J and S).",
+  "pdfTitle": "The .LLab Creator Business Build™ · Phase II · Infrastructure Planning & Management",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "step-e",
+      "section": "Step E · Establish business banking",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step E · Establish business banking: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-e-check",
+      "section": "Step E · Establish business banking",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step E: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-h",
+      "section": "Step H · Establish Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step H deliverable: Active Workspace account; Workspace added to the Access Register; plan and billing date in 03 Technology / Accounts (no passwords). Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-h-check",
+      "section": "Step H · Establish Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step H: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-i",
+      "section": "Step I · Configure business email",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step I · Configure business email: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-i-check",
+      "section": "Step I · Configure business email",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step I: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-j",
+      "section": "Step J · Organize Google Drive",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step J deliverable: The folder structure in place with Phase I documents filed. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-j-check",
+      "section": "Step J · Organize Google Drive",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step J: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-g",
+      "section": "Step G · Purchase a domain",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step G deliverable: Domain registered; registration receipt in 03 Technology / Domain; renewal date in the calendar; registrar added to the Access Register. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-g-check",
+      "section": "Step G · Purchase a domain",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step G: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-f",
+      "section": "Step F · Establish business records",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step F deliverable: Records Index, Ledger, Access Register, Deadlines calendar, decisions log and password manager in place. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-f-check",
+      "section": "Step F · Establish business records",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step F: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-s",
+      "section": "Step S · Architect the website",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step S deliverable: Completed Resources 8 and 9, page sketches, visual system and copy outlines in 04 Website / Architecture. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-s-check",
+      "section": "Step S · Architect the website",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step S: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which decision from Phase I (structure, model or customer) does this infrastructure serve?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "What does your business promise its customers that this setup must protect?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which systems will run on this base first: website, payments, membership or customer support?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Who on your team, or which service, runs each account day to day?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "How are logins, recovery codes and records backed up, and who can recover them?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Which subscriptions and renewals does this setup create, and when will you review their cost against revenue?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "The Phase I decisions this base serves.",
+      "Check each account against the legal name and EIN."
+    ],
+    [
+      "Bank, books, domain, Workspace and the website plan in place.",
+      "Complete Steps E to J and S in order and verify each."
+    ],
+    [
+      "The systems that will run on this base first.",
+      "Start Step K once the base is verified."
+    ],
+    [
+      "Backed-up logins, recovery steps and a renewal list.",
+      "Store the recovery codes in a password manager today."
+    ]
+  ]
+}

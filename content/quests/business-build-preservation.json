@@ -1,0 +1,119 @@
+{
+  "key": "business-build-preservation",
+  "title": "The .LLab Creator Business Build™ · Phase IV · Preservation",
+  "phase": "Phase IV · Preservation",
+  "archetype": "workbook",
+  "intro": "Keep it secure, compliant, maintained and improving: maintenance, security and backups, governance, continuity and continual improvement (Step Y).",
+  "pdfTitle": "The .LLab Creator Business Build™ · Phase IV · Preservation",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "step-y",
+      "section": "Step Y · Maintain and improve",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Step Y deliverable: Active plan, calendar and log in 08 Preservation. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-y-check",
+      "section": "Step Y · Maintain and improve",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Step Y: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "g-p4-security",
+      "section": "Security",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Security: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-governance",
+      "section": "Governance",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Governance: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-continuity",
+      "section": "Continuity",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Continuity: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-improvement",
+      "section": "Continual Improvement",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Continual Improvement: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "What must never be lost about this business: its purpose, its customers, its brand or its IP?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which values decide what you keep, change or retire?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which records, accounts and documents need a named backup owner?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Where is the master list of accounts, renewals and recovery steps kept?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which weekly and monthly routines keep the website, payments and customer support healthy?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "How are changes to products, prices and the website recorded and approved?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "What must never be lost, written down.",
+      "Share it with the person who would carry on."
+    ],
+    [
+      "A master list of accounts, owners and backups.",
+      "Name a backup owner for each critical account."
+    ],
+    [
+      "Routines and change records that keep the business healthy.",
+      "Put the weekly and monthly routines on the calendar."
+    ],
+    [
+      "Security, governance, continuity and improvement on a schedule.",
+      "Run the first quarterly review (Step Y)."
+    ]
+  ]
+}

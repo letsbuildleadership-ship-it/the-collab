@@ -447,6 +447,141 @@
       "description": "The comprehensive framework for infrastructure that preserves a body of work, its ownership, and its legacy."
     },
     {
+      "key": "business-build-omnidirectional-architecture",
+      "name": "The .LLab Creator Business Build™ · Omnidirectional Enterprise™ Architecture",
+      "phase": "Phase I · Foundations",
+      "phase_key": "foundations",
+      "price_display": "$20",
+      "pdf_file": "business-build-omnidirectional-architecture.pdf",
+      "description": "Draw your business as an Omnidirectional Enterprise™: the seven Currents, the business models they support, and how value moves between your enterprise, its customers, collaborators and community.",
+      "line": "creator-build",
+      "build_sections": [
+        "oe"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-foundations",
+      "name": "The .LLab Creator Business Build™ · Phase I · Foundations",
+      "phase": "Phase I · Foundations",
+      "phase_key": "foundations",
+      "price_display": "$40",
+      "pdf_file": "business-build-foundations.pdf",
+      "description": "Make the business real, in order: concept, customer and model, legal structure and formation, registration, tax ID and initial planning (Build Roadmap Steps A to D).",
+      "line": "creator-build",
+      "build_sections": [
+        "phase-1"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-infrastructure",
+      "name": "The .LLab Creator Business Build™ · Phase II · Infrastructure Planning & Management",
+      "phase": "Phase II · Infrastructure Planning & Management",
+      "phase_key": "infrastructure-planning",
+      "price_display": "$75",
+      "pdf_file": "business-build-infrastructure.pdf",
+      "description": "Put the administrative and technical base in place: business banking and finance, records, domain and technology, Workspace and the website architecture (Steps E to J and S).",
+      "line": "creator-build",
+      "build_sections": [
+        "phase-2"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-toolkit",
+      "name": "The .LLab Creator Business Build™ · The Business Infrastructure Toolkit",
+      "phase": "Phase II · Infrastructure Planning & Management",
+      "phase_key": "infrastructure-planning",
+      "price_display": "$40",
+      "pdf_file": "business-build-toolkit.pdf",
+      "description": "The platforms for each part of the build (legal, banking, Workspace, domain and hosting, AI, payments and operations), labelled by how The Co.LLab™ used them, with costs to confirm and no referral links.",
+      "line": "creator-build",
+      "build_sections": [
+        "toolkit"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-operating-systems",
+      "name": "The .LLab Creator Business Build™ · Phase III · Internal Operating Systems",
+      "phase": "Phase III · Internal Operating Systems",
+      "phase_key": "operating-systems",
+      "price_display": "$125",
+      "pdf_file": "business-build-operating-systems.pdf",
+      "description": "Build the systems that sell, deliver and serve: website engineering, AI and automation, products and services, payments, membership and customer operations (Steps K to W).",
+      "line": "creator-build",
+      "build_sections": [
+        "phase-3"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-website-build-lab",
+      "name": "The .LLab Creator Business Build™ · The Website Build Lab",
+      "phase": "Phase III · Internal Operating Systems",
+      "phase_key": "operating-systems",
+      "price_display": "$75",
+      "pdf_file": "business-build-website-build-lab.pdf",
+      "description": "The website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
+      "line": "creator-build",
+      "build_sections": [
+        "lab"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-preservation",
+      "name": "The .LLab Creator Business Build™ · Phase IV · Preservation",
+      "phase": "Phase IV · Preservation",
+      "phase_key": "preservation",
+      "price_display": "$75",
+      "pdf_file": "business-build-preservation.pdf",
+      "description": "Keep it secure, compliant, maintained and improving: maintenance, security and backups, governance, continuity and continual improvement (Step Y).",
+      "line": "creator-build",
+      "build_sections": [
+        "phase-4"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-methodologies",
+      "name": "The .LLab Creator Business Build™ · IT & Operational Methodologies",
+      "phase": "Phase IV · Preservation",
+      "phase_key": "preservation",
+      "price_display": "$40",
+      "pdf_file": "business-build-methodologies.pdf",
+      "description": "How a small business applies ITIL®, Six Sigma DMAIC, DevOps, Agile, and project and change management inside The IV Phases™, each attributed to its owners.",
+      "line": "creator-build",
+      "build_sections": [
+        "methods"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
+      "key": "business-build-complete",
+      "name": "The .LLab Creator Business Build™ · The Complete Collection",
+      "phase": "The IV Phases™ · Phases I–IV",
+      "phase_key": "all-phases",
+      "price_display": "$300",
+      "pdf_file": "business-build-complete.pdf",
+      "description": "Every part in one license: all 48 guides, the A to Y Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
+      "line": "creator-build",
+      "build_sections": [
+        "*"
+      ],
+      "new": true,
+      "stripe_pending": true
+    },
+    {
       "key": "friends-family",
       "name": "The Co.LLab Founders Organization™ — Community Founder",
       "phase": "Build · The Co.LLab Founders Organization™",
@@ -697,7 +832,16 @@
         "eli-ip-inventory",
         "eli-role-knowledge-transfer-plan",
         "eli-succession-readiness-assessment",
-        "eli-leadership-transition-plan"
+        "eli-leadership-transition-plan",
+        "business-build-omnidirectional-architecture",
+        "business-build-foundations",
+        "business-build-infrastructure",
+        "business-build-toolkit",
+        "business-build-operating-systems",
+        "business-build-website-build-lab",
+        "business-build-preservation",
+        "business-build-methodologies",
+        "business-build-complete"
       ],
       "includes_eligible_releases": true,
       "engagement": null,
@@ -763,7 +907,16 @@
         "eli-ip-inventory",
         "eli-role-knowledge-transfer-plan",
         "eli-succession-readiness-assessment",
-        "eli-leadership-transition-plan"
+        "eli-leadership-transition-plan",
+        "business-build-omnidirectional-architecture",
+        "business-build-foundations",
+        "business-build-infrastructure",
+        "business-build-toolkit",
+        "business-build-operating-systems",
+        "business-build-website-build-lab",
+        "business-build-preservation",
+        "business-build-methodologies",
+        "business-build-complete"
       ],
       "includes_eligible_releases": true,
       "engagement": null,
@@ -830,7 +983,16 @@
         "eli-ip-inventory",
         "eli-role-knowledge-transfer-plan",
         "eli-succession-readiness-assessment",
-        "eli-leadership-transition-plan"
+        "eli-leadership-transition-plan",
+        "business-build-omnidirectional-architecture",
+        "business-build-foundations",
+        "business-build-infrastructure",
+        "business-build-toolkit",
+        "business-build-operating-systems",
+        "business-build-website-build-lab",
+        "business-build-preservation",
+        "business-build-methodologies",
+        "business-build-complete"
       ],
       "includes_eligible_releases": true,
       "engagement": null,
@@ -898,7 +1060,16 @@
         "eli-ip-inventory",
         "eli-role-knowledge-transfer-plan",
         "eli-succession-readiness-assessment",
-        "eli-leadership-transition-plan"
+        "eli-leadership-transition-plan",
+        "business-build-omnidirectional-architecture",
+        "business-build-foundations",
+        "business-build-infrastructure",
+        "business-build-toolkit",
+        "business-build-operating-systems",
+        "business-build-website-build-lab",
+        "business-build-preservation",
+        "business-build-methodologies",
+        "business-build-complete"
       ],
       "includes_eligible_releases": true,
       "engagement": null,

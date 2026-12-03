@@ -44,6 +44,7 @@ export const MENU = [
     ['legacy-library', 'The .LLab Legacy Library™'],
     'Creator Infrastructure™ & ventures',
     ['creator', 'The .LLab Creators™'],
+    ['creator-build', 'The .LLab Creator Business Build™'],
     ['atelier', 'The .LLab Atelier™'],
     ['efficiency-architecture', 'The .LLab Efficiency Architecture™'],
     ['commercial-transport', 'The .LLab Transport™'],

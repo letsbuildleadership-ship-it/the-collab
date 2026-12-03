@@ -1,0 +1,105 @@
+{
+  "key": "business-build-omnidirectional-architecture",
+  "title": "The .LLab Creator Business Build™ · Omnidirectional Enterprise™ Architecture",
+  "phase": "Phase I · Foundations",
+  "archetype": "workbook",
+  "intro": "Draw your business as an Omnidirectional Enterprise™: the seven Currents, the business models they support, and how value moves between your enterprise, its customers, collaborators and community.",
+  "pdfTitle": "The .LLab Creator Business Build™ · Omnidirectional Enterprise™ Architecture",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "g-oe-architecture",
+      "section": "Economic Architecture",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Economic Architecture: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-currents",
+      "section": "The Seven Currents",
+      "phase": 0,
+      "type": "text",
+      "prompt": "The Seven Currents: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-business-models",
+      "section": "Business Models",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Business Models: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-value-creation",
+      "section": "Economic Value Creation",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Economic Value Creation: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which accounts, records and tools must exist for each Current you chose (for example a business bank account for Licensing revenue)?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Who owns the administration of each Current, and where are its records kept?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which weekly system moves value through your strongest Current: the offer, the platform, and who runs it?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "How will a customer, collaborator or community member take part in each Current without you improvising?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Which Current must keep working if you step away for a month, and what would it need?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "What will you measure each quarter to know each Current still creates value?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "Your Omnidirectional Enterprise™ map: the Source, the Currents you run and who each serves.",
+      "Choose the one Current to build first."
+    ],
+    [
+      "The accounts, records and owner for each chosen Current.",
+      "Open what the first Current needs before you sell."
+    ],
+    [
+      "A weekly system for each Current and who runs it.",
+      "Run the first Current for one full week and note what broke."
+    ],
+    [
+      "A quarterly measure for each Current.",
+      "Put the first review on the calendar."
+    ]
+  ]
+}

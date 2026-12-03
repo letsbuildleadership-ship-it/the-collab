@@ -4,7 +4,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["content/library/**", "content/quests/**", "content/ip-backlog.json", "content/quest-phases.json", "content/ip-implementation-log.json", "content/changelog.json", "admin/**"]
+  included_files = ["content/library/**", "content/quests/**", "content/creator-build/**", "content/ip-backlog.json", "content/quest-phases.json", "content/ip-implementation-log.json", "content/changelog.json", "admin/**"]
 
 # Weekly IP progress report: done, in progress, and any founder decision (Mondays, 14:00 UTC).
 [functions."ip-digest"]
@@ -291,6 +291,60 @@
   force = true
 
 [[redirects]]
+  from = "/content/library/business-build-complete.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-foundations.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-infrastructure.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-methodologies.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-omnidirectional-architecture.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-operating-systems.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-preservation.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-toolkit.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/library/business-build-website-build-lab.pdf"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "/content/library/creative-estate-mapping.pdf"
   to = "/404"
   status = 404
@@ -556,6 +610,12 @@
 
 [[redirects]]
   from = "/content/quests/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/creator-build/*"
   to = "/404"
   status = 404
   force = true
