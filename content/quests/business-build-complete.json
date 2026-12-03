@@ -1,0 +1,608 @@
+{
+  "key": "business-build-complete",
+  "title": "The .LLab Creator Business Build™ · The Complete Collection",
+  "phase": "The IV Phases™ · The complete build",
+  "archetype": "workbook",
+  "intro": "Every part in one license: all 48 guides, the A to Y Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
+  "pdfTitle": "The .LLab Creator Business Build™ · The Complete Collection",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "g-oe-architecture",
+      "section": "Economic Architecture",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Economic Architecture: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-currents",
+      "section": "The Seven Currents",
+      "phase": 0,
+      "type": "text",
+      "prompt": "The Seven Currents: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-business-models",
+      "section": "Business Models",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Business Models: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-oe-value-creation",
+      "section": "Economic Value Creation",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Economic Value Creation: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "step-a",
+      "section": "Step A · Establish the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step A · Establish the business: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-a-check",
+      "section": "Step A · Establish the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step A: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-b",
+      "section": "Step B · Select the legal structure",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step B deliverable: A Legal Structure Decision note saved to 01 Foundations / Legal. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-b-check",
+      "section": "Step B · Select the legal structure",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step B: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-c",
+      "section": "Step C · Register the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step C deliverable: The approved formation document (PDF), filing receipt and the entity record screenshot, saved to 01 Foundations / Legal. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-c-check",
+      "section": "Step C · Register the business",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step C: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-d",
+      "section": "Step D · Obtain applicable tax identification",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step D · Obtain applicable tax identification: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-d-check",
+      "section": "Step D · Obtain applicable tax identification",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Step D: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "g-p1-business-model",
+      "section": "Business Model",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Business Model: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p1-initial-planning",
+      "section": "Initial Planning",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Initial Planning: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "step-e",
+      "section": "Step E · Establish business banking",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step E · Establish business banking: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-e-check",
+      "section": "Step E · Establish business banking",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step E: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-h",
+      "section": "Step H · Establish Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step H deliverable: Active Workspace account; Workspace added to the Access Register; plan and billing date in 03 Technology / Accounts (no passwords). Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-h-check",
+      "section": "Step H · Establish Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step H: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-i",
+      "section": "Step I · Configure business email",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step I · Configure business email: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-i-check",
+      "section": "Step I · Configure business email",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step I: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-j",
+      "section": "Step J · Organize Google Drive",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step J deliverable: The folder structure in place with Phase I documents filed. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-j-check",
+      "section": "Step J · Organize Google Drive",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step J: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-g",
+      "section": "Step G · Purchase a domain",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step G deliverable: Domain registered; registration receipt in 03 Technology / Domain; renewal date in the calendar; registrar added to the Access Register. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-g-check",
+      "section": "Step G · Purchase a domain",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step G: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-f",
+      "section": "Step F · Establish business records",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step F deliverable: Records Index, Ledger, Access Register, Deadlines calendar, decisions log and password manager in place. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-f-check",
+      "section": "Step F · Establish business records",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step F: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-s",
+      "section": "Step S · Architect the website",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step S deliverable: Completed Resources 8 and 9, page sketches, visual system and copy outlines in 04 Website / Architecture. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-s-check",
+      "section": "Step S · Architect the website",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Step S: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-k",
+      "section": "Step K · Establish GitHub",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step K deliverable: Repository URL recorded in the Access Register and in 03 Technology / Accounts. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-k-check",
+      "section": "Step K · Establish GitHub",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step K: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-l",
+      "section": "Step L · Establish Netlify",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step L deliverable: Live site on the Netlify address; deploy settings documented in 04 Website / Hosting. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-l-check",
+      "section": "Step L · Establish Netlify",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step L: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-m",
+      "section": "Step M · Connect domain and hosting",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step M deliverable: Site live on the domain; DNS records updated in 03 Technology / Domain / DNS records. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-m-check",
+      "section": "Step M · Connect domain and hosting",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step M: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-t",
+      "section": "Step T · Build the website",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step T deliverable: Complete site live on the domain with placeholder checkout; checklist saved in 04 Website / Build. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-t-check",
+      "section": "Step T · Build the website",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step T: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-n",
+      "section": "Step N · Establish Claude",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step N deliverable: Active account recorded in the Access Register; plan noted in the monthly cost list. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-n-check",
+      "section": "Step N · Establish Claude",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step N: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-o",
+      "section": "Step O · Configure Claude project instructions",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step O deliverable: Project configured; the instruction text saved in 03 Technology / AI / Claude master instructions vN. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-o-check",
+      "section": "Step O · Configure Claude project instructions",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step O: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-p",
+      "section": "Step P · Establish Claude Cowork workflows",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step P deliverable: A list of approved workflows with their briefs, saved in 03 Technology / AI / Cowork workflows. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-p-check",
+      "section": "Step P · Establish Claude Cowork workflows",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step P: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-q",
+      "section": "Step Q · Connect authorized applications through Composio",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step Q deliverable: Integration list with scopes in 03 Technology / Integrations. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-q-check",
+      "section": "Step Q · Connect authorized applications through Composio",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step Q: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-r",
+      "section": "Step R · Design the business model",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step R deliverable: Completed Product Catalog and Service Development Templates in 05 Products & Services. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-r-check",
+      "section": "Step R · Design the business model",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step R: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-u",
+      "section": "Step U · Establish payment processing",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step U · Establish payment processing: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-u-check",
+      "section": "Step U · Establish payment processing",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step U: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-w",
+      "section": "Step W · Configure membership if selected",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step W deliverable: Working membership; completed implementation checklist in 06 Customers & Operations / Membership. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-w-check",
+      "section": "Step W · Configure membership if selected",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step W: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-v",
+      "section": "Step V · Configure product and service fulfillment",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step V deliverable: Fulfillment Checklist completed for every product; SOPs and email templates in 06 Customers & Operations. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-v-check",
+      "section": "Step V · Configure product and service fulfillment",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step V: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-y",
+      "section": "Step Y · Maintain and improve",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Step Y deliverable: Active plan, calendar and log in 08 Preservation. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-y-check",
+      "section": "Step Y · Maintain and improve",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Step Y: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "g-p4-security",
+      "section": "Security",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Security: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-governance",
+      "section": "Governance",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Governance: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-continuity",
+      "section": "Continuity",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Continuity: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-p4-improvement",
+      "section": "Continual Improvement",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Continual Improvement: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-itil",
+      "section": "ITIL®",
+      "phase": 3,
+      "type": "text",
+      "prompt": "ITIL®: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-six-sigma",
+      "section": "Six Sigma",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Six Sigma: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-devops",
+      "section": "DevOps",
+      "phase": 3,
+      "type": "text",
+      "prompt": "DevOps: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-agile",
+      "section": "Agile",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Agile: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-project-change",
+      "section": "Project & Change Management",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Project & Change Management: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-overview",
+      "section": "How to Read the Toolkit",
+      "phase": 1,
+      "type": "text",
+      "prompt": "How to Read the Toolkit: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-legal",
+      "section": "Legal Formation Resources",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Legal Formation Resources: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-banking",
+      "section": "Banking & Financial Infrastructure",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Banking & Financial Infrastructure: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-workspace",
+      "section": "Business Administration: Google Workspace",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Business Administration: Google Workspace: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-technology",
+      "section": "Domain & Website Technology",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Domain & Website Technology: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-ai",
+      "section": "Artificial Intelligence",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Artificial Intelligence: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-payments",
+      "section": "Commerce & Payments",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Commerce & Payments: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-t-operations",
+      "section": "Communication & Customer Operations",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Communication & Customer Operations: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-method",
+      "section": "Website Engineering Method",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Website Engineering Method: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-model-a",
+      "section": "Model A: Products & Services",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Model A: Products & Services: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-model-b",
+      "section": "Model B: Products & Services + Membership",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Model B: Products & Services + Membership: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-templates",
+      "section": "Templates",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Templates: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-checklists",
+      "section": "Checklists",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Checklists: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "step-x",
+      "section": "Step X · Test and launch",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step X deliverable: Test log with all passes in 04 Website / Testing; launch date recorded in the decisions log. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-x-check",
+      "section": "Step X · Test and launch",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step X: how did you verify it, and what was the result?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "A formed business with its model and Currents documented (Steps A to D).",
+      "Start Step A and keep the Build Log."
+    ],
+    [
+      "The administrative and technical base in place (Steps E to J and S).",
+      "Verify each account before you build on it."
+    ],
+    [
+      "An operating website, payments, membership and support (Steps K to X).",
+      "Test end to end before launch."
+    ],
+    [
+      "Maintenance, security, governance and improvement on a schedule (Step Y).",
+      "Run the first quarterly review."
+    ]
+  ],
+  "shortPath": [
+    "step-a",
+    "step-b",
+    "step-c",
+    "step-d",
+    "step-e",
+    "step-h",
+    "step-i",
+    "step-j",
+    "step-g",
+    "step-f",
+    "step-s",
+    "step-k",
+    "step-l",
+    "step-m",
+    "step-t",
+    "step-n",
+    "step-o",
+    "step-p",
+    "step-q",
+    "step-r",
+    "step-u",
+    "step-w",
+    "step-v",
+    "step-y",
+    "step-x"
+  ]
+}

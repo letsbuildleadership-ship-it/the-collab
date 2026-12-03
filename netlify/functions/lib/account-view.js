@@ -52,6 +52,12 @@ function buildAccountView(record, now) {
   const issueKeys = (pricing.registry.blueprint_series || []).map((b) => b.key).filter((k) => k !== 'blueprint-complete');
   if (covered.has('blueprint-complete')) issueKeys.forEach((k) => covered.add(k));
   if (issueKeys.length && issueKeys.every((k) => covered.has(k))) covered.add('blueprint-complete');
+  // The .LLab Creator Business Build™: the complete collection covers every part, and owning every part covers it.
+  const buildParts = pricing.buildParts();
+  const buildComplete = buildParts.filter((p) => (p.build_sections || []).includes('*')).map((p) => p.key);
+  const buildPieces = buildParts.map((p) => p.key).filter((k) => !buildComplete.includes(k));
+  if (buildComplete.some((k) => covered.has(k))) buildPieces.forEach((k) => covered.add(k));
+  if (buildPieces.length && buildPieces.every((k) => covered.has(k))) buildComplete.forEach((k) => covered.add(k));
 
   const purchasable = [...pricing.allCatalogProductKeys(), ...(pricing.registry.blueprint_series || []).map((b) => b.key)];
   const locked = purchasable

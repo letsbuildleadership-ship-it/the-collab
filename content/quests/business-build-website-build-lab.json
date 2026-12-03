@@ -1,0 +1,126 @@
+{
+  "key": "business-build-website-build-lab",
+  "title": "The .LLab Creator Business Build™ · The Website Build Lab",
+  "phase": "Phase III · Internal Operating Systems",
+  "archetype": "workbook",
+  "intro": "The website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
+  "pdfTitle": "The .LLab Creator Business Build™ · The Website Build Lab",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "g-w-method",
+      "section": "Website Engineering Method",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Website Engineering Method: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-model-a",
+      "section": "Model A: Products & Services",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Model A: Products & Services: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-model-b",
+      "section": "Model B: Products & Services + Membership",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Model B: Products & Services + Membership: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-templates",
+      "section": "Templates",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Templates: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-checklists",
+      "section": "Checklists",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Checklists: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "step-x",
+      "section": "Step X · Test and launch",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step X deliverable: Test log with all passes in 04 Website / Testing; launch date recorded in the decisions log. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-x-check",
+      "section": "Step X · Test and launch",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step X: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which model fits your business: Model A (products and services) or Model B (with membership), and why?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Who is the website for first, and what must it help those customers do?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which domain, hosting, repository and accounts does the site need before the build starts?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Where will the site plan, sitemap and content drafts be kept?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Who tests the website after each change, and what do they check?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "How will the site be backed up and rebuilt if the platform or a person on your team changes?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "The chosen model (A or B) and who the site is for.",
+      "Write the one action the home page asks for."
+    ],
+    [
+      "Domain, hosting, repository and accounts ready for the build.",
+      "Set up the repository and deploy a blank page."
+    ],
+    [
+      "A tested site built in small increments.",
+      "Work through the launch testing plan (Step X)."
+    ],
+    [
+      "A test routine and a rebuild plan.",
+      "Schedule the first monthly site check."
+    ]
+  ]
+}

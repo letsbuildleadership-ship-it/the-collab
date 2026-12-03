@@ -1,0 +1,245 @@
+{
+  "key": "business-build-operating-systems",
+  "title": "The .LLab Creator Business Build™ · Phase III · Internal Operating Systems",
+  "phase": "Phase III · Internal Operating Systems",
+  "archetype": "workbook",
+  "intro": "Build the systems that sell, deliver and serve: website engineering, AI and automation, products and services, payments, membership and customer operations (Steps K to W).",
+  "pdfTitle": "The .LLab Creator Business Build™ · Phase III · Internal Operating Systems",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "step-k",
+      "section": "Step K · Establish GitHub",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step K deliverable: Repository URL recorded in the Access Register and in 03 Technology / Accounts. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-k-check",
+      "section": "Step K · Establish GitHub",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step K: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-l",
+      "section": "Step L · Establish Netlify",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step L deliverable: Live site on the Netlify address; deploy settings documented in 04 Website / Hosting. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-l-check",
+      "section": "Step L · Establish Netlify",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step L: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-m",
+      "section": "Step M · Connect domain and hosting",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step M deliverable: Site live on the domain; DNS records updated in 03 Technology / Domain / DNS records. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-m-check",
+      "section": "Step M · Connect domain and hosting",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step M: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-t",
+      "section": "Step T · Build the website",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step T deliverable: Complete site live on the domain with placeholder checkout; checklist saved in 04 Website / Build. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-t-check",
+      "section": "Step T · Build the website",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step T: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-n",
+      "section": "Step N · Establish Claude",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step N deliverable: Active account recorded in the Access Register; plan noted in the monthly cost list. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-n-check",
+      "section": "Step N · Establish Claude",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step N: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-o",
+      "section": "Step O · Configure Claude project instructions",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step O deliverable: Project configured; the instruction text saved in 03 Technology / AI / Claude master instructions vN. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-o-check",
+      "section": "Step O · Configure Claude project instructions",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step O: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-p",
+      "section": "Step P · Establish Claude Cowork workflows",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step P deliverable: A list of approved workflows with their briefs, saved in 03 Technology / AI / Cowork workflows. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-p-check",
+      "section": "Step P · Establish Claude Cowork workflows",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step P: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-q",
+      "section": "Step Q · Connect authorized applications through Composio",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step Q deliverable: Integration list with scopes in 03 Technology / Integrations. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-q-check",
+      "section": "Step Q · Connect authorized applications through Composio",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step Q: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-r",
+      "section": "Step R · Design the business model",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step R deliverable: Completed Product Catalog and Service Development Templates in 05 Products & Services. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-r-check",
+      "section": "Step R · Design the business model",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step R: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-u",
+      "section": "Step U · Establish payment processing",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step U · Establish payment processing: is its completion deliverable done? Where is it kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-u-check",
+      "section": "Step U · Establish payment processing",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step U: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-w",
+      "section": "Step W · Configure membership if selected",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step W deliverable: Working membership; completed implementation checklist in 06 Customers & Operations / Membership. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-w-check",
+      "section": "Step W · Configure membership if selected",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step W: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "step-v",
+      "section": "Step V · Configure product and service fulfillment",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step V deliverable: Fulfillment Checklist completed for every product; SOPs and email templates in 06 Customers & Operations. Where is yours kept, and on what date was it finished?"
+    },
+    {
+      "id": "step-v-check",
+      "section": "Step V · Configure product and service fulfillment",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Step V: how did you verify it, and what was the result?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which promise to customers does each system you are building keep?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which products and services does the website sell first, and to whom?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which accounts and records from Phase II does each system depend on?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Where is the documentation for each system kept, and who on your team can reach it?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "How will you know a system has failed: payments, delivery, membership or support?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase IV · Preservation",
+      "phase": 3,
+      "type": "text",
+      "prompt": "What would someone need to run these systems for a month without you?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "The promise each system keeps for customers.",
+      "Name the first product the website will sell."
+    ],
+    [
+      "The accounts and records each system depends on.",
+      "Check that every Phase II dependency is verified."
+    ],
+    [
+      "A working website, payments, delivery, membership and support.",
+      "Run one purchase end to end in test mode."
+    ],
+    [
+      "Failure signals and a run book for a month without you.",
+      "Write the run book and store it with the records."
+    ]
+  ]
+}

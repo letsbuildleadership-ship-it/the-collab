@@ -14,6 +14,8 @@ const free = JSON.parse(read('content/free-tools.json')).tools;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FOUR = new Set(['strength-map', 'values-charter', 'leadership-identity-profile', 'decision-principles-playbook', 'foundations-assessment', 'foundations-manual', 'alignment-map', 'build-plan', 'legacy-profile', 'operating-system', 'legacy-map', 'diagnostic', 'blueprint', 'legacy-architecture']);
 const isCreator = (p) => /^creator|^creative/.test(p.key);
+const BUILD = 'The .LLab Creator Business Build™';
+const isBuild = (p) => p.line === 'creator-build';
 const isFounders = (p) => (p.phase || '').includes('The Co.LLab Founders Organization™') && !p.retired_from_sale;
 
 import { PDFDocument } from 'pdf-lib';
@@ -85,6 +87,9 @@ function accessLine(p, kind) {
     return `Partner-only IP. Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}${p.payment_link ? '; also licensed on its own here' : ''}. Not part of The .LLab Membership™.`;
   }
   if (kind === 'blueprint') return 'A separate purchase, licensed to keep. Not included in The .LLab Membership™.';
+  if (isBuild(p)) return (p.build_sections || []).includes('*')
+    ? 'Included with The .LLab Membership™ (every part, open while you are a member and in Partnership™ levels), or buy the complete collection to keep: every part in one license.'
+    : 'Included with The .LLab Membership™ (open while you are a member and in Partnership™ levels), or buy this part on its own to keep. The complete collection includes every part.';
   if (fourKeys.has(p.key)) return 'Included with The .LLab Membership™ (every IV Phases™ product, open while you are a member and in Partnership™ levels), or buy it on its own to keep.';
   if (isCreator(p)) return 'A separate purchase, licensed to keep: The .LLab Creators™ line is not included in The .LLab Membership™.';
   return 'A separate purchase, licensed to keep.';
@@ -96,7 +101,8 @@ function peekHtml(p, kind, nPages) {
   k('What it is', `<p>${esc(p.description || '')}</p>`);
   if (q) {
     const i = phaseIndexOfQuest(q);
-    k('Where it sits', `<p>${esc(q.phase || p.phase || '')}. The question this phase answers: “${esc(LEGACY_QUESTION[i])}”</p>`);
+    if (isBuild(p) && (p.build_sections || []).includes('*')) k('Where it sits', `<p>All of The IV Phases™, from formation to an operating digital enterprise: the Build Roadmap, Steps A to Y, in order.</p>`);
+    else k('Where it sits', `<p>${esc(q.phase || p.phase || '')}. The question this phase answers: “${esc(LEGACY_QUESTION[i])}”</p>`);
     const secs = [...new Set(q.nodes.map((n) => n.section).filter(Boolean))].map(sectionName);
     const steps = q.nodes.length + 1;
     k('What’s inside', `${secs.length ? `<ul>${secs.slice(0, 6).map((x) => `<li>${esc(x)}</li>`).join('')}${secs.length > 6 ? `<li>+ ${secs.length - 6} more section${secs.length - 6 === 1 ? '' : 's'}</li>` : ''}</ul>` : ''}<p>${steps} guided steps${nPages ? ` · ${nPages}-page fillable PDF` : ''}${q.shortPath ? ' · a short path for busy weeks' : ''}</p>`);
@@ -118,17 +124,19 @@ const productItem = async (p, extra = {}) => {
   const kind = (extra.cats || []).includes('partner-ip') ? 'partner-ip' : (extra.cats || []).includes('blueprint') ? 'blueprint' : 'product';
   const pc = phaseCat(p.phase_key);
   const creator = isCreator(p);
-  const line = creator ? 'The .LLab Creators™' : FOUR.has(p.key) ? 'The IV Phases™' : 'The .LLab Blueprint™';
+  const line = isBuild(p) ? BUILD : creator ? 'The .LLab Creators™' : FOUR.has(p.key) ? 'The IV Phases™' : 'The .LLab Blueprint™';
   return {
-    kind: 'product', group: 'Products', cats: [pc, creator ? 'creators' : null, ...(extra.cats || [])].filter(Boolean), badge: extra.badge || (pc ? `Phase ${pc.replace('phase-', '').toUpperCase()}` : 'Product'), isNew: Boolean(p.new),
+    kind: 'product', group: 'Products', cats: [pc, creator ? 'creators' : null, isBuild(p) ? 'business-build' : null, ...(extra.cats || [])].filter(Boolean), badge: extra.badge || (pc ? `Phase ${pc.replace('phase-', '').toUpperCase()}` : 'Product'), isNew: Boolean(p.new),
     line, name: p.name, tag: tagline(p.description),
-    meta: [/blueprint-/.test(p.key) ? 'PDF magazine' : 'Infrastructure planning IP · fillable PDF', n ? `${n} pages` : null, hasQuest(p.key) ? 'Guided quest' : null, 'Licensed to keep'].filter(Boolean).join(' · '),
+    meta: [/blueprint-/.test(p.key) ? 'PDF magazine' : isBuild(p) ? 'Implementation guide · PDF · read online' : 'Infrastructure planning IP · fillable PDF', n ? `${n} pages` : null, hasQuest(p.key) ? 'Guided quest' : null, 'Licensed to keep'].filter(Boolean).join(' · '),
     price: p.price_display, sort: dollars(p.price_display), buttons: buy(p.payment_link), img: cover(p.key, path.join(root, 'content/library', p.pdf_file || 'none')), mark: p.name, key: p.key, peek: peekHtml(p, kind, n), ...extra.override,
   };
 };
 const prods = reg.products.filter((p) => !isFounders(p));
-for (const ph of PHASES) for (const p of prods.filter((x) => x.phase_key === ph.key && !isCreator(x))) add(await productItem(p));
+for (const ph of PHASES) for (const p of prods.filter((x) => x.phase_key === ph.key && !isCreator(x) && !isBuild(x))) add(await productItem(p));
 for (const ph of PHASES) for (const p of prods.filter((x) => x.phase_key === ph.key && isCreator(x))) add(await productItem(p));
+// The .LLab Creator Business Build™: its parts in build order, then the complete collection.
+for (const p of prods.filter(isBuild)) add(await productItem(p, { badge: (p.build_sections || []).includes('*') ? 'Complete' : undefined }));
 for (const p of reg.partner_ip || []) {
   const levels = partnerLevels(p.key);
   add(await productItem(p, { badge: 'Partner-only IP', cats: ['partner-ip'], override: { line: 'Partner-only IP · a product', tag: p.description, meta: `Infrastructure planning IP · fillable PDF${hasQuest(p.key) ? ' · Guided quest' : ''} · Licensed to keep · Included with ${levels.join(', ').replace(/, ([^,]*)$/, ' and $1')}` } }));
@@ -177,7 +185,7 @@ const gridHtml = items.map((o, i) => ((i === 0 || items[i - 1].group !== o.group
 
 const FILTERS = [
   ['all', 'All'], ['phase-i', 'Phase I · Foundations'], ['phase-ii', 'Phase II · Planning'], ['phase-iii', 'Phase III · Operating'], ['phase-iv', 'Phase IV · Preservation'],
-  ['creators', 'The .LLab Creators™'], ['partner-ip', 'Partner-only IP'], ['free', 'Free tools'], ['memberships', 'Memberships'], ['partnerships', 'Partnerships'], ['blueprint', 'Blueprint™ magazine'], ['founders', 'The Co.LLab Founders Organization™'],
+  ['creators', 'The .LLab Creators™'], ['business-build', BUILD], ['partner-ip', 'Partner-only IP'], ['free', 'Free tools'], ['memberships', 'Memberships'], ['partnerships', 'Partnerships'], ['blueprint', 'Blueprint™ magazine'], ['founders', 'The Co.LLab Founders Organization™'],
 ];
 const count = (f) => (f === 'all' ? items.length : items.filter((o) => o.cats.includes(f)).length);
 
@@ -200,7 +208,7 @@ const main = `<main>
       <div class="hub-how-grid">
         <div><h3>On its own</h3><p>Buy any product to keep: the licensed fillable PDF, its guided quest in your Member Portal and the Infrastructure Analysis™ of your own answers to it.</p></div>
         <div><h3>Together, inside The .LLab™</h3><p>Every finished quest adds to one private record: Phase Readiness across The IV Phases™, your next step in each phase, your Legacy Statement, 30, 90 and 365-day check-ins, comparisons with your earlier runs, and the mission, vision, purpose and values you already wrote offered back in the next IP that asks for them.</p></div>
-        <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> every IV Phases™ product (${fourKeys.size}, Phases I to IV), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ line and The .LLab Blueprint™ magazine. <strong>Partner-only IP:</strong> included with Partnership™ levels. <strong>Free tools:</strong> open to everyone.</p></div>
+        <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> every IV Phases™ product (${fourKeys.size}, Phases I to IV), every part of ${BUILD} (${prods.filter(isBuild).length - 1} parts and the complete collection), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ line and The .LLab Blueprint™ magazine. <strong>Partner-only IP:</strong> included with Partnership™ levels. <strong>Free tools:</strong> open to everyone.</p></div>
       </div>
       <p class="fx-peek-note" style="margin-top:1.25rem;"><strong>Not sure where to start?</strong> <a href="enterprise-systems-library.html" style="text-decoration:underline;">The .LLab Enterprise Systems Library™</a> applies established methods inside The IV Phases™ in seven assessments, free to start in your portal, and points you to the products below that build on your own answers.</p>
       <p class="fx-peek-note" style="margin-top:.75rem;">Every product below has a <strong>Look inside</strong> preview: what it is, where it sits in The IV Phases™, what is inside, two sample prompts and how you get it.</p>

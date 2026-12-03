@@ -217,3 +217,73 @@ test('the Markdown renderer escapes HTML and only links to safe targets', () => 
   assert.ok(html.includes('href="#doc=start-roadmap"'));
   assert.ok(html.includes('href="https://irs.gov"'));
 });
+
+// ---------- Sold in parts, like the other IP ----------
+const pricing = require('../netlify/functions/lib/pricing');
+const download = require('../netlify/functions/download');
+const { quests } = require('../netlify/functions/lib/quests');
+
+async function owner(email, keys) {
+  const token = await account(email);
+  const r = await fakeStore.getCustomerByToken(token);
+  r.entitlements = keys;
+  await fakeStore.saveCustomer(r);
+  return token;
+}
+
+test('the collection is sold in parts: every member-only section has exactly one part, plus a complete collection', () => {
+  const parts = pricing.buildParts();
+  const complete = parts.filter((p) => p.build_sections.includes('*'));
+  assert.equal(complete.length, 1);
+  for (const s of cb.index.sections.filter((x) => !x.docs.every((d) => d.public) && x.id !== 'library')) {
+    assert.equal(parts.filter((p) => !p.build_sections.includes('*') && p.build_sections.includes(s.id)).length, 1, `${s.id} has one part`);
+  }
+  for (const p of parts) {
+    assert.ok(p.name.startsWith('The .LLab Creator Business Build™'), p.key);
+    assert.ok(pricing.fourPhasesKeys().includes(p.key), `${p.key} is included with The .LLab Membership™`);
+    assert.ok(p.stripe_pending ? !p.payment_link : /^https:\/\/buy\.stripe\.com\//.test(p.payment_link), `${p.key}: sold only through a Stripe link from pricing.json`);
+    assert.ok(fs.existsSync(path.join(root, 'content/library', p.pdf_file)), `${p.key} has its licensed PDF`);
+    assert.match(read('content/library/' + p.pdf_file).slice(0, 5), /%PDF-/);
+    assert.ok(read('netlify.toml').includes(`/content/library/${p.pdf_file}`), `${p.key} PDF is blocked from public download`);
+    const q = quests.get(p.key);
+    assert.ok(q && q.guide && q.guide.length === 4, `${p.key} has a guided quest with a four-phase guide`);
+  }
+  // part prices climb with the work they cover and stay below the complete collection
+  const dollars = (p) => pricing.priceDollars(p);
+  for (const p of parts.filter((x) => !x.build_sections.includes('*'))) assert.ok(dollars(p) < dollars(complete[0]), p.key);
+  const hub = read('pages/all-products.html');
+  for (const p of parts) assert.ok(hub.includes(`id="ip-${p.key}"`), `${p.key} has a shop card`);
+  const page = read('pages/creator-build.html');
+  for (const p of parts) assert.ok(page.includes(`all-products.html#ip-${p.key}`), `${p.key} is offered on the Business Build page`);
+});
+
+test('a part opens its own sections and resources; other sections offer the part that covers them', async () => {
+  const cookie = `collab_token=${await owner('part@example.com', ['business-build-foundations'])}`;
+  assert.equal((await get({ doc: 'p1-formation' }, cookie)).statusCode, 200);
+  assert.equal((await get({ resource: 'r01-formation-checklist', format: 'pdf' }, cookie)).statusCode, 200);
+  const locked = await get({ doc: 'p2-banking-finance' }, cookie);
+  assert.equal(locked.statusCode, 403);
+  assert.deepEqual(body(locked).parts.map((p) => p.key).sort(), ['business-build-complete', 'business-build-infrastructure']);
+  assert.ok(!('html' in body(locked)));
+  assert.equal((await get({ resource: 'r04-banking-comparison-worksheet', format: 'md' }, cookie)).statusCode, 403);
+  assert.equal((await get({ doc: 'lib-index' }, cookie)).statusCode, 403);
+  const toc = body(await get({ toc: 1 }, cookie));
+  assert.deepEqual(toc.viewer.sections, ['phase-1']);
+  assert.equal(toc.viewer.unlocked, false);
+  assert.ok(toc.resources.find((r) => r.id === 'r01-formation-checklist').locked === false);
+  assert.ok(toc.resources.find((r) => r.id === 'r04-banking-comparison-worksheet').locked === true);
+  // the part's licensed PDF downloads through the same delivery as every other product
+  const pdf = await download.handler({ httpMethod: 'GET', headers: { cookie }, queryStringParameters: { product: 'business-build-foundations' } });
+  assert.equal(pdf.statusCode, 200);
+  assert.equal((await download.handler({ httpMethod: 'GET', headers: { cookie }, queryStringParameters: { product: 'business-build-infrastructure' } })).statusCode, 403);
+});
+
+test('the complete collection opens everything; Membership opens every part and its PDF', async () => {
+  const cookie = `collab_token=${await owner('complete@example.com', ['business-build-complete'])}`;
+  for (const d of cb.DOCS) assert.equal((await get({ doc: d.id }, cookie)).statusCode, 200, d.id);
+  assert.equal(body(await get({ toc: 1 }, cookie)).viewer.unlocked, true);
+  const member = `collab_token=${await account('m2@example.com', { status: 'active', currentPeriodEnd: null })}`;
+  for (const p of pricing.buildParts()) {
+    assert.equal((await download.handler({ httpMethod: 'GET', headers: { cookie: member }, queryStringParameters: { product: p.key } })).statusCode, 200, p.key);
+  }
+});

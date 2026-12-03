@@ -34,16 +34,33 @@
   }
   function back() { return '<p class="cb-back"><a href="#library">← All contents</a></p>'; }
 
-  function lockedPanel(title, summary) {
+  // What opens a locked section: the part that covers it (to keep), the complete collection, or Membership.
+  function buyRow(parts) {
+    return (parts || []).map(function (p) {
+      var name = String(p.name).replace(/^The \.LLab Creator Business Build™ · /, '');
+      var buy = p.payment_link
+        ? '<a class="pill pill--solid" href="' + esc(p.payment_link) + '" target="_blank" rel="noopener">Buy ' + esc(name) + ' · ' + esc(p.price_display) + ' <span class="arrow">→</span></a>'
+        : '<span class="pill cb-soon">' + esc(name) + ' · ' + esc(p.price_display) + ' · available soon</span>';
+      return '<li>' + buy + ' <a class="cb-peek" href="all-products.html#ip-' + esc(p.key) + '">Look inside</a></li>';
+    }).join('');
+  }
+  function lockedPanel(title, summary, parts) {
     var signedIn = state.signedIn;
-    return back() + '<p class="eyebrow">Included with The .LLab Membership™</p><h1 class="cb-title">' + esc(title) + '</h1>' +
+    var opts = parts && parts.length ? '<ul class="cb-buy">' + buyRow(parts) + '</ul>' : '';
+    return back() + '<p class="eyebrow">' + (parts && parts.length ? 'Buy this part to keep, or open it with The .LLab Membership™' : 'Included with The .LLab Membership™') + '</p><h1 class="cb-title">' + esc(title) + '</h1>' +
       (summary ? '<p class="subhead">' + esc(summary) + '</p>' : '') +
       '<div class="cb-locked"><p>' + (signedIn
-        ? 'This part of The .LLab Creator Business Build™ is included with an active The .LLab Membership™ (or the membership term of a Partnership™). Your account does not have one active right now.'
-        : 'This part of The .LLab Creator Business Build™ is included with The .LLab Membership™. Sign in with an active membership to read it.') + '</p>' +
+        ? 'This part of The .LLab Creator Business Build™ opens with the part that covers it (licensed to keep), the complete collection, or an active The .LLab Membership™ (or the membership term of a Partnership™). Your account does not have it yet.'
+        : 'This part of The .LLab Creator Business Build™ opens with the part that covers it (licensed to keep), the complete collection, or The .LLab Membership™. Already have it? Sign in to read it.') + '</p>' + opts +
       '<div class="hero-cta-row">' + (signedIn ? '' : '<a class="pill" href="login.html">Sign in <span class="arrow">→</span></a>') +
-      '<a class="pill pill--solid" href="products.html#membership">See The .LLab Membership™ <span class="arrow">→</span></a></div>' +
+      '<a class="pill' + (opts ? '' : ' pill--solid') + '" href="products.html#membership">See The .LLab Membership™ <span class="arrow">→</span></a></div>' +
       '<p class="cb-small">Start Here is open to everyone: <a href="#doc=start-introduction">Introduction</a> · <a href="#doc=start-roadmap">Business Build Roadmap</a> · <a href="#doc=start-guardrails">Educational Use &amp; Disclosures</a>.</p></div>';
+  }
+  function partsForDoc(docId) {
+    if (!state.toc) return [];
+    var sec = state.toc.sections.filter(function (s) { return s.docs.some(function (d) { return d.id === docId; }); })[0];
+    var keys = sec ? sec.parts || [] : [];
+    return (state.toc.parts || []).filter(function (p) { return keys.indexOf(p.key) > -1; });
   }
 
   function downloads(r) {
@@ -58,7 +75,7 @@
       return res.json().then(function (body) { return { status: res.status, body: body }; });
     }).then(function (r) {
       reader.removeAttribute('aria-busy');
-      if (r.status === 401 || r.status === 403) { showReader(lockedPanel(r.body.title || 'Members only', r.body.summary)); return; }
+      if (r.status === 401 || r.status === 403) { showReader(lockedPanel(r.body.title || 'Members only', r.body.summary, r.body.parts)); return; }
       if (r.status !== 200) { showReader(back() + '<p class="cb-locked">' + esc(r.body.error || 'This document could not be opened.') + '</p>'); return; }
       var d = r.body;
       var res = d.resources && d.resources.length ? '<aside class="cb-resources"><p class="eyebrow">Resources for this guide</p><ul>' + d.resources.map(function (x) {
@@ -78,7 +95,7 @@
   function openRes(id) {
     var r = state.toc && state.toc.resources.filter(function (x) { return x.id === id; })[0];
     if (!r) { if (!state.toc) { loadToc().then(function () { openRes(id); }); } else showOutline(); return; }
-    if (!state.unlocked) { showReader(lockedPanel(r.title, 'Resource ' + r.number + ' · ' + r.phase + ' · ' + r.category)); return; }
+    if (r.locked) { showReader(lockedPanel(r.title, 'Resource ' + r.number + ' · ' + r.phase + ' · ' + r.category, partsForDoc(r.doc))); return; }
     showReader(back() + '<p class="eyebrow">Resource ' + r.number + ' · ' + esc(r.category) + '</p><h1 class="cb-title">' + esc(r.title) + '</h1>' +
       '<p class="subhead cb-sum">' + esc(r.phase) + ' · used in <a href="#doc=' + r.doc + '">the guide it belongs to</a>.</p>' + downloads(r) +
       '<p class="cb-small">Worksheets never ask for passwords, account numbers or other sensitive credentials. Do not write them in.</p>');
@@ -107,9 +124,18 @@
       if (state.unlocked) {
         if (access) access.textContent = t.viewer.owner && !state.signedIn ? 'Owner preview: the full collection is open.' : 'Your membership is active: the full collection and every resource are open to you.';
         if (actions) actions.innerHTML = '<a href="#doc=start-roadmap" class="pill pill--solid">Open the Roadmap <span class="arrow">→</span></a><a href="#doc=lib-index" class="pill">Implementation Library <span class="arrow">→</span></a>';
-        Array.prototype.forEach.call(document.querySelectorAll('.cb-tag--member'), function (t) { t.textContent = 'Open'; });
       } else if (state.signedIn && actions) {
         actions.innerHTML = '<a href="products.html#membership" class="pill pill--solid">See The .LLab Membership™ <span class="arrow">→</span></a><a href="account.html" class="pill">Member Portal™ <span class="arrow">→</span></a>';
+      }
+      // Each section opens on its own: mark the guides this viewer can read.
+      t.sections.forEach(function (sec) {
+        sec.docs.forEach(function (d) {
+          var tag = document.querySelector('li[data-doc="' + d.id + '"] .cb-tag--member');
+          if (tag && !d.locked) { tag.textContent = 'Open'; tag.classList.add('cb-tag--open'); }
+        });
+      });
+      if (!state.unlocked && t.viewer && t.viewer.sections && t.viewer.sections.length && access) {
+        access.textContent = 'The parts you own are open below, marked Open. Add another part, the complete collection, or The .LLab Membership™ for the rest.';
       }
     }).catch(function () {});
   }

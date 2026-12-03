@@ -42,6 +42,9 @@ function parse(src) {
   while (i < lines.length) {
     const line = lines[i];
     if (isBlank(line)) { i += 1; continue; }
+    if (/^<!--\s*pagebreak\s*-->\s*$/.test(line)) { blocks.push({ type: 'pagebreak' }); i += 1; continue; }
+    const dt = line.match(/^<!--\s*doc:\s*(.*?)\s*\|\s*(.*?)\s*-->\s*$/);
+    if (dt) { blocks.push({ type: 'doctitle', text: dt[1], sub: dt[2] }); i += 1; continue; }
     if (line.startsWith('```')) {
       const body = [];
       i += 1;
@@ -164,15 +167,18 @@ function toCsv(src) {
 }
 
 // ---------- PDF ----------
-async function toPdf(title, subtitle, src) {
+// opts.cover: { eyebrow, title, subtitle, items[] } draws a full cover page first (the product
+// PDFs of the parts); opts.date fixes the PDF dates so a rebuilt file only changes with its content.
+async function toPdf(title, subtitle, src, opts = {}) {
   const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
   const INK = rgb(0.086, 0.141, 0.102);
   const ORANGE = rgb(0.8, 0.165, 0.039);
   const MUTED = rgb(0.32, 0.36, 0.33);
   const LINE = rgb(0.75, 0.75, 0.72);
   const W = 612; const H = 792; const M = 54;
-  const pdf = await PDFDocument.create();
+  const pdf = await PDFDocument.create({ updateMetadata: !opts.date });
   pdf.setTitle(title);
+  if (opts.date) { pdf.setCreationDate(opts.date); pdf.setModificationDate(opts.date); pdf.setProducer('The Co.LLab™'); pdf.setCreator('The Co.LLab™'); }
   pdf.setAuthor('The Co.LLab™: Building Leadership Infrastructure');
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -194,7 +200,6 @@ async function toPdf(title, subtitle, src) {
     page.drawText(safe(`Educational material, not legal, tax or financial advice · ${pageNo}`), { x: M, y: 28, size: 7.5, font, color: MUTED });
     y = H - 40 - 34;
   };
-  newPage();
   const wrap = (text, f, size, width) => {
     const out = []; let line = '';
     for (const word of safe(text).split(' ')) {
@@ -218,12 +223,48 @@ async function toPdf(title, subtitle, src) {
     y -= gap;
   };
 
+  if (opts.cover) {
+    const c = opts.cover;
+    const cp = pdf.addPage([W, H]);
+    const DARK = rgb(0.059, 0.114, 0.075); const EMBER = rgb(1, 0.376, 0.18); const PAPER = rgb(0.992, 0.965, 0.925);
+    cp.drawRectangle({ x: 0, y: 0, width: W, height: H, color: DARK });
+    for (let gx = 0; gx <= W; gx += 64) cp.drawLine({ start: { x: gx, y: 0 }, end: { x: gx, y: H }, thickness: 0.4, color: rgb(0.16, 0.22, 0.17) });
+    for (let gy = 0; gy <= H; gy += 64) cp.drawLine({ start: { x: 0, y: gy }, end: { x: W, y: gy }, thickness: 0.4, color: rgb(0.16, 0.22, 0.17) });
+    let cy = H - 96;
+    cp.drawText(safe(c.eyebrow || ''), { x: M, y: cy, size: 10, font: bold, color: EMBER });
+    cy -= 22;
+    cp.drawRectangle({ x: M, y: cy, width: 40, height: 3, color: EMBER });
+    cy -= 46;
+    for (const l of wrap(c.title, bold, 30, W - 2 * M)) { cp.drawText(l, { x: M, y: cy, size: 30, font: bold, color: PAPER }); cy -= 36; }
+    cy -= 6;
+    for (const l of wrap(c.subtitle || '', font, 12, W - 2 * M)) { cp.drawText(l, { x: M, y: cy, size: 12, font, color: EMBER }); cy -= 17; }
+    cy -= 22;
+    for (const it of c.items || []) {
+      const ls = wrap(it, font, 10.5, W - 2 * M - 16);
+      if (cy - ls.length * 14 < 120) break;
+      cp.drawText('-', { x: M, y: cy, size: 10.5, font: bold, color: EMBER });
+      ls.forEach((l) => { cp.drawText(l, { x: M + 16, y: cy, size: 10.5, font, color: PAPER }); cy -= 14; });
+      cy -= 4;
+    }
+    cp.drawText(safe('The Co.LLab™: Building Leadership Infrastructure'), { x: M, y: 70, size: 10, font: bold, color: PAPER });
+    cp.drawText(safe('Omnidirectional Enterprise™ · The IV Phases™ · wearethellab.com'), { x: M, y: 54, size: 9, font, color: EMBER });
+  }
+  newPage();
+
   para(title, { f: bold, size: 18, gap: 4 });
   if (subtitle) para(subtitle, { size: 10, color: MUTED, gap: 10 });
   page.drawRectangle({ x: M, y: y + 2, width: 28, height: 2.5, color: ORANGE });
   y -= 12;
 
   for (const b of parse(src)) {
+    if (b.type === 'pagebreak') { newPage(); continue; }
+    if (b.type === 'doctitle') {
+      para(b.text, { f: bold, size: 16, gap: 3 });
+      if (b.sub) para(b.sub, { size: 9.5, color: MUTED, gap: 8 });
+      page.drawRectangle({ x: M, y: y + 2, width: 28, height: 2.5, color: ORANGE });
+      y -= 12;
+      continue;
+    }
     if (b.type === 'h') {
       need(36); y -= 6;
       para(b.text, { f: bold, size: b.level === 2 ? 13 : b.level === 3 ? 11.5 : 10.5, color: b.level === 2 ? ORANGE : INK, gap: 3 });
@@ -275,33 +316,56 @@ async function toPdf(title, subtitle, src) {
     }
   }
   need(40); y -= 10;
-  para('© The Co.LLab™: Building Leadership Infrastructure. Licensed for the member\'s own use under the IP License & Terms of Use (wearethellab.com/pages/ip-license.html). Third-party names and methodologies belong to their owners.', { size: 8, color: MUTED });
+  para('© The Co.LLab™: Building Leadership Infrastructure. Licensed for the licensee\'s own use under the IP License & Terms of Use (wearethellab.com/pages/ip-license.html). Third-party names and methodologies belong to their owners.', { size: 8, color: MUTED });
   return Buffer.from(await pdf.save());
 }
 
 // ---------- Access ----------
-// A document marked public is open to everyone. Everything else needs an active
-// membership that unlocks the full catalog (The .LLab Membership™, or the
-// membership term inside a Partnership™), a product key listed in
-// index.access.keys, or the owner's signed-in session (for review).
-function canRead(doc, { access, isOwner, membershipStatus }) {
-  if (doc && doc.public) return true;
-  if (isOwner) return true;
-  if (!access) return false;
-  if (membershipStatus.hasFullCatalog(access)) return true;
-  const owned = new Set(membershipStatus.effectiveEntitlements(access));
-  return (index.access.keys || []).some((k) => owned.has(k));
+// A document marked public is open to everyone. Every other section opens with a
+// part of the collection that covers it (content/pricing.json: line
+// "creator-build", `build_sections`, '*' = the complete collection), owned
+// outright or opened by an active membership that unlocks the catalog (The .LLab
+// Membership™, or the membership term inside a Partnership™), exactly as the
+// other IV Phases™ IP does (download.js). The owner's signed-in session opens
+// everything for review.
+const pricing = require('./pricing');
+
+function partsFor(sectionId) {
+  return pricing.buildParts().filter((p) => (p.build_sections || []).some((x) => x === '*' || x === sectionId));
 }
 
-/** Table of contents with lock state; never includes protected text. */
-function toc(unlocked) {
+function partInfo(p) {
+  return { key: p.key, name: p.name, phase: p.phase, price_display: p.price_display, payment_link: p.payment_link || null, sections: p.build_sections || [], complete: (p.build_sections || []).includes('*') };
+}
+
+/** Section ids this viewer can read. */
+function unlockedSections({ access, isOwner, membershipStatus }) {
+  const all = index.sections.map((s) => s.id);
+  if (isOwner) return new Set(all);
+  if (!access) return new Set();
+  const owned = new Set([...membershipStatus.effectiveEntitlements(access), ...membershipStatus.catalogUnlockKeys(access), ...(index.access.keys || [])]);
+  return new Set(all.filter((id) => partsFor(id).some((p) => owned.has(p.key))));
+}
+
+function canRead(doc, ctx) {
+  if (doc && doc.public) return true;
+  if (!doc) return index.sections.every((s) => unlockedSections(ctx).has(s.id));
+  return unlockedSections(ctx).has(doc.section);
+}
+
+/** Table of contents with lock state per document; never includes protected text. */
+function toc(open) {
+  const isOpen = (sectionId) => (open instanceof Set ? open.has(sectionId) : !!open);
+  const docSection = new Map(DOCS.map((d) => [d.id, d.section]));
   return {
     title: index.title,
     sections: index.sections.map((s) => ({
       id: s.id, title: s.title, summary: s.summary,
-      docs: s.docs.map((d) => ({ id: d.id, title: d.title, summary: d.summary, public: !!d.public, locked: !d.public && !unlocked })),
+      parts: s.docs.every((d) => d.public) ? [] : partsFor(s.id).map((p) => p.key),
+      docs: s.docs.map((d) => ({ id: d.id, title: d.title, summary: d.summary, public: !!d.public, locked: !d.public && !isOpen(s.id) })),
     })),
-    resources: index.resources.map((r) => ({ id: r.id, number: r.number, title: r.title, category: r.category, phase: r.phase, doc: r.doc, formats: formatsFor(r), locked: !unlocked })),
+    resources: index.resources.map((r) => ({ id: r.id, number: r.number, title: r.title, category: r.category, phase: r.phase, doc: r.doc, formats: formatsFor(r), locked: !isOpen(docSection.get(r.doc)) })),
+    parts: pricing.buildParts().map(partInfo),
   };
 }
 
@@ -316,4 +380,4 @@ function neighbours(id) {
   return { prev: pick(DOCS[n - 1]), next: pick(DOCS[n + 1]) };
 }
 
-module.exports = { ROOT, index, DOCS, docById, resourceById, readSource, parse, toHtml, toCsv, toPdf, canRead, toc, neighbours, formatsFor, inline };
+module.exports = { ROOT, index, DOCS, docById, resourceById, readSource, parse, toHtml, toCsv, toPdf, canRead, unlockedSections, partsFor, partInfo, toc, neighbours, formatsFor, inline };

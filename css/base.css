@@ -2772,6 +2772,16 @@ table.overview.arch-table th, table.overview.arch-table td { vertical-align: top
 .cb-locked { margin-top: 2rem; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--hairline-strong); border-radius: 8px; max-width: 64ch; color: var(--paper); font-weight: 500; }
 .cb-locked .hero-cta-row { margin-top: 1.25rem; }
 .cb-small { margin-top: 1.25rem; font-size: .9rem; font-weight: 600; color: var(--white); }
+/* Parts: each section names the part that sells it; the locked panel offers it */
+.cb-part { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; font-size: .95rem; font-weight: 600; color: var(--paper); }
+.cb-part strong { color: var(--white); }
+.cb-part a { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.cb-tag--open { color: var(--black); background: var(--white); border-color: var(--white); }
+.cb-buy { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.cb-buy li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.cb-buy .pill { white-space: normal; text-align: left; }
+.cb-peek { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.cb-soon { cursor: default; opacity: 1; color: var(--paper); }
 @media (max-width: 900px) {
   .cb-layout { grid-template-columns: minmax(0, 1fr); }
   .cb-toc { position: static; border-right: 0; padding-right: 0; border-bottom: 1px solid var(--hairline); padding-bottom: 1rem; }

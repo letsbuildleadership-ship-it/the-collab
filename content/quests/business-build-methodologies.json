@@ -1,0 +1,112 @@
+{
+  "key": "business-build-methodologies",
+  "title": "The .LLab Creator Business Build™ · IT & Operational Methodologies",
+  "phase": "Phase IV · Preservation",
+  "archetype": "workbook",
+  "intro": "How a small business applies ITIL®, Six Sigma DMAIC, DevOps, Agile, and project and change management inside The IV Phases™, each attributed to its owners.",
+  "pdfTitle": "The .LLab Creator Business Build™ · IT & Operational Methodologies",
+  "minAnswered": 0.6,
+  "upsell": null,
+  "nodes": [
+    {
+      "id": "g-m-itil",
+      "section": "ITIL®",
+      "phase": 3,
+      "type": "text",
+      "prompt": "ITIL®: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-six-sigma",
+      "section": "Six Sigma",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Six Sigma: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-devops",
+      "section": "DevOps",
+      "phase": 3,
+      "type": "text",
+      "prompt": "DevOps: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-agile",
+      "section": "Agile",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Agile: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-m-project-change",
+      "section": "Project & Change Management",
+      "phase": 3,
+      "type": "text",
+      "prompt": "Project & Change Management: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "carry-1",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "Which method fits the work you do most: services (ITIL®), quality (DMAIC), software (DevOps), building in increments (Agile) or change?"
+    },
+    {
+      "id": "carry-2",
+      "section": "Carry it through · Phase I · Foundations",
+      "phase": 0,
+      "type": "text",
+      "prompt": "What does your business promise its customers that a method must protect?"
+    },
+    {
+      "id": "carry-3",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Which project or change will you plan first, with scope, dependencies and milestones?"
+    },
+    {
+      "id": "carry-4",
+      "section": "Carry it through · Phase II · Infrastructure Planning & Management",
+      "phase": 1,
+      "type": "text",
+      "prompt": "Who on your team owns the change record, and who approves changes?"
+    },
+    {
+      "id": "carry-5",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which service, process or website deployment will you run with the method each week?"
+    },
+    {
+      "id": "carry-6",
+      "section": "Carry it through · Phase III · Internal Operating Systems",
+      "phase": 2,
+      "type": "text",
+      "prompt": "Which tools or platforms will hold your tickets, tasks or deployment checks?"
+    }
+  ],
+  "closing": {
+    "id": "commit",
+    "type": "text",
+    "prompt": "The next step of the build we will complete, who will own it, and by when:"
+  },
+  "guide": [
+    [
+      "The method that fits your work, and why.",
+      "Pick one method to apply first."
+    ],
+    [
+      "A planned project or change with an owner and an approval.",
+      "Open a change record for your next change."
+    ],
+    [
+      "One service, process or deployment run with the method.",
+      "Run it for one cycle and record the result."
+    ],
+    [
+      "A DMAIC review of a process that is not performing.",
+      "Measure the process before you change it."
+    ]
+  ]
+}

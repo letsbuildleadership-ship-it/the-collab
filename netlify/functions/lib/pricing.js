@@ -159,7 +159,17 @@ const FOUR_PHASES = [
  * The .LLab Membership™ opens while it's active.
  */
 function fourPhasesKeys() {
-  return (registry.products || []).filter((p) => FOUR_PHASES.includes(p.phase) && p.line !== 'creator').map((p) => p.key);
+  return (registry.products || []).filter((p) => (FOUR_PHASES.includes(p.phase) && p.line !== 'creator') || p.line === BUILD_LINE).map((p) => p.key);
+}
+
+/**
+ * The .LLab Creator Business Build™ is sold in parts (one or more sections of
+ * the collection each, `build_sections`; '*' = the complete collection) and
+ * every part is included with The .LLab Membership™ like the other IV Phases™ IP.
+ */
+const BUILD_LINE = 'creator-build';
+function buildParts() {
+  return (registry.products || []).filter((p) => p.line === BUILD_LINE);
 }
 
 /** "$1,000" -> 1000; null when there's no dollar price. */
@@ -418,6 +428,8 @@ module.exports = {
   allCatalogProductKeys,
   FOUR_PHASES,
   fourPhasesKeys,
+  BUILD_LINE,
+  buildParts,
   priceDollars,
   supplementalKeys,
   impactPartners,
