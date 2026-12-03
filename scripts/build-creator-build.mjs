@@ -26,6 +26,56 @@ const partFor = (sectionId) => PARTS.find((p) => !(p.build_sections || []).inclu
 const COMPLETE = PARTS.find((p) => (p.build_sections || []).includes('*'));
 const shortName = (p) => p.name.replace(/^The \.LLab Creator Business Build™ · /, '');
 
+const PHASE_OF = { start: 0, oe: 0, 'phase-1': 0, 'phase-2': 1, toolkit: 1, 'phase-3': 2, lab: 2, 'phase-4': 3, methods: 3, library: 3 };
+const PHASE_LABEL = ['Phase I · Foundations', 'Phase II · Infrastructure Planning & Management', 'Phase III · Internal Operating Systems', 'Phase IV · Preservation'];
+
+// The build map: A (the idea) through The IV Phases™ to Z (the enterprise, built and connected), each phase with the part that sells it.
+const PHASE_LINE = ['Know who you are and what you stand on.', 'Decide what to build and how it connects.', 'Build the systems that make it run.', 'Make it last beyond any one person.'];
+const PHASE_SEC = ['phase-1', 'phase-2', 'phase-3', 'phase-4'];
+const ROMAN = ['I', 'II', 'III', 'IV'];
+// Purchase goes straight to the part's Stripe Payment Link (as on the shop); before a link exists it opens the shop card.
+const buyHref = (p) => p.payment_link && !p.stripe_pending ? `href="${esc(p.payment_link)}" target="_blank" rel="noopener"` : `href="all-products.html#ip-${p.key}"`;
+const partChip = (p, label) => p ? `<a class="cb-chip" ${buyHref(p)} data-ip="all-products.html#ip-${p.key}"><span>${esc(label || shortName(p))}</span><b>${esc(p.price_display)}</b></a>` : '';
+const ACROSS = ['oe', 'toolkit', 'lab', 'methods'].map(partFor).filter(Boolean);
+const OUTCOME = ['A formed, registered enterprise with its identity set.', 'Banking, domain, workspace and records in place.', 'Website, payments and customer operations running.', 'Security, governance and continuity built to last.'];
+const buildMap = `
+  <section class="cb-map" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <p class="eyebrow">Omnidirectional Enterprise™ · The IV Phases™</p>
+      <h2 class="headline" id="build-h" style="margin-top:1rem; max-width:22ch;">From A to <strong>Z.</strong></h2>
+      <p class="cb-map-sub">A is the idea. Z is your enterprise: built, operating and connected.</p>
+      <ol class="cb-journey">
+        <li class="cb-end"><span class="cb-end-mark">A</span><span><small>Start</small>Your idea</span></li>${[0, 1, 2, 3].map((i) => `
+        <li class="cb-phase">
+          <p class="cb-phase-head"><span class="cb-badge">${ROMAN[i]}</span><span><small>Phase ${ROMAN[i]}</small>${esc(PHASE_LABEL[i].replace(/^Phase [IV]+ · /, ''))}</span></p>
+          <p class="cb-phase-line">${esc(PHASE_LINE[i])}</p>
+          <p class="cb-outcome"><small>You leave with</small>${esc(OUTCOME[i])}</p>
+          ${partChip(partFor(PHASE_SEC[i]), 'Purchase')}
+        </li>`).join('')}
+        <li class="cb-end cb-end--z"><span class="cb-end-mark">Z</span><span><small>Built</small>Your enterprise, connected to <a href="omnidirectional-enterprise.html">Omnidirectional Enterprise™</a> and built to join <a href="community.html">The Co.LLab+ Marketplace™</a> <em>(in development)</em></span></li>
+      </ol>
+      <ul class="cb-stats" aria-label="What is inside">
+        <li><b>IV</b><span>Phases</span></li>
+        <li><b>${idx.sections.filter((s) => s.id !== 'library').reduce((n, s) => n + s.docs.length, 0)}</b><span>Guides</span></li>
+        <li><b>${idx.resources.length}</b><span>Worksheets &amp; templates</span></li>
+        <li><b>1</b><span>Enterprise, built</span></li>
+      </ul>
+      <div class="cb-across">
+        <p class="cb-across-label">Across every phase</p>
+        <div class="cb-chip-row">${ACROSS.map((p) => partChip(p)).join('')}</div>
+      </div>
+      ${COMPLETE ? `<div class="cb-complete">
+        <p><strong>${esc(shortName(COMPLETE))}</strong> · A to Z, one license · <b>${esc(COMPLETE.price_display)}</b></p>
+        <a ${buyHref(COMPLETE)} data-ip="all-products.html#ip-${COMPLETE.key}" class="pill pill--solid">Purchase <span class="arrow">→</span></a>
+      </div>` : ''}
+      <p class="cb-access" id="cb-access" role="status">${esc(idx.access.public_message)}</p>
+      <div class="hero-cta-row" id="cb-access-actions" style="margin-top:1.25rem;">
+        <a href="login.html" class="pill">Sign in <span class="arrow">→</span></a>
+        <a href="products.html#membership" class="pill pill--solid">The .LLab Membership™ <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>`;
+
 const TITLE = idx.title;
 const DESC = 'An implementation library inside The .LLab Creators™: form, set up, build and run a digital business in order, with The IV Phases™ and Omnidirectional Enterprise™. 48 guides, 25 resources.';
 const PAGE_URL = 'https://wearethellab.com/pages/creator-build.html';
@@ -62,11 +112,13 @@ const sections = idx.sections.map((s) => `
         <section class="cb-section" id="sec-${s.id}" aria-labelledby="sec-${s.id}-h">
           <h3 id="sec-${s.id}-h">${esc(s.title)}</h3>
           <p class="cb-section-sum">${esc(s.summary)}</p>${(() => { const p = s.docs.every((d) => d.public) ? null : partFor(s.id); return p ? `
-          <p class="cb-part"><span>Part: <strong>${esc(shortName(p))}</strong> · ${esc(p.price_display)} to keep · included with The .LLab Membership™</span> <a href="all-products.html#ip-${p.key}">Look inside <span class="arrow">→</span></a></p>` : s.id === 'library' && COMPLETE ? `
-          <p class="cb-part"><span>Included with <strong>${esc(shortName(COMPLETE))}</strong> · ${esc(COMPLETE.price_display)} to keep · and with The .LLab Membership™</span> <a href="all-products.html#ip-${COMPLETE.key}">Look inside <span class="arrow">→</span></a></p>` : ''; })()}
+          <p class="cb-part">${partChip(p, 'Purchase')}<span>or The .LLab Membership™</span></p>` : s.id === 'library' && COMPLETE ? `
+          <p class="cb-part">${partChip(COMPLETE, 'Purchase')}<span>or The .LLab Membership™</span></p>` : ''; })()}
+          <details class="cb-more"${s.id === 'start' ? ' open' : ''}><summary>${s.docs.length === 1 ? 'See what is inside' : `See the ${s.docs.length} guides`}</summary>
           <ul class="cb-doc-list">${s.docs.map((d) => `
             <li data-doc="${d.id}"><a href="#doc=${d.id}"><span class="cb-doc-title">${esc(d.title)}</span><span class="cb-doc-sum">${esc(d.summary)}</span>${d.public ? '<span class="cb-tag">Open to all</span>' : '<span class="cb-tag cb-tag--member">Part or Membership</span>'}</a></li>`).join('')}
           </ul>
+          </details>
         </section>`).join('');
 
 const cats = [...new Set(idx.resources.map((r) => r.category))];
@@ -79,45 +131,32 @@ const resources = cats.map((c) => `
           </div>`).join('');
 
 const partRows = PARTS.map((p) => `
-            <li><a href="all-products.html#ip-${p.key}"><span class="cb-doc-title">${esc(shortName(p))}</span><span class="cb-doc-sum">${esc(p.phase)} · ${esc(p.description)}</span><span class="cb-tag">${esc(p.price_display)}</span></a></li>`).join('');
+            <li><a ${buyHref(p)} data-ip="all-products.html#ip-${p.key}"><span class="cb-doc-title">${esc(shortName(p))}</span><span class="cb-doc-sum">${esc(p.phase)}</span><span class="cb-tag cb-tag--member">Purchase · ${esc(p.price_display)}</span></a></li>`).join('');
 
 const main = `<main>
 
-  <section class="hero" style="padding-bottom: clamp(2rem, 5vw, 3rem);">
+  <section class="hero" style="padding-bottom: clamp(1.5rem, 4vw, 2.5rem);">
     <div class="glow"></div>
     <div class="wrap" style="position:relative;">
-      <p class="eyebrow">The .LLab Creators™ · ${esc(idx.subtitle)}</p>
+      <p class="eyebrow">The .LLab Creators™ · Creator Infrastructure™</p>
       <h1 class="display" style="margin-top:1.5rem; font-size:clamp(2.1rem, 6vw, 5rem);">From formation to an <em>operating</em> <strong>digital enterprise.</strong></h1>
-      <p class="subhead" style="margin-top:2rem;">${esc(TITLE)} teaches the build in order: what to do, why, which tools, how to configure and connect them, how to check each step, and what you hold when it is done.</p>
+      <p class="subhead" style="margin-top:2rem;">Form it. Build it. Run it. Preserve it. From A to Z, on The IV Phases™.</p>
       <div class="hero-cta-row">
         <a href="#doc=start-introduction" class="pill pill--solid">Start Here, free <span class="arrow">→</span></a>
-        <a href="#library" class="pill">See everything inside <span class="arrow">→</span></a>
+        <a href="#build" class="pill">See the build <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="band cb-facts" aria-label="What is inside">
-    <div class="wrap">
-      <ul class="cb-fact-row">
-        <li><b>48</b><span>guides in ten sections</span></li>
-        <li><b>A–Y</b><span>build steps, each in ten parts</span></li>
-        <li><b>25</b><span>worksheets, templates and checklists</span></li>
-        <li><b>${PARTS.length - (COMPLETE ? 1 : 0)}</b><span>parts to buy on their own, or the complete collection</span></li>
-      </ul>
-      <p class="cb-access" id="cb-access" role="status">${esc(idx.access.public_message)}</p>
-      <div class="hero-cta-row" id="cb-access-actions" style="margin-top:1.25rem;">
-        <a href="login.html" class="pill">Sign in <span class="arrow">→</span></a>
-        <a href="products.html#membership" class="pill pill--solid">See The .LLab Membership™ <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
+${buildMap}
 
   <section class="cb-library" id="library" aria-label="${esc(TITLE)}">
     <div class="wrap cb-layout">
       <nav class="cb-toc" aria-label="Collection contents">
         <p class="eyebrow">Contents</p>
         <ol>${nav}
-          <li><a href="#parts">Buy it in parts</a></li>
+          <li><a href="#build">The build map</a></li>
+          <li><a href="#parts">Parts &amp; prices</a></li>
           <li><a href="#resources">All 25 resources</a></li>
         </ol>
       </nav>
@@ -125,18 +164,20 @@ const main = `<main>
         <article class="cb-reader" id="cb-reader" hidden aria-live="polite"></article>
         <div class="cb-outline" id="cb-outline">
           <p class="eyebrow">The collection</p>
-          <h2 class="headline" style="margin-top:1rem; max-width:24ch;">Ten sections. <strong>One build, in order.</strong></h2>
+          <h2 class="headline" style="margin-top:1rem; max-width:24ch;">Every guide. <strong>In build order.</strong></h2>
 ${sections}
           <section class="cb-section" id="parts" aria-labelledby="parts-h">
             <h3 id="parts-h">Buy it in parts, or complete</h3>
-            <p class="cb-section-sum">Start with the part you need and add the next when you reach it: each part is licensed to keep, with its PDF and its guided quest in your Member Portal. The complete collection is every part in one license. Every part is included with The .LLab Membership™.</p>
+            <p class="cb-section-sum">Each part: licensed to keep, with its PDF and guided quest in your Member Portal.</p>
             <ul class="cb-doc-list">${partRows}
             </ul>
           </section>
           <section class="cb-section" id="resources" aria-labelledby="resources-h">
             <h3 id="resources-h">The 25 resources</h3>
-            <p class="cb-section-sum">Each one works on its own and names the phase and guide it belongs to. Members download a PDF to print, a Markdown copy to edit, and a CSV for tables.</p>
+            <p class="cb-section-sum">PDF to print, Markdown to edit, CSV for tables.</p>
+            <details class="cb-more"><summary>See the 25 resources</summary>
 ${resources}
+            </details>
           </section>
           <p class="cb-legal">Educational material, not legal, tax, accounting, banking or financial advice. Requirements vary by state and country. Third-party methodologies and platforms belong to their owners; no listing is a referral or affiliate link. Read <a href="#doc=start-guardrails">Educational Use, Professional Advice &amp; Disclosures</a>.</p>
         </div>
@@ -156,8 +197,6 @@ fs.writeFileSync(path.join(root, 'pages/creator-build.html'), head + main + tail
 console.log('wrote pages/creator-build.html');
 
 // ---------- What each part sells: its PDF and its guided quest ----------
-const PHASE_OF = { start: 0, oe: 0, 'phase-1': 0, 'phase-2': 1, toolkit: 1, 'phase-3': 2, lab: 2, 'phase-4': 3, methods: 3, library: 3 };
-const PHASE_LABEL = ['Phase I · Foundations', 'Phase II · Infrastructure Planning & Management', 'Phase III · Internal Operating Systems', 'Phase IV · Preservation'];
 const DATE = new Date('2026-12-03T00:00:00Z');
 const plain = (t) => String(t).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 const docsOf = (p) => idx.sections.filter((s) => s.id !== 'start' && covers(p, s.id)).flatMap((s) => s.docs.filter((d) => !d.generated).map((d) => ({ ...d, section: s.id, sectionTitle: s.title })));
