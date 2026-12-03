@@ -147,8 +147,11 @@ const tools = lib.tools.map((t) => {
         <article class="esl-card esl-tool" id="${t.key}">
           <p class="esl-kick">${esc(t.spans ? `${PHASES[t.phase]} · ${t.spans}` : PHASES[t.phase])}</p>
           <h3 style="font-size:1.45rem;">${esc(t.name)}</h3>
-          <dl>
+          <dl class="esl-lead">
             <dt>Purpose</dt><dd>${esc(t.purpose)}</dd>
+          </dl>
+          <details class="cb-more"><summary>How it works</summary>
+          <dl>
             <dt>Methodology</dt><dd>${esc(t.methodology)} <br /><span class="esl-origin">Draws on: ${methodLine}.</span></dd>
             <dt>What you bring</dt><dd>${ul(t.inputs)}</dd>
             <dt>Assessment criteria</dt><dd>${esc(t.criteria)}</dd>
@@ -156,6 +159,7 @@ const tools = lib.tools.map((t) => {
             <dt>Put it to work</dt><dd>${ul(t.guidance)}</dd>
             ${rel.length ? `<dt>IP that builds on it</dt><dd><ul>${rel.map((r) => `<li>${r}</li>`).join('')}</ul></dd>` : ''}
           </dl>
+          </details>
           <div class="hero-cta-row">
             <a class="pill pill--solid" href="${toolHref(t)}">${t.existing ? 'Look inside' : 'Start free in my portal'} <span class="arrow">→</span></a>
             ${t.existing ? '<a class="pill" href="products.html#compare">Compare access</a>' : '<a class="pill" href="login.html#join">Join free</a>'}
