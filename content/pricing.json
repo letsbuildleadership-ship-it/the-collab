@@ -467,7 +467,7 @@
       "name": "The .LLab Creator Business Build™ · Phase I · Foundations",
       "phase": "Phase I · Foundations",
       "phase_key": "foundations",
-      "price_display": "$40",
+      "price_display": "$75",
       "pdf_file": "business-build-foundations.pdf",
       "description": "Make the business real, in order: concept, customer and model, legal structure and formation, registration, tax ID and initial planning (Build Roadmap Steps A to D).",
       "line": "creator-build",
@@ -475,8 +475,8 @@
         "phase-1"
       ],
       "new": true,
-      "stripe_price_id": "price_1UiPLlAK6n3ctuR9M6xO8eOs",
-      "payment_link": "https://buy.stripe.com/6oU00i4QCdsp3dpb949ws1S"
+      "stripe_price_id": "price_1UiPjnAK6n3ctuR9i4k4nGeh",
+      "payment_link": "https://buy.stripe.com/eVqbJ00Ambkh29l0uq9ws22"
     },
     {
       "key": "business-build-infrastructure",
@@ -547,7 +547,7 @@
       "name": "The .LLab Creator Business Build™ · Phase IV · Preservation",
       "phase": "Phase IV · Preservation",
       "phase_key": "preservation",
-      "price_display": "$75",
+      "price_display": "$125",
       "pdf_file": "business-build-preservation.pdf",
       "description": "Keep it secure, compliant, maintained and improving: maintenance, security and backups, governance, continuity and continual improvement (Step Y).",
       "line": "creator-build",
@@ -555,8 +555,8 @@
         "phase-4"
       ],
       "new": true,
-      "stripe_price_id": "price_1UiPLlAK6n3ctuR9l2KjzcxB",
-      "payment_link": "https://buy.stripe.com/4gM00ierc4VTbJV1yu9ws1X"
+      "stripe_price_id": "price_1UiPjnAK6n3ctuR9zjmVHqVY",
+      "payment_link": "https://buy.stripe.com/3cIcN41Eq9c9bJVa509ws21"
     },
     {
       "key": "business-build-methodologies",
