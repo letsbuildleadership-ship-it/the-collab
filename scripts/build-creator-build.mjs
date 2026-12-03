@@ -33,7 +33,9 @@ const PHASE_LABEL = ['Phase I · Foundations', 'Phase II · Infrastructure Plann
 const PHASE_LINE = ['Know who you are and what you stand on.', 'Decide what to build and how it connects.', 'Build the systems that make it run.', 'Make it last beyond any one person.'];
 const PHASE_SEC = ['phase-1', 'phase-2', 'phase-3', 'phase-4'];
 const ROMAN = ['I', 'II', 'III', 'IV'];
-const partChip = (p, label) => p ? `<a class="cb-chip" href="all-products.html#ip-${p.key}"><span>${esc(label || shortName(p))}</span><b>${esc(p.price_display)}</b></a>` : '';
+// Purchase goes straight to the part's Stripe Payment Link (as on the shop); before a link exists it opens the shop card.
+const buyHref = (p) => p.payment_link && !p.stripe_pending ? `href="${esc(p.payment_link)}" target="_blank" rel="noopener"` : `href="all-products.html#ip-${p.key}"`;
+const partChip = (p, label) => p ? `<a class="cb-chip" ${buyHref(p)} data-ip="all-products.html#ip-${p.key}"><span>${esc(label || shortName(p))}</span><b>${esc(p.price_display)}</b></a>` : '';
 const ACROSS = ['oe', 'toolkit', 'lab', 'methods'].map(partFor).filter(Boolean);
 const OUTCOME = ['A formed, registered enterprise with its identity set.', 'Banking, domain, workspace and records in place.', 'Website, payments and customer operations running.', 'Security, governance and continuity built to last.'];
 const buildMap = `
@@ -48,7 +50,7 @@ const buildMap = `
           <p class="cb-phase-head"><span class="cb-badge">${ROMAN[i]}</span><span><small>Phase ${ROMAN[i]}</small>${esc(PHASE_LABEL[i].replace(/^Phase [IV]+ · /, ''))}</span></p>
           <p class="cb-phase-line">${esc(PHASE_LINE[i])}</p>
           <p class="cb-outcome"><small>You leave with</small>${esc(OUTCOME[i])}</p>
-          ${partChip(partFor(PHASE_SEC[i]), 'Own this phase')}
+          ${partChip(partFor(PHASE_SEC[i]), 'Purchase')}
         </li>`).join('')}
         <li class="cb-end cb-end--z"><span class="cb-end-mark">Z</span><span><small>Built</small>Your enterprise, connected to <a href="omnidirectional-enterprise.html">Omnidirectional Enterprise™</a> and built to join <a href="community.html">The Co.LLab+ Marketplace™</a> <em>(in development)</em></span></li>
       </ol>
@@ -64,7 +66,7 @@ const buildMap = `
       </div>
       ${COMPLETE ? `<div class="cb-complete">
         <p><strong>${esc(shortName(COMPLETE))}</strong> · A to Z, one license · <b>${esc(COMPLETE.price_display)}</b></p>
-        <a href="all-products.html#ip-${COMPLETE.key}" class="pill">Look inside <span class="arrow">→</span></a>
+        <a ${buyHref(COMPLETE)} data-ip="all-products.html#ip-${COMPLETE.key}" class="pill pill--solid">Purchase <span class="arrow">→</span></a>
       </div>` : ''}
       <p class="cb-access" id="cb-access" role="status">${esc(idx.access.public_message)}</p>
       <div class="hero-cta-row" id="cb-access-actions" style="margin-top:1.25rem;">
@@ -110,8 +112,8 @@ const sections = idx.sections.map((s) => `
         <section class="cb-section" id="sec-${s.id}" aria-labelledby="sec-${s.id}-h">
           <h3 id="sec-${s.id}-h">${esc(s.title)}</h3>
           <p class="cb-section-sum">${esc(s.summary)}</p>${(() => { const p = s.docs.every((d) => d.public) ? null : partFor(s.id); return p ? `
-          <p class="cb-part">${partChip(p, /^phase-/.test(s.id) ? 'Own this phase' : 'Own this part')}<span>or The .LLab Membership™</span></p>` : s.id === 'library' && COMPLETE ? `
-          <p class="cb-part">${partChip(COMPLETE, 'Own A to Z')}<span>or The .LLab Membership™</span></p>` : ''; })()}
+          <p class="cb-part">${partChip(p, 'Purchase')}<span>or The .LLab Membership™</span></p>` : s.id === 'library' && COMPLETE ? `
+          <p class="cb-part">${partChip(COMPLETE, 'Purchase')}<span>or The .LLab Membership™</span></p>` : ''; })()}
           <details class="cb-more"${s.id === 'start' ? ' open' : ''}><summary>${s.docs.length === 1 ? 'See what is inside' : `See the ${s.docs.length} guides`}</summary>
           <ul class="cb-doc-list">${s.docs.map((d) => `
             <li data-doc="${d.id}"><a href="#doc=${d.id}"><span class="cb-doc-title">${esc(d.title)}</span><span class="cb-doc-sum">${esc(d.summary)}</span>${d.public ? '<span class="cb-tag">Open to all</span>' : '<span class="cb-tag cb-tag--member">Part or Membership</span>'}</a></li>`).join('')}
@@ -129,7 +131,7 @@ const resources = cats.map((c) => `
           </div>`).join('');
 
 const partRows = PARTS.map((p) => `
-            <li><a href="all-products.html#ip-${p.key}"><span class="cb-doc-title">${esc(shortName(p))}</span><span class="cb-doc-sum">${esc(p.phase)} · ${esc(p.description)}</span><span class="cb-tag">${esc(p.price_display)}</span></a></li>`).join('');
+            <li><a ${buyHref(p)} data-ip="all-products.html#ip-${p.key}"><span class="cb-doc-title">${esc(shortName(p))}</span><span class="cb-doc-sum">${esc(p.phase)}</span><span class="cb-tag cb-tag--member">Purchase · ${esc(p.price_display)}</span></a></li>`).join('');
 
 const main = `<main>
 
