@@ -1,0 +1,542 @@
+{
+ "_readme": "The .LLab Creator Business Build™: the instructional collection inside The .LLab Creators™. Server-only (blocked in netlify.toml). Docs are docs/<id>.md, resources are resources/<id>.md (Markdown subset: see netlify/functions/lib/creator-build.js). Served by netlify/functions/creator-build.js; the public page pages/creator-build.html is built by scripts/build-creator-build.mjs. Access: public docs open to all; everything else needs a membership that unlocks the full catalog (The .LLab Membership™ or a Partnership™ term), a key in access.keys, or the owner session.",
+ "title": "The .LLab Creator Business Build™",
+ "subtitle": "Omnidirectional Enterprise™ · Business & Digital Infrastructure Build Methodology",
+ "access": {
+  "keys": [],
+  "public_message": "Start Here is open to everyone. The full collection is included with The .LLab Membership™.",
+  "locked_message": "This part of The .LLab Creator Business Build™ is included with The .LLab Membership™. Sign in with an active membership to read it."
+ },
+ "reference": [
+  "start-guardrails",
+  "start-roadmap",
+  "t-overview",
+  "t-legal",
+  "t-banking"
+ ],
+ "sections": [
+  {
+   "id": "start",
+   "title": "Start Here",
+   "summary": "What the collection is, how to use it, the full build order and the rules it follows. Open to everyone.",
+   "docs": [
+    {
+     "id": "start-introduction",
+     "title": "Introduction",
+     "summary": "What The .LLab Creator Business Build™ is, who it serves and what you finish with.",
+     "public": true
+    },
+    {
+     "id": "start-methodology",
+     "title": "Methodology Overview",
+     "summary": "The three layers: Omnidirectional Enterprise™, The IV Phases™, and established IT and operational methods.",
+     "public": true
+    },
+    {
+     "id": "start-how-to-use",
+     "title": "How to Use the System",
+     "summary": "How every step is written, how to move through it, and how the resources connect.",
+     "public": true
+    },
+    {
+     "id": "start-roadmap",
+     "title": "Business Build Roadmap",
+     "summary": "Steps A to Y in order, with what each one depends on and where its instructions are.",
+     "public": true
+    },
+    {
+     "id": "start-guardrails",
+     "title": "Educational Use, Professional Advice & Disclosures",
+     "summary": "What this collection is and is not, when to use a professional, and our disclosures.",
+     "public": true
+    }
+   ]
+  },
+  {
+   "id": "oe",
+   "title": "Omnidirectional Enterprise™",
+   "summary": "The economic and organizational architecture: how value is created and how it moves.",
+   "docs": [
+    {
+     "id": "oe-architecture",
+     "title": "Economic Architecture",
+     "summary": "The Source, substations, Currents and Interconnections, applied to your own business."
+    },
+    {
+     "id": "oe-currents",
+     "title": "The Seven Currents",
+     "summary": "Investment, Licensing, Living IP, Infrastructure, Creative, Sponsorship and Impact: how each one works."
+    },
+    {
+     "id": "oe-business-models",
+     "title": "Business Models",
+     "summary": "Which Currents a business activates, by model, and how to decide."
+    },
+    {
+     "id": "oe-value-creation",
+     "title": "Economic Value Creation",
+     "summary": "Mapping value, revenue and IP for your business, with exercises."
+    }
+   ]
+  },
+  {
+   "id": "phase-1",
+   "title": "Phase I · Foundations",
+   "summary": "Concept, customer, research, model, identity, legal structure, registration, tax ID and first financial plan.",
+   "docs": [
+    {
+     "id": "p1-formation",
+     "title": "Business Formation",
+     "summary": "Step A: concept, customer, problem and market research, purpose and positioning."
+    },
+    {
+     "id": "p1-legal-admin",
+     "title": "Legal & Administrative Setup",
+     "summary": "Steps B to D: legal structure, state registration (Iowa as the case example) and the EIN."
+    },
+    {
+     "id": "p1-business-model",
+     "title": "Business Model",
+     "summary": "Choosing the model, the name and the identity."
+    },
+    {
+     "id": "p1-initial-planning",
+     "title": "Initial Planning",
+     "summary": "Startup budget, first-year financial plan and the founding document set."
+    }
+   ]
+  },
+  {
+   "id": "phase-2",
+   "title": "Phase II · Infrastructure Planning & Management",
+   "summary": "Banking, domain, Google Workspace, records, technology and the website plan.",
+   "docs": [
+    {
+     "id": "p2-banking-finance",
+     "title": "Banking & Finance",
+     "summary": "Step E: business banking and financial tracking."
+    },
+    {
+     "id": "p2-workspace",
+     "title": "Google Workspace",
+     "summary": "Steps H to J: Workspace, domain email and Drive organization."
+    },
+    {
+     "id": "p2-domain-technology",
+     "title": "Domain & Technology",
+     "summary": "Step G: the domain, DNS and choosing the technology stack."
+    },
+    {
+     "id": "p2-administration",
+     "title": "Business Administration",
+     "summary": "Step F: records, administration, project management and operating procedures."
+    },
+    {
+     "id": "p2-website-architecture",
+     "title": "Website Architecture",
+     "summary": "Step S: planning, sitemap, navigation and the visual system."
+    }
+   ]
+  },
+  {
+   "id": "phase-3",
+   "title": "Phase III · Internal Operating Systems",
+   "summary": "GitHub, Netlify, AI, products and services, payments, membership and customer operations.",
+   "docs": [
+    {
+     "id": "p3-website-engineering",
+     "title": "Website Engineering",
+     "summary": "Steps K, L, M and T: GitHub, Netlify, connecting the domain and building the site."
+    },
+    {
+     "id": "p3-ai-automation",
+     "title": "AI & Automation",
+     "summary": "Steps N to Q: Claude, project instructions, Claude Cowork and Composio."
+    },
+    {
+     "id": "p3-products-services",
+     "title": "Products & Services",
+     "summary": "Step R: designing the business model in detail, product and service architecture."
+    },
+    {
+     "id": "p3-payments",
+     "title": "Payments",
+     "summary": "Step U: Stripe products, prices, Payment Links and checkout."
+    },
+    {
+     "id": "p3-membership",
+     "title": "Membership",
+     "summary": "Step W: membership architecture, if you choose to offer one."
+    },
+    {
+     "id": "p3-customer-operations",
+     "title": "Customer Operations",
+     "summary": "Step V: onboarding, fulfillment, administration and automation."
+    }
+   ]
+  },
+  {
+   "id": "phase-4",
+   "title": "Phase IV · Preservation",
+   "summary": "Maintenance, security, governance, continuity and continual improvement.",
+   "docs": [
+    {
+     "id": "p4-maintenance",
+     "title": "Maintenance",
+     "summary": "Step Y: website, software and performance maintenance."
+    },
+    {
+     "id": "p4-security",
+     "title": "Security",
+     "summary": "Data protection, backups, access management and security."
+    },
+    {
+     "id": "p4-governance",
+     "title": "Governance",
+     "summary": "Legal and regulatory maintenance, financial records and quality assurance."
+    },
+    {
+     "id": "p4-continuity",
+     "title": "Continuity",
+     "summary": "Business continuity and long-term IP preservation."
+    },
+    {
+     "id": "p4-improvement",
+     "title": "Continual Improvement",
+     "summary": "Measuring, reviewing and improving on a schedule."
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "IT & Operational Methodologies",
+   "summary": "Established industry methods, attributed to their owners, and where each one applies in The IV Phases™.",
+   "docs": [
+    {
+     "id": "m-itil",
+     "title": "ITIL®",
+     "summary": "Service management, design, delivery, support, governance and improvement."
+    },
+    {
+     "id": "m-six-sigma",
+     "title": "Six Sigma",
+     "summary": "DMAIC: Define, Measure, Analyze, Improve, Control."
+    },
+    {
+     "id": "m-devops",
+     "title": "DevOps",
+     "summary": "Version control, integration, testing, deployment, monitoring and maintenance."
+    },
+    {
+     "id": "m-agile",
+     "title": "Agile",
+     "summary": "Iterative work, planning, feedback, prioritization and incremental delivery."
+    },
+    {
+     "id": "m-project-change",
+     "title": "Project & Change Management",
+     "summary": "Scope, requirements, dependencies, milestones and change control."
+    }
+   ]
+  },
+  {
+   "id": "toolkit",
+   "title": "The Business Infrastructure Toolkit",
+   "summary": "Platforms used to build The Co.LLab™ and optional alternatives, by category.",
+   "docs": [
+    {
+     "id": "t-overview",
+     "title": "How to Read the Toolkit",
+     "summary": "What 'used in The Co.LLab build' means, what to compare, and our disclosures."
+    },
+    {
+     "id": "t-legal",
+     "title": "Legal Formation Resources",
+     "summary": "Secretary of State portals, the IRS, the SBA and state tax registration."
+    },
+    {
+     "id": "t-banking",
+     "title": "Banking & Financial Infrastructure",
+     "summary": "Banks, accounting, expenses, invoicing and reconciliation, and how to compare them."
+    },
+    {
+     "id": "t-workspace",
+     "title": "Business Administration: Google Workspace",
+     "summary": "Gmail, Drive, Docs, Sheets, Forms, Calendar and Meet."
+    },
+    {
+     "id": "t-technology",
+     "title": "Domain & Website Technology",
+     "summary": "Porkbun, GitHub, Netlify and alternatives."
+    },
+    {
+     "id": "t-ai",
+     "title": "Artificial Intelligence",
+     "summary": "Claude, Claude Projects, Claude Cowork and Composio."
+    },
+    {
+     "id": "t-payments",
+     "title": "Commerce & Payments",
+     "summary": "Stripe and alternatives."
+    },
+    {
+     "id": "t-operations",
+     "title": "Communication & Customer Operations",
+     "summary": "Scheduling, CRM, forms, support and marketing."
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "title": "Website Build Lab",
+   "summary": "The website engineering method and the two implementation models.",
+   "docs": [
+    {
+     "id": "w-method",
+     "title": "Website Engineering Method",
+     "summary": "Fourteen stages from plan to maintenance, and how the tools relate."
+    },
+    {
+     "id": "w-model-a",
+     "title": "Model A: Products & Services",
+     "summary": "A site that sells products and services with no membership."
+    },
+    {
+     "id": "w-model-b",
+     "title": "Model B: Products & Services + Membership",
+     "summary": "Model A plus a separate membership environment."
+    },
+    {
+     "id": "w-templates",
+     "title": "Templates",
+     "summary": "The page, copy and configuration templates for both models."
+    },
+    {
+     "id": "w-checklists",
+     "title": "Checklists",
+     "summary": "Pre-build, pre-launch and post-launch checklists."
+    },
+    {
+     "id": "w-testing",
+     "title": "Testing & Launch",
+     "summary": "Step X: the test plan and the launch procedure."
+    }
+   ]
+  },
+  {
+   "id": "library",
+   "title": "Implementation Library",
+   "summary": "Every worksheet, template, checklist and technical guide, ready to download.",
+   "docs": [
+    {
+     "id": "lib-index",
+     "title": "Implementation Library",
+     "summary": "All 25 resources by type, with the phase and guide each belongs to.",
+     "generated": "library"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "number": 1,
+   "id": "r01-formation-checklist",
+   "title": "Business Formation Checklist",
+   "category": "Business Documents",
+   "phase": "Phase I",
+   "doc": "p1-formation"
+  },
+  {
+   "number": 2,
+   "id": "r02-business-model-worksheet",
+   "title": "Business Model Development Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase I",
+   "doc": "p1-business-model"
+  },
+  {
+   "number": 3,
+   "id": "r03-registration-prep-worksheet",
+   "title": "Business Registration Preparation Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase I",
+   "doc": "p1-legal-admin"
+  },
+  {
+   "number": 4,
+   "id": "r04-banking-comparison-worksheet",
+   "title": "Business Banking Comparison Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase II",
+   "doc": "p2-banking-finance"
+  },
+  {
+   "number": 5,
+   "id": "r05-workspace-configuration-guide",
+   "title": "Google Workspace Configuration Guide",
+   "category": "Technical Instructions",
+   "phase": "Phase II",
+   "doc": "p2-workspace"
+  },
+  {
+   "number": 6,
+   "id": "r06-drive-organization-template",
+   "title": "Business Drive Organization Template",
+   "category": "Templates",
+   "phase": "Phase II",
+   "doc": "p2-workspace"
+  },
+  {
+   "number": 7,
+   "id": "r07-technology-stack-worksheet",
+   "title": "Technology Stack Selection Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase II",
+   "doc": "p2-domain-technology"
+  },
+  {
+   "number": 8,
+   "id": "r08-website-planning-worksheet",
+   "title": "Website Planning Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase II",
+   "doc": "p2-website-architecture"
+  },
+  {
+   "number": 9,
+   "id": "r09-sitemap-template",
+   "title": "Website Sitemap Template",
+   "category": "Templates",
+   "phase": "Phase II",
+   "doc": "p2-website-architecture"
+  },
+  {
+   "number": 10,
+   "id": "r10-website-development-checklist",
+   "title": "Website Development Checklist",
+   "category": "Business Documents",
+   "phase": "Phase III",
+   "doc": "w-checklists"
+  },
+  {
+   "number": 11,
+   "id": "r11-github-setup-guide",
+   "title": "GitHub Setup Guide",
+   "category": "Technical Instructions",
+   "phase": "Phase III",
+   "doc": "p3-website-engineering"
+  },
+  {
+   "number": 12,
+   "id": "r12-netlify-deployment-guide",
+   "title": "Netlify Deployment Guide",
+   "category": "Technical Instructions",
+   "phase": "Phase III",
+   "doc": "p3-website-engineering"
+  },
+  {
+   "number": 13,
+   "id": "r13-claude-master-instructions",
+   "title": "Claude Master Instruction Template",
+   "category": "Templates",
+   "phase": "Phase III",
+   "doc": "p3-ai-automation"
+  },
+  {
+   "number": 14,
+   "id": "r14-composio-integration-guide",
+   "title": "Composio Integration Guide",
+   "category": "Technical Instructions",
+   "phase": "Phase III",
+   "doc": "p3-ai-automation"
+  },
+  {
+   "number": 15,
+   "id": "r15-product-catalog-template",
+   "title": "Product Catalog Template",
+   "category": "Templates",
+   "phase": "Phase III",
+   "doc": "p3-products-services"
+  },
+  {
+   "number": 16,
+   "id": "r16-service-development-template",
+   "title": "Service Development Template",
+   "category": "Templates",
+   "phase": "Phase III",
+   "doc": "p3-products-services"
+  },
+  {
+   "number": 17,
+   "id": "r17-stripe-setup-guide",
+   "title": "Stripe Setup Guide",
+   "category": "Technical Instructions",
+   "phase": "Phase III",
+   "doc": "p3-payments"
+  },
+  {
+   "number": 18,
+   "id": "r18-fulfillment-checklist",
+   "title": "Product Fulfillment Checklist",
+   "category": "Business Documents",
+   "phase": "Phase III",
+   "doc": "p3-customer-operations"
+  },
+  {
+   "number": 19,
+   "id": "r19-membership-architecture-worksheet",
+   "title": "Membership Architecture Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase III",
+   "doc": "p3-membership"
+  },
+  {
+   "number": 20,
+   "id": "r20-membership-implementation-checklist",
+   "title": "Membership Implementation Checklist",
+   "category": "Business Documents",
+   "phase": "Phase III",
+   "doc": "p3-membership"
+  },
+  {
+   "number": 21,
+   "id": "r21-itil-service-worksheet",
+   "title": "ITIL® Service Management Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase III",
+   "doc": "m-itil"
+  },
+  {
+   "number": 22,
+   "id": "r22-dmaic-worksheet",
+   "title": "Six Sigma DMAIC Worksheet",
+   "category": "Worksheets",
+   "phase": "Phase IV",
+   "doc": "m-six-sigma"
+  },
+  {
+   "number": 23,
+   "id": "r23-devops-deployment-checklist",
+   "title": "DevOps Deployment Checklist",
+   "category": "Business Documents",
+   "phase": "Phase III",
+   "doc": "m-devops"
+  },
+  {
+   "number": 24,
+   "id": "r24-operations-checklist",
+   "title": "Business Operations Checklist",
+   "category": "Business Documents",
+   "phase": "Phase III",
+   "doc": "p3-customer-operations"
+  },
+  {
+   "number": 25,
+   "id": "r25-preservation-plan",
+   "title": "Preservation and Maintenance Plan",
+   "category": "Business Documents",
+   "phase": "Phase IV",
+   "doc": "p4-continuity"
+  }
+ ]
+}
