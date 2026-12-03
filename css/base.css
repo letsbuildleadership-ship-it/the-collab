@@ -2908,3 +2908,28 @@ main > section.hub-map { padding: clamp(2rem, 5vw, 3.5rem) 0; }
 .ladder-aside span { margin-right: .4rem; padding: .15rem .55rem; border-radius: 999px; border: 1px dashed var(--hairline-strong); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
 .ladder-aside a { color: #fff; text-decoration: underline; }
 @media (max-width: 900px) { .ladder { grid-template-columns: minmax(0, 1fr); } .ladder li { min-height: 0 !important; } }
+/* A four-step loop (Partnership: how partners drive the ecosystem) */
+.cycle { list-style: none; counter-reset: cy; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
+.cycle li { counter-increment: cy; position: relative; display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem; border-radius: 14px; background: #132519; border: 1px solid rgba(255,96,46,.34); }
+.cycle li::before { content: counter(cy, decimal-leading-zero); font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: #ff6a2e; }
+.cycle li:not(:last-child)::after { content: '→'; position: absolute; right: -1.25rem; top: 50%; transform: translateY(-50%); color: #ff6a2e; font-weight: 700; }
+.cycle li:last-child::after { content: '↺'; position: absolute; right: .9rem; top: .8rem; color: #ff6a2e; font-weight: 700; }
+.cycle b { color: #fff; font-size: 1.02rem; font-weight: 600; }
+.cycle span { color: var(--paper); font-size: .92rem; line-height: 1.4; }
+@media (max-width: 900px) { .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cycle li:nth-child(2)::after { display: none; } }
+@media (max-width: 520px) { .cycle { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .cycle li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.25rem; transform: translateX(-50%); display: block; } }
+/* Enterprise Leadership Infrastructure™: compact tool cards, method tiles with tool counts */
+.eli-tools { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)) !important; }
+.eli-tools .esl-tool { display: flex; flex-direction: column; gap: .5rem; }
+.eli-tools .esl-tool h3 { font-size: 1.25rem !important; }
+.eli-purpose { margin: .25rem 0 0; color: #fff; font-size: 1rem; line-height: 1.45; }
+.eli-who { margin: 0; color: var(--paper); font-size: .9rem; }
+.eli-who b { color: #ff6a2e; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; margin-right: .3rem; }
+.eli-tools .hero-cta-row { margin-top: auto; padding-top: .5rem; }
+.method-chips--count li { padding: 0; }
+.method-chips--count a { display: inline-block; padding: .45rem .9rem; color: #fff; text-decoration: none; }
+.method-chips--count li span { margin: 0 .7rem 0 -.4rem; color: #ff6a2e; font-size: .78rem; }
+.eli-tools .esl-tool { flex-direction: row; flex-wrap: wrap; align-content: flex-start; }
+.eli-tools .esl-tool > * { flex: 1 1 100%; }
+.eli-tools .esl-tool > .esl-tag { flex: 0 0 auto; margin: 0 .4rem 0 0; }
+.eli-tools .esl-tool > details { flex: 0 0 auto; }
