@@ -2513,8 +2513,8 @@ a.hub-row:hover .hub-name, a.hub-row:focus-visible .hub-name { color: var(--fila
   .site-header .nav-more-menu { top: calc(100% + 1.4rem); left: 50%; right: auto; transform: translateX(-50%); min-width: 17rem; gap: 0.6rem; padding: 1.2rem 1.4rem; border-radius: 12px; border-color: var(--hairline-strong); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85); z-index: 70; }
   .site-header .nav-more-menu a { text-transform: none; letter-spacing: 0.02em; font-size: 0.95rem; white-space: nowrap; }
   .site-header .nav-more-menu a::after { display: none; }
-  .site-header #nav-more-menu { display: none; width: min(56rem, calc(100vw - 4rem)); left: 50%; transform: translateX(-50%); }
-  .site-header .nav-more.is-open > #nav-more-menu { display: block; columns: 3; column-gap: 2.25rem; }
+  .site-header #nav-more-menu { display: none; width: min(66rem, calc(100vw - 4rem)); left: 50%; transform: translateX(-50%); }
+  .site-header .nav-more.is-open > #nav-more-menu { display: block; columns: 4; column-gap: 2rem; }
   .site-header #nav-more-menu > li { break-inside: avoid; padding: 0.3rem 0; }
   .site-header #nav-more-menu .nav-more-head:not(:first-child) { break-before: column; }
   .site-header #nav-more-menu a { white-space: normal; }
