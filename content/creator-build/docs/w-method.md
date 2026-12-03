@@ -1,3 +1,5 @@
+> **Fastest way to a working site:** [The Afternoon Website Setup](doc:w-afternoon) uses the Website Starter Kit to get you live, selling and delivering in about three hours. This guide explains each part in depth.
+
 ## Fourteen stages from plan to maintenance
 
 This is the website engineering method used to build The Co.LLab™ site, generalized for any business. Stages 1–7 are planning and building; 8–12 connect and publish; 13–14 test and maintain. Each stage lists its output and an exercise.

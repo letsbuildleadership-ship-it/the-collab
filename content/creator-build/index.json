@@ -289,8 +289,13 @@
   {
    "id": "lab",
    "title": "Website Build Lab",
-   "summary": "The website engineering method and the two implementation models.",
+   "summary": "The Afternoon Website Setup and its Website Starter Kit, the website engineering method and the two implementation models.",
    "docs": [
+    {
+     "id": "w-afternoon",
+     "title": "The Afternoon Website Setup",
+     "summary": "Nine steps, about three hours: the Website Starter Kit, live, selling and delivering on your own domain."
+    },
     {
      "id": "w-method",
      "title": "Website Engineering Method",

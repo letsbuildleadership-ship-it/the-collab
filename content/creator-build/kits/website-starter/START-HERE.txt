@@ -1,0 +1,21 @@
+WEBSITE STARTER KIT
+The .LLab Creator Business Build™ · The Website Build Lab
+
+This folder is a complete website that sells and delivers. You change one
+file, site.json, and the whole site updates.
+
+WHAT IS IN HERE
+  site.json        Your words, prices, colors and payment links. The only file you edit.
+  private-files/   Put the files customers pay for here. Never public.
+  public/          The website pages. No need to touch.
+  netlify/         The part that checks payments and hands over files. No need to touch.
+  netlify.toml     Settings for Netlify. No need to touch.
+
+WHAT TO DO
+Follow "The Afternoon Website Setup" guide in The Website Build Lab, step by step.
+
+When you are done, open  your-site-address/setup-check.html
+Every line should show a green tick. That page tells you how to fix any red line.
+
+© The Co.LLab™: Building Leadership Infrastructure. Licensed for the licensee's own
+business websites under the IP License & Terms of Use (wearethellab.com/pages/ip-license.html).

@@ -2,6 +2,7 @@
 //   GET ?toc=1                       table of contents + whether this visitor can read it
 //   GET ?doc=<id>                    one document as HTML (public ones open to all)
 //   GET ?resource=<id>&format=pdf|md|csv   a resource download (owners of its part)
+//   GET ?kit=website-starter          the Website Starter Kit .zip (owners of The Website Build Lab)
 // Access is checked on the server from the signed-in record (resolveAccess, the
 // parts the customer owns, and the parts an active membership opens), never from
 // anything the browser sends. The Markdown sources in
@@ -85,5 +86,14 @@ exports.handler = async (event) => {
     return { statusCode: 200, headers: { 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${base}.pdf"`, ...noStore }, body: buf.toString('base64'), isBase64Encoded: true };
   }
 
-  return json(400, { error: 'Ask for toc, doc or resource.' });
+  if (qs.kit) {
+    const kit = cb.KITS[qs.kit];
+    if (!kit) return json(404, { error: 'No such kit.' });
+    if (!open.has(kit.section)) return json(v.signedIn ? 403 : 401, { error: cb.index.access.locked_message, parts: buyOptions(kit.section) }, noStore);
+    const buf = cb.readKit(qs.kit);
+    if (!buf) return json(404, { error: 'This kit is not available yet.' });
+    return { statusCode: 200, headers: { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="${kit.file}"`, ...noStore }, body: buf.toString('base64'), isBase64Encoded: true };
+  }
+
+  return json(400, { error: 'Ask for toc, doc, resource or kit.' });
 };

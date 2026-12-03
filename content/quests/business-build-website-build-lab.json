@@ -3,11 +3,18 @@
   "title": "The .LLab Creator Business Build™ · The Website Build Lab",
   "phase": "Phase III · Internal Operating Systems",
   "archetype": "workbook",
-  "intro": "The website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
+  "intro": "The Afternoon Website Setup with its ready-to-use Website Starter Kit (live, selling and delivering in about three hours), plus the website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
   "pdfTitle": "The .LLab Creator Business Build™ · The Website Build Lab",
   "minAnswered": 0.6,
   "upsell": null,
   "nodes": [
+    {
+      "id": "g-w-afternoon",
+      "section": "The Afternoon Website Setup",
+      "phase": 2,
+      "type": "text",
+      "prompt": "The Afternoon Website Setup: what is your live site address, on what date did the setup check show every line green, and did your test purchase download (or book) and refund cleanly?"
+    },
     {
       "id": "g-w-method",
       "section": "Website Engineering Method",

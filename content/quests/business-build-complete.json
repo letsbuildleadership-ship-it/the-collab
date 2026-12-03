@@ -3,7 +3,7 @@
   "title": "The .LLab Creator Business Build™ · The Complete Collection",
   "phase": "The IV Phases™ · The complete build",
   "archetype": "workbook",
-  "intro": "Every part in one license: all 48 guides, the A to Y Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
+  "intro": "Every part in one license: all 49 guides, the Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
   "pdfTitle": "The .LLab Creator Business Build™ · The Complete Collection",
   "minAnswered": 0.6,
   "upsell": null,
@@ -504,6 +504,13 @@
       "phase": 1,
       "type": "text",
       "prompt": "Communication & Customer Operations: what will you put in place from this guide, who owns it, and by when?"
+    },
+    {
+      "id": "g-w-afternoon",
+      "section": "The Afternoon Website Setup",
+      "phase": 2,
+      "type": "text",
+      "prompt": "The Afternoon Website Setup: what is your live site address, on what date did the setup check show every line green, and did your test purchase download (or book) and refund cleanly?"
     },
     {
       "id": "g-w-method",
