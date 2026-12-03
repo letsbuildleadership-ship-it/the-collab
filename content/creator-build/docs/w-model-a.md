@@ -1,3 +1,5 @@
+> **Fastest way to a working site:** [The Afternoon Website Setup](doc:w-afternoon) uses the Website Starter Kit to get you live, selling and delivering in about three hours. This guide explains each part in depth.
+
 ## Model A: Products & Services, no membership
 
 A business that sells products and services directly. Customers buy without creating an account, and nothing requires membership. This model is complete on its own.

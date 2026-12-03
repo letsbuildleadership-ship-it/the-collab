@@ -533,7 +533,7 @@
       "phase_key": "operating-systems",
       "price_display": "$75",
       "pdf_file": "business-build-website-build-lab.pdf",
-      "description": "The website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
+      "description": "The Afternoon Website Setup with its ready-to-use Website Starter Kit (live, selling and delivering in about three hours), plus the website engineering method, Model A (products and services) and Model B (with membership), templates, checklists and the launch testing plan (Step X).",
       "line": "creator-build",
       "build_sections": [
         "lab"
@@ -581,7 +581,7 @@
       "phase_key": "all-phases",
       "price_display": "$300",
       "pdf_file": "business-build-complete.pdf",
-      "description": "Every part in one license: all 48 guides, the Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
+      "description": "Every part in one license: all 49 guides, the Build Roadmap, the Business Infrastructure Toolkit, the Website Build Lab, the Implementation Library and all 25 worksheets, templates and checklists.",
       "line": "creator-build",
       "build_sections": [
         "*"

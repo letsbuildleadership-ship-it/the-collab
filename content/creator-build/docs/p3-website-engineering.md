@@ -1,3 +1,5 @@
+> **Fastest way to a working site:** [The Afternoon Website Setup](doc:w-afternoon) uses the Website Starter Kit to get you live, selling and delivering in about three hours. This guide explains each part in depth.
+
 ## How the tools relate
 
 | Tool | Job | Holds |

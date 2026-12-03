@@ -1,0 +1,17 @@
+# Website Starter Kit · The .LLab Creator Business Build™
+# You do not need to change anything in this file.
+
+[build]
+  # Copies your settings file into the website each time Netlify publishes it.
+  command = "cp site.json public/site.json"
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  # The download function can read your paid files and your settings.
+  included_files = ["private-files/**", "site.json"]
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

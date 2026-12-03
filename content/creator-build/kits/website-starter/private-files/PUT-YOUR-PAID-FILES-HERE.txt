@@ -1,0 +1,11 @@
+Put the files your customers pay for in this folder (for example guide.pdf).
+
+- Files in this folder are never public. A customer only gets one after Stripe
+  confirms they paid for that product.
+- In site.json, write the exact file name in the product's "file" line,
+  for example:  "file": "guide.pdf"
+- Keep each file under 4 MB. For a bigger file (a video, a large zip), upload it
+  to Google Drive or Dropbox, copy its share link, and put the whole link in
+  "file" instead, for example:  "file": "https://drive.google.com/..."
+
+You can delete this note.

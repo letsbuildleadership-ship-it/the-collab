@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact</title>
+<link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+<main id="page" data-page="contact">
+<div class="wrap prose">
+  <div class="hero"><p class="eyebrow">Contact</p><h1>Get in touch</h1><p class="lead">Send a message and we will reply by email.</p></div>
+  <form name="contact" method="POST" action="/thank-you-message.html" data-netlify="true" netlify-honeypot="company">
+    <input type="hidden" name="form-name" value="contact" />
+    <p hidden><label>Leave this empty <input name="company" /></label></p>
+    <label for="name">Your name</label><input id="name" name="name" required autocomplete="name" />
+    <label for="email">Your email</label><input id="email" name="email" type="email" required autocomplete="email" />
+    <label for="message">Message</label><textarea id="message" name="message" rows="6" required></textarea>
+    <p><button class="button" type="submit">Send message</button></p>
+  </form>
+  <p id="contact-email"></p>
+</div></main>
+<script src="/js/site.js"></script>
+</body>
+</html>

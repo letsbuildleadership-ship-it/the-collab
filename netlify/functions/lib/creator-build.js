@@ -380,4 +380,13 @@ function neighbours(id) {
   return { prev: pick(DOCS[n - 1]), next: pick(DOCS[n + 1]) };
 }
 
-module.exports = { ROOT, index, DOCS, docById, resourceById, readSource, parse, toHtml, toCsv, toPdf, canRead, unlockedSections, partsFor, partInfo, toc, neighbours, formatsFor, inline };
+// Downloadable kits: a .zip built by scripts/build-website-starter-kit.mjs, opened
+// to whoever can read the section it belongs to.
+const KITS = { 'website-starter': { section: 'lab', file: 'website-starter-kit.zip' } };
+function readKit(id) {
+  const k = KITS[id];
+  const full = k && path.join(ROOT, 'kits', k.file);
+  return full && fs.existsSync(full) ? fs.readFileSync(full) : null;
+}
+
+module.exports = { KITS, readKit, ROOT, index, DOCS, docById, resourceById, readSource, parse, toHtml, toCsv, toPdf, canRead, unlockedSections, partsFor, partInfo, toc, neighbours, formatsFor, inline };

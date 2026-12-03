@@ -33,6 +33,8 @@ Worksheets never ask for passwords, account numbers or other sensitive credentia
 
 ## Choosing your website model
 
+If you want a working site first and the theory later, start with [The Afternoon Website Setup](doc:w-afternoon) in The Website Build Lab. It is Model A, ready to fill in.
+
 At Step S you choose one of two models:
 
 - **[Model A](doc:w-model-a):** products and services, no membership. Customers buy without an account.

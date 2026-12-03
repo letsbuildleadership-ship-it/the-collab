@@ -77,7 +77,7 @@ const buildMap = `
   </section>`;
 
 const TITLE = idx.title;
-const DESC = 'An implementation library inside The .LLab Creators™: form, set up, build and run a digital business in order, with The IV Phases™ and Omnidirectional Enterprise™. 48 guides, 25 resources.';
+const DESC = 'An implementation library inside The .LLab Creators™: form, set up, build and run a digital business in order, with The IV Phases™ and Omnidirectional Enterprise™. 49 guides, 25 resources.';
 const PAGE_URL = 'https://wearethellab.com/pages/creator-build.html';
 
 let head = shell.slice(0, shell.indexOf('<main>'));
@@ -197,6 +197,10 @@ fs.writeFileSync(path.join(root, 'pages/creator-build.html'), head + main + tail
 console.log('wrote pages/creator-build.html');
 
 // ---------- What each part sells: its PDF and its guided quest ----------
+// Guides that are worked as a hands-on build get their own quest prompts instead of the generic one.
+const DOC_PROMPTS = {
+  'w-afternoon': ['The Afternoon Website Setup: what is your live site address, on what date did the setup check show every line green, and did your test purchase download (or book) and refund cleanly?'],
+};
 const DATE = new Date('2026-12-03T00:00:00Z');
 const plain = (t) => String(t).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 const docsOf = (p) => idx.sections.filter((s) => s.id !== 'start' && covers(p, s.id)).flatMap((s) => s.docs.filter((d) => !d.generated).map((d) => ({ ...d, section: s.id, sectionTitle: s.title })));
@@ -360,6 +364,7 @@ for (const p of PARTS) {
     const src = cb.readSource('doc', d.id) || '';
     const steps = [...src.matchAll(/^### (Step ([A-Y])) · (.+)$/gm)];
     const phase = PHASE_OF[d.section] ?? 0;
+    if (DOC_PROMPTS[d.id]) { DOC_PROMPTS[d.id].forEach((prompt, i) => nodes.push({ id: i ? `g-${d.id}-${i + 1}` : `g-${d.id}`, section: d.title, phase, prompt })); continue; }
     if (!steps.length) { nodes.push({ id: `g-${d.id}`, section: d.title, phase, prompt: `${d.title}: what will you put in place from this guide, who owns it, and by when?` }); continue; }
     for (const m of steps) {
       const next = src.indexOf('\n### ', m.index + 4);
