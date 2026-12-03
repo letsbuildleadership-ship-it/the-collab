@@ -459,7 +459,8 @@
         "oe"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9ixGDpfCZ",
+      "payment_link": "https://buy.stripe.com/cNieVcdn80FD29lb949ws1U"
     },
     {
       "key": "business-build-foundations",
@@ -474,7 +475,8 @@
         "phase-1"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9M6xO8eOs",
+      "payment_link": "https://buy.stripe.com/6oU00i4QCdsp3dpb949ws1S"
     },
     {
       "key": "business-build-infrastructure",
@@ -489,7 +491,8 @@
         "phase-2"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9D9sS8yLQ",
+      "payment_link": "https://buy.stripe.com/cNi9AS82O3RP9BNa509ws1V"
     },
     {
       "key": "business-build-toolkit",
@@ -504,7 +507,8 @@
         "toolkit"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9oZcQW3e1",
+      "payment_link": "https://buy.stripe.com/aFa9AS5UG74101dfpk9ws1T"
     },
     {
       "key": "business-build-operating-systems",
@@ -519,7 +523,8 @@
         "phase-3"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLmAK6n3ctuR9wAwanMy3",
+      "payment_link": "https://buy.stripe.com/dRm6oG3Myagd5lx3GC9ws1W"
     },
     {
       "key": "business-build-website-build-lab",
@@ -534,7 +539,8 @@
         "lab"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR91XLToEG9",
+      "payment_link": "https://buy.stripe.com/00w7sKercewtdS3a509ws1Y"
     },
     {
       "key": "business-build-preservation",
@@ -549,7 +555,8 @@
         "phase-4"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9l2KjzcxB",
+      "payment_link": "https://buy.stripe.com/4gM00ierc4VTbJV1yu9ws1X"
     },
     {
       "key": "business-build-methodologies",
@@ -564,7 +571,8 @@
         "methods"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLlAK6n3ctuR9zjXrb3rX",
+      "payment_link": "https://buy.stripe.com/dRmbJ0fvg9c915h6SO9ws1Z"
     },
     {
       "key": "business-build-complete",
@@ -579,7 +587,8 @@
         "*"
       ],
       "new": true,
-      "stripe_pending": true
+      "stripe_price_id": "price_1UiPLmAK6n3ctuR9v1gjsvTH",
+      "payment_link": "https://buy.stripe.com/9B69ASercagd15h0uq9ws20"
     },
     {
       "key": "friends-family",
