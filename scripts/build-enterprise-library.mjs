@@ -37,7 +37,7 @@ for (const t of lib.tools) {
     title: t.name,
     phase: PHASES[t.phase],
     archetype: 'workbook',
-    intro: t.intro,
+    intro: `${t.intro} ${t.methodology} Bring: ${t.inputs.join('; ')}. Read against: ${t.criteria}`,
     pdfTitle: t.name,
     minAnswered: 0.6,
     scaleHint: lib.scaleHint,
@@ -109,7 +109,6 @@ const layers = lib.layers.map((l, i) => `
         <div class="esl-card">
           <p class="esl-kick">Layer ${i + 1} · ${esc(l.role)}</p>
           <h3><a href="${l.href}">${esc(l.name)}</a></h3>
-          <p>${esc(l.copy)}</p>
           <span class="esl-tag">${l.ours ? 'Co.LLab™ IP' : 'Established third-party methods'}</span>
         </div>`).join('');
 
@@ -118,12 +117,7 @@ const phases = lib.phases.map((p, i) => `
           <p class="esl-kick">Phase ${p.roman}</p>
           <h3>${esc(p.name)}</h3>
           <p><em>${esc(p.question)}</em></p>
-          <p style="margin-top:.8rem;"><strong>Methods applied</strong></p>
-          ${ul(p.methods.map((k) => (k === 'agile' && p.use ? `${methodName(k)} (${p.use.toLowerCase()})` : methodName(k))))}
-          <p style="margin-top:.8rem;"><strong>Practices built</strong></p>
-          ${ul(p.practices)}
-          <p style="margin-top:.8rem;"><strong>Library tools</strong></p>
-          <ul>${lib.tools.filter((t) => t.phase === i).map((t) => `<li><a href="#${t.key}" style="text-decoration:underline;">${esc(t.name.replace(/^The \.LLab /, ''))}</a></li>`).join('')}</ul>
+          <ul class="method-chips" style="margin-top:.8rem;">${p.methods.map((k) => (k === 'agile' && p.use ? `${methodName(k)} (${p.use.toLowerCase()})` : methodName(k))).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         </div>`).join('');
 
 const methodCards = lib.methodologies.map((m) => {
@@ -132,7 +126,7 @@ const methodCards = lib.methodologies.map((m) => {
         <div class="esl-card" id="method-${m.key}">
           <p class="esl-kick">${esc(where.join(' · '))}</p>
           <h3>${esc(m.name)}</h3>
-          <p><strong>${esc(m.focus)}.</strong> ${esc(m.contributes)}</p>
+          <p><strong>${esc(m.focus)}.</strong></p>
           <p class="esl-origin" style="margin-top:.6rem;"><strong>Source:</strong> ${esc(m.origin)}</p>
         </div>`;
 }).join('');
@@ -147,14 +141,8 @@ const tools = lib.tools.map((t) => {
         <article class="esl-card esl-tool" id="${t.key}">
           <p class="esl-kick">${esc(t.spans ? `${PHASES[t.phase]} · ${t.spans}` : PHASES[t.phase])}</p>
           <h3 style="font-size:1.45rem;">${esc(t.name)}</h3>
-          <dl>
+          <dl class="esl-lead">
             <dt>Purpose</dt><dd>${esc(t.purpose)}</dd>
-            <dt>Methodology</dt><dd>${esc(t.methodology)} <br /><span class="esl-origin">Draws on: ${methodLine}.</span></dd>
-            <dt>What you bring</dt><dd>${ul(t.inputs)}</dd>
-            <dt>Assessment criteria</dt><dd>${esc(t.criteria)}</dd>
-            <dt>What you get</dt><dd>${access}</dd>
-            <dt>Put it to work</dt><dd>${ul(t.guidance)}</dd>
-            ${rel.length ? `<dt>IP that builds on it</dt><dd><ul>${rel.map((r) => `<li>${r}</li>`).join('')}</ul></dd>` : ''}
           </dl>
           <div class="hero-cta-row">
             <a class="pill pill--solid" href="${toolHref(t)}">${t.existing ? 'Look inside' : 'Start free in my portal'} <span class="arrow">→</span></a>
@@ -163,8 +151,7 @@ const tools = lib.tools.map((t) => {
         </article>`;
 }).join('');
 
-const who = lib.positioning.who.map(([h, c]) => `<div class="esl-card"><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('');
-const builds = lib.positioning.builds.map(([h, p]) => `<li><strong>${esc(h)}</strong> · ${esc(p)}</li>`).join('');
+const who = `<ul class="method-chips">${lib.positioning.who.map(([h]) => `<li>${esc(h)}</li>`).join('')}</ul>`;
 const toolCount = lib.tools.length;
 
 const main = `<main>
@@ -173,7 +160,7 @@ const main = `<main>
     <div class="wrap" style="position:relative;">
       <p class="eyebrow">The .LLab™ · Methodology &amp; Enterprise Systems</p>
       <h1 class="display" style="margin-top:1.25rem; font-size:clamp(2.2rem, 5.5vw, 4.4rem);">Proven methods, <strong>built into The IV Phases™.</strong></h1>
-      <p class="subhead" style="margin-top:1.25rem; max-width:48rem;">${esc(lib.name)} puts established enterprise methodologies to work inside The Co.LLab™'s own architecture, The IV Phases™ of Leadership Infrastructure™, with ${toolCount} interactive assessments you work in your Member Portal™. For enterprise founders, owners planning an exit or transfer, executives, and organizations in a leadership or ownership transition.</p>
+      <p class="subhead" style="margin-top:1.25rem; max-width:48rem;">${esc(lib.name)} puts established methods to work inside The IV Phases™: ${toolCount} interactive assessments, free to start in your Member Portal™.</p>
       <div class="hero-cta-row" style="margin-top:2rem;">
         <a class="pill pill--solid" href="#tools">See the ${toolCount} tools <span class="arrow">→</span></a>
         <a class="pill" href="#phases-methods">The methodology map</a>
@@ -209,7 +196,7 @@ const main = `<main>
     <div class="wrap">
       <p class="eyebrow">The library · ${toolCount} tools</p>
       <h2 class="headline" style="margin-top:1.25rem; max-width:26ch;">Practical, interactive, <strong>and connected to your own answers.</strong></h2>
-      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Each tool is a guided quest in your Member Portal™. What you enter is analysed against that tool's method, and the .LLab™ IP that builds on it is matched to the phase where you have the most to build.</p>
+      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Each tool is a guided quest in your Member Portal™. The method, inputs and criteria open inside it.</p>
       <div class="esl-tools">${tools}
       </div>
     </div>
@@ -219,20 +206,14 @@ const main = `<main>
     <div class="wrap">
       <p class="eyebrow">The IP and Membership</p>
       <h2 class="headline" style="margin-top:1.25rem; max-width:26ch;">The IP is the method. <strong>Membership is where it works on your enterprise.</strong></h2>
-      <p class="subhead" style="margin-top:1rem; max-width:62ch;">The library and every .LLab™ product are the intellectual and practical foundation of The .LLab Membership™, not a separate shelf of documents. One private record in your portal connects them.</p>
+      <p class="subhead" style="margin-top:1rem; max-width:62ch;">One private record in your portal connects the library and every .LLab™ product.</p>
       <div class="esl-access">
-        <div class="esl-card"><p class="esl-kick">No account</p><h3>Read and download</h3><p>This page, every <a href="all-products.html" style="text-decoration:underline;">Look inside</a> preview and the free-tool PDFs.</p></div>
-        <div class="esl-card"><p class="esl-kick">Free account</p><h3>Work the library</h3><p>Every library assessment, saved as you go, with your Infrastructure Snapshot™: score, band, what is working, how much to build and the next IP to look at.</p></div>
-        <div class="esl-card"><p class="esl-kick">${esc(membership.name)}</p><h3>The full analysis</h3><p>The Infrastructure Analysis™ of every assessment, the PDF report, Phase Readiness across The IV Phases™, retake comparisons, check-ins at 30, 90 and 365 days, and every IV Phases™ product unlocked (${esc(membership.plans.map((p) => p.price_display).join(' or '))}).</p></div>
-        <div class="esl-card"><p class="esl-kick">Buy to keep</p><h3>One product</h3><p>Any .LLab™ product on its own, with its guided quest and its own analysis, from <a href="all-products.html" style="text-decoration:underline;">The .LLab Products™</a>.</p></div>
+        <div class="esl-card"><p class="esl-kick">No account</p><h3>Read and download</h3><p>Previews and the free-tool PDFs.</p></div>
+        <div class="esl-card"><p class="esl-kick">Free account</p><h3>Work the library</h3><p>Every library assessment, with your Infrastructure Snapshot™.</p></div>
+        <div class="esl-card"><p class="esl-kick">${esc(membership.name)}</p><h3>The full analysis</h3><p>The full Infrastructure Analysis™, PDF reports and every IV Phases™ product (${esc(membership.plans.map((p) => p.price_display).join(' or '))}).</p></div>
+        <div class="esl-card"><p class="esl-kick">Buy to keep</p><h3>One product</h3><p>Any product on its own, from <a href="all-products.html" style="text-decoration:underline;">The .LLab Products™</a>.</p></div>
       </div>
-      <h3 class="headline" style="margin-top:3rem; font-size:clamp(1.4rem,3vw,2rem);">How what you enter becomes recommendations</h3>
-      <div class="esl-methods">
-        <div class="esl-card"><p class="esl-kick">Your entries</p><p>Your ratings and written answers stay exactly as you wrote them, private to your account (shared only with a team you choose to join).</p></div>
-        <div class="esl-card"><p class="esl-kick">The analysis</p><p>Fixed rules read them against the tool's method and The IV Phases™: low ratings and thin answers become the build list, each with the evidence from your own words.</p></div>
-        <div class="esl-card"><p class="esl-kick">Matched IP</p><p>Each tool names the .LLab™ products that build on it, ordered by the phase where your answers show the most to build, with a link to each Look inside.</p></div>
-        <div class="esl-card"><p class="esl-kick">Carried forward</p><p>Mission, vision, purpose and values you have already written are offered back in later tools, never filled in for you, and every finished tool adds to Phase Readiness.</p></div>
-      </div>
+      <ol class="cycle" style="margin-top:2rem;"><li><b>Your entries</b><span>Private, exactly as you wrote them.</span></li><li><b>The analysis</b><span>Read against the method and The IV Phases™.</span></li><li><b>Matched IP</b><span>Ordered by your weakest phase.</span></li><li><b>Carried forward</b><span>Offered back in later tools.</span></li></ol>
       <div class="hero-cta-row" style="margin-top:2rem;">
         <a class="pill pill--solid" href="login.html#join">Join free <span class="arrow">→</span></a>
         <a class="pill" href="products.html#compare">Compare access</a>
@@ -245,11 +226,7 @@ const main = `<main>
     <div class="wrap">
       <p class="eyebrow">Who it is for</p>
       <h2 class="headline" style="margin-top:1.25rem; max-width:26ch;">For enterprises in growth, <strong>or in transition.</strong></h2>
-      <div class="esl-access">${who}</div>
-      <div class="esl-card" style="margin-top:1.25rem;">
-        <p class="esl-kick">What the library builds</p>
-        <ul style="margin-top:.6rem;">${builds}</ul>
-      </div>
+      ${who}
       <p class="esl-note">Enterprises that want The Co.LLab™ to build this with them work through <a href="partnership.html" style="text-decoration:underline;">Partnership™</a>.</p>
     </div>
   </section>

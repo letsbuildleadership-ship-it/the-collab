@@ -1,6 +1,9 @@
 // Inserts the approved Problem / Solution positioning after each page's hero
 // and sets the page meta description. Idempotent: re-running replaces the
 // block between the ps-block markers.   node scripts/apply-positioning.mjs
+// NOTE (concision pass): the pages now show a one-line visual Problem → What we do pair (.ps-pair); the
+// full text below is kept for meta descriptions and in docs/archive/removed-blocks.html. Re-running this
+// script would bring the long paragraphs back: port the short pairs into it first.
 import fs from 'node:fs';
 
 const P = {

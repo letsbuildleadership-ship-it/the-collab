@@ -57,7 +57,7 @@ export const MENU = [
     ['partnership#why-partner', 'Why Partner With Us', 'Why Partner With Us'],
     ['partnership#tiers', 'Partnership Levels & Pricing', 'Partnership Levels & Pricing'],
     ['partnership#included', "What Your Enterprise Gets", "What Your Enterprise Gets"],
-    ['partnership#partner-ip', 'Partner-Only IP', 'Partner-Only IP'],
+    ['partnership#partner-ip', 'Partnership IP', 'Partnership IP'],
     'Partner with confidence',
     ['partnership#terms', 'Clear Terms', 'Clear Terms'],
     ['partnership#partner-wall', 'Our Partners', 'Our Partners'],
