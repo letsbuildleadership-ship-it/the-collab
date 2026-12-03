@@ -2933,3 +2933,24 @@ main > section.hub-map { padding: clamp(2rem, 5vw, 3.5rem) 0; }
 .eli-tools .esl-tool > * { flex: 1 1 100%; }
 .eli-tools .esl-tool > .esl-tag { flex: 0 0 auto; margin: 0 .4rem 0 0; }
 .eli-tools .esl-tool > details { flex: 0 0 auto; }
+
+/* the site's architectural grid also runs across photo heroes, matching the IP pages */
+.hero--photo::after,
+.hero--lookbook::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-faint) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    var(--grid-cell) var(--grid-cell),
+    var(--grid-cell) var(--grid-cell),
+    calc(var(--grid-cell) * 4) calc(var(--grid-cell) * 4),
+    calc(var(--grid-cell) * 4) calc(var(--grid-cell) * 4);
+  background-position: center top;
+}
