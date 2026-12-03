@@ -8,18 +8,27 @@
     "instagram": ""
   },
   "colors": {
-    "background": "#111111",
-    "text": "#ffffff",
-    "accent": "#ff602e"
+    "background": "#0f1d13",
+    "text": "#ff602e",
+    "accent": "#ff6a2e"
   },
   "home": {
     "headline": "Make a living from the work you love",
     "sentence": "Practical guides and coaching for artists who are ready to sell.",
     "button": "Shop now",
     "points": [
-      { "title": "The problem", "text": "Most artists were never taught how to price or sell their work." },
-      { "title": "What we do", "text": "Short, plain guides and one-on-one sessions that get you selling." },
-      { "title": "Why us", "text": "Built by a working artist who has done it." }
+      {
+        "title": "The problem",
+        "text": "Most artists were never taught how to price or sell their work."
+      },
+      {
+        "title": "What we do",
+        "text": "Short, plain guides and one-on-one sessions that get you selling."
+      },
+      {
+        "title": "Why us",
+        "text": "Built by a working artist who has done it."
+      }
     ]
   },
   "about": {
@@ -33,7 +42,11 @@
       "oneLine": "Price your work with confidence in one evening.",
       "price": "$25",
       "description": "A 20-page guide with a pricing formula, worked examples and a one-page price sheet.",
-      "includes": ["20-page PDF guide", "Printable price sheet", "Three worked examples"],
+      "includes": [
+        "20-page PDF guide",
+        "Printable price sheet",
+        "Three worked examples"
+      ],
       "format": "PDF, ready to download right after purchase",
       "stripeLink": "",
       "file": "pricing-guide.pdf"
@@ -46,7 +59,10 @@
       "oneLine": "Sixty minutes on your pricing, shop and next step.",
       "price": "$90",
       "description": "We look at your work, your prices and your shop together, and you leave with three next steps.",
-      "includes": ["60-minute video call", "Written summary within two days"],
+      "includes": [
+        "60-minute video call",
+        "Written summary within two days"
+      ],
       "stripeLink": "",
       "bookingLink": ""
     }
