@@ -33,14 +33,25 @@ export const MENU = [
     ['products', 'The .LLab™', 'The .LLab™ Home'],
     ['collaborating-companies', 'The .LLab Collaborating Enterprises'],
     ['changelog', 'What Changed'],
-    'Creators',
+    'Enterprise Creators',
     ['creator', 'The .LLab Creators™'],
     ['creator-build', 'The .LLab Creator Business Build™'],
+    ['creator#visual-arts', 'The .LLab Visual Arts™', 'The .LLab Visual Arts™'],
+    ['creator#audio-arts', 'The .LLab Audio Arts™', 'The .LLab Audio Arts™'],
+    ['creator#performing-arts', 'The .LLab Performing Arts™', 'The .LLab Performing Arts™'],
+    ['creator#literary-arts', 'The .LLab Literary Arts™', 'The .LLab Literary Arts™'],
+    ['creator#film-video', 'The .LLab Film & Video™', 'The .LLab Film & Video™'],
+    ['creator#design', 'The .LLab Design™', 'The .LLab Design™'],
+    ['creator#digital-social-media', 'The .LLab Digital & Social Media™', 'The .LLab Digital & Social Media™'],
+    ['creator#craft-handmade', 'The .LLab Craft & Handmade™', 'The .LLab Craft & Handmade™'],
+    ['creator#culinary-arts', 'The .LLab Culinary Arts™', 'The .LLab Culinary Arts™'],
+    ['creator#education-thought-leadership', 'The .LLab Education & Thought Leadership™', 'The .LLab Education & Thought Leadership™'],
+    ['creator#interactive-emerging-media', 'The .LLab Interactive & Emerging Media™', 'The .LLab Interactive & Emerging Media™'],
     'Products',
     ['all-products', 'The .LLab Products™'],
-    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™'],
+    ['enterprise-leadership-infrastructure', 'The .LLab Enterprise Leadership Infrastructure™'],
     ['enterprise-systems-library', 'The .LLab Enterprise Systems Library™'],
-    ['facilitator-guide', 'Team Quest Facilitator Guide'],
+    ['facilitator-guide', 'The .LLab Team Quest Facilitator Guide™'],
     ['atelier', 'The .LLab Atelier™'],
     ['efficiency-architecture', 'The .LLab Efficiency Architecture™'],
     ['commercial-transport', 'The .LLab Transport™'],
@@ -65,7 +76,7 @@ export const MENU = [
     'The Co.LLab™ Enterprise',
     ['enterprise', 'The Co.LLab™ Enterprise', 'The Co.LLab™ Enterprise'],
     ['enterprise#engagements', 'Assessment, Development, Leadership & Team, Preservation', 'The Four Tiers'],
-    ['enterprise-leadership-infrastructure', 'Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
+    ['enterprise-leadership-infrastructure', 'The .LLab Enterprise Leadership Infrastructure™', 'The IP Behind the Work'],
     ['enterprise#ownership', 'Ownership & Use', 'Ownership & Use'],
     ['contact', 'Contact Us', 'Talk to Us About Partnership'],
   ] },
@@ -81,14 +92,17 @@ export const MENU = [
   ] },
 ];
 
+// Sections listed here keep the order written above instead of being sorted.
+const KEEP_ORDER = new Set(['Enterprise Creators']);
+
 // Every dropdown section is alphabetical, by the name shown, ignoring a leading "The" and the
 // .LLab / Co.LLab brand prefix (otherwise nearly every item would sort under T).
 const sortKey = (it) => (it[2] || it[1]).replace(/^The\s+/i, '').replace(/^(\.LLab|Co\.LLab\+?)(™)?\s*/i, '').replace(/^The\s+/i, '').toLowerCase();
 for (const g of MENU) {
   if (!g.items) continue;
-  const out = []; let run = [];
-  const flush = () => { out.push(...run.sort((a, b) => sortKey(a).localeCompare(sortKey(b)))); run = []; };
-  for (const it of g.items) { if (typeof it === 'string') { flush(); out.push(it); } else run.push(it); }
+  const out = []; let run = []; let keep = false;
+  const flush = () => { out.push(...(keep ? run : run.sort((a, b) => sortKey(a).localeCompare(sortKey(b))))); run = []; };
+  for (const it of g.items) { if (typeof it === 'string') { flush(); keep = KEEP_ORDER.has(it); out.push(it); } else run.push(it); }
   flush(); g.items = out;
 }
 

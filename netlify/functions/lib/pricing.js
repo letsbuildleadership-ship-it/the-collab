@@ -65,9 +65,9 @@ function buildIndex() {
   return { byKey, byPriceId };
 }
 
-const ELI_LINE = 'Enterprise Leadership Infrastructure™';
+const ELI_LINE = 'The .LLab Enterprise Leadership Infrastructure™';
 const PHASE_ORDER = ['foundations', 'infrastructure-planning', 'operating-systems', 'preservation'];
-/** Every Enterprise tier integrates all four of The IV Phases™: it grants every Enterprise Leadership Infrastructure™ tool. */
+/** Every Enterprise tier integrates all four of The IV Phases™: it grants every .LLab Enterprise Leadership Infrastructure™ tool. */
 function enterpriseGrantKeysFor(key) {
   if (!(registry.enterprise_tiers || []).some((x) => x.key === key)) return [];
   return (registry.products || []).filter((p) => p.line === ELI_LINE && PHASE_ORDER.includes(p.phase_key)).map((p) => p.key);

@@ -135,7 +135,7 @@ function inviteEmail(owner, member) {
     subject: `${sponsor} added you to The Co.LLab™ Enterprise`,
     kicker: `${e.tierLabel} · team access`,
     title: 'You have been added to your enterprise\'s engagement.',
-    intro: `${sponsor} gave you access to every Enterprise Leadership Infrastructure™ tool, across all four of The IV Phases™${(pricing.entryForKey(e.key) || {}).term_months >= 1200 ? '' : `, through ${longDate(e.expiresAt)}`}.`,
+    intro: `${sponsor} gave you access to every .LLab Enterprise Leadership Infrastructure™ tool, across all four of The IV Phases™${(pricing.entryForKey(e.key) || {}).term_months >= 1200 ? '' : `, through ${longDate(e.expiresAt)}`}.`,
     steps: [
       'Open your Member Portal™ with the button below and set a password.',
       'Complete the Leadership Bench & Readiness Assessment™ first. Your answers stay private to you unless you join a team.',

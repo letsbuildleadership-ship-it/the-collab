@@ -2918,7 +2918,7 @@ main > section.hub-map { padding: clamp(2rem, 5vw, 3.5rem) 0; }
 .cycle span { color: var(--paper); font-size: .92rem; line-height: 1.4; }
 @media (max-width: 900px) { .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cycle li:nth-child(2)::after { display: none; } }
 @media (max-width: 520px) { .cycle { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .cycle li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.25rem; transform: translateX(-50%); display: block; } }
-/* Enterprise Leadership Infrastructure™: compact tool cards, method tiles with tool counts */
+/* The .LLab Enterprise Leadership Infrastructure™: compact tool cards, method tiles with tool counts */
 .eli-tools { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)) !important; }
 .eli-tools .esl-tool { display: flex; flex-direction: column; gap: .5rem; }
 .eli-tools .esl-tool h3 { font-size: 1.25rem !important; }

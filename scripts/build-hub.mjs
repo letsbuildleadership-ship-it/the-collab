@@ -16,7 +16,7 @@ const FOUR = new Set(['strength-map', 'values-charter', 'leadership-identity-pro
 const isCreator = (p) => /^creator|^creative/.test(p.key);
 const BUILD = 'The .LLab Creator Business Build™';
 const isBuild = (p) => p.line === 'creator-build';
-const ELI = 'Enterprise Leadership Infrastructure™';
+const ELI = 'The .LLab Enterprise Leadership Infrastructure™';
 const isEli = (p) => p.line === ELI;
 const isFounders = (p) => (p.phase || '').includes('The Co.LLab Founders Organization™') && !p.retired_from_sale;
 

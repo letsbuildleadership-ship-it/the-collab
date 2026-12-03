@@ -899,6 +899,54 @@
         ["A succession record kept where the next leader will look.", "Review it every year and whenever a key person changes role."]
       ]
     },
+    "lib-organizational-systems": {
+      "guide": [
+        ["A one-page system map: purpose, main functions and how they depend on each other.", "Walk it with your leadership team and correct it together."],
+        ["A named owner for each critical process and hand-off.", "Add a change check: who else is affected before anything changes."],
+        ["Two feedback loops that change how you work, and one small test running.", "Review the test after one short cycle and decide: keep, change or stop."],
+        ["The system map and its owners written where a new leader would look.", "Give each critical link a second holder this quarter."]
+      ]
+    },
+    "lib-enterprise-process-mapping": {
+      "guide": [
+        ["A short list of core processes and who each one serves.", "Agree on it with your leadership team in one meeting."],
+        ["A map of one process as it runs today, with its waits and rework marked.", "Walk it with the people who do the work before changing anything."],
+        ["One step removed, combined or automated, and a simple measure of time and rework.", "Check the measure after a month and share what changed."],
+        ["Each process map stored in one place with an owner and a review date.", "Review every map once a year, or when a key person changes role."]
+      ]
+    },
+    "lib-technology-infrastructure": {
+      "guide": [
+        ["A list of critical technology services and who relies on each.", "Rank them by what would stop the enterprise first."],
+        ["An accountable owner for each critical system and a simple change approval step.", "Record each technology decision with its owner and date."],
+        ["A written incident routine and one repeated task automated or standardized.", "After each incident, note the cause and one change that prevents it."],
+        ["Shared records of access, licenses and vendors, and a tested restore plan.", "Run a restore test twice a year and fix what it reveals."]
+      ]
+    },
+    "lib-operational-performance": {
+      "guide": [
+        ["Three objectives or fewer, each tied to purpose, with measurable results.", "Share them so every team can name them."],
+        ["An owner for each objective and an agreed review schedule for each measure.", "Drop one measure no one acts on; add the one you need."],
+        ["A regular review rhythm and one problem worked through Define, Measure, Analyze, Improve, Control.", "Hold the Control step for a full cycle before calling it solved."],
+        ["Lasting improvements written as standards, with a second person able to run the rhythm.", "Review the standards each year with the people who use them."]
+      ]
+    },
+    "lib-knowledge-preservation": {
+      "guide": [
+        ["A short statement of the knowledge and relationships that make the enterprise distinctive.", "Agree on it with the people who hold that knowledge."],
+        ["A keeper and a second holder for each critical area, and a list of your IP.", "Confirm each holder in a conversation, not only on paper."],
+        ["One weekly capture habit and a documented method for each critical role.", "Ask a new team member to learn from the document and say what is missing."],
+        ["A continuity plan and a knowledge record that successors can open.", "Review both each year and whenever a key person changes role."]
+      ]
+    },
+    "lib-enterprise-value": {
+      "guide": [
+        ["One sentence of value and purpose a successor could repeat.", "Test it on someone outside the enterprise."],
+        ["A list of owner-held decisions and relationships, each with a named next holder.", "Hand one of them on this quarter."],
+        ["Documented core operations and three health measures beyond revenue.", "Review the measures every quarter with your leadership team."],
+        ["Recorded IP and a written succession or transition plan.", "Review both each year, and with qualified advisors before any transfer."]
+      ]
+    },
     "eli-leadership-bench-assessment": {
       "guide": [
         ["A written list of critical roles and who could step into each.", "Agree on it with your leadership team in one meeting."],
@@ -977,54 +1025,6 @@
         ["Responsibilities assigned and measurable milestones.", "Review the milestones quarterly."],
         ["The incoming leader deciding early; a planned communication order.", "Draft the announcement sequence."],
         ["A defined post-handover role and 90-day and one-year reviews.", "Put both reviews on the calendar."]
-      ]
-    },
-    "lib-organizational-systems": {
-      "guide": [
-        ["A one-page system map: purpose, main functions and how they depend on each other.", "Walk it with your leadership team and correct it together."],
-        ["A named owner for each critical process and hand-off.", "Add a change check: who else is affected before anything changes."],
-        ["Two feedback loops that change how you work, and one small test running.", "Review the test after one short cycle and decide: keep, change or stop."],
-        ["The system map and its owners written where a new leader would look.", "Give each critical link a second holder this quarter."]
-      ]
-    },
-    "lib-enterprise-process-mapping": {
-      "guide": [
-        ["A short list of core processes and who each one serves.", "Agree on it with your leadership team in one meeting."],
-        ["A map of one process as it runs today, with its waits and rework marked.", "Walk it with the people who do the work before changing anything."],
-        ["One step removed, combined or automated, and a simple measure of time and rework.", "Check the measure after a month and share what changed."],
-        ["Each process map stored in one place with an owner and a review date.", "Review every map once a year, or when a key person changes role."]
-      ]
-    },
-    "lib-technology-infrastructure": {
-      "guide": [
-        ["A list of critical technology services and who relies on each.", "Rank them by what would stop the enterprise first."],
-        ["An accountable owner for each critical system and a simple change approval step.", "Record each technology decision with its owner and date."],
-        ["A written incident routine and one repeated task automated or standardized.", "After each incident, note the cause and one change that prevents it."],
-        ["Shared records of access, licenses and vendors, and a tested restore plan.", "Run a restore test twice a year and fix what it reveals."]
-      ]
-    },
-    "lib-operational-performance": {
-      "guide": [
-        ["Three objectives or fewer, each tied to purpose, with measurable results.", "Share them so every team can name them."],
-        ["An owner for each objective and an agreed review schedule for each measure.", "Drop one measure no one acts on; add the one you need."],
-        ["A regular review rhythm and one problem worked through Define, Measure, Analyze, Improve, Control.", "Hold the Control step for a full cycle before calling it solved."],
-        ["Lasting improvements written as standards, with a second person able to run the rhythm.", "Review the standards each year with the people who use them."]
-      ]
-    },
-    "lib-knowledge-preservation": {
-      "guide": [
-        ["A short statement of the knowledge and relationships that make the enterprise distinctive.", "Agree on it with the people who hold that knowledge."],
-        ["A keeper and a second holder for each critical area, and a list of your IP.", "Confirm each holder in a conversation, not only on paper."],
-        ["One weekly capture habit and a documented method for each critical role.", "Ask a new team member to learn from the document and say what is missing."],
-        ["A continuity plan and a knowledge record that successors can open.", "Review both each year and whenever a key person changes role."]
-      ]
-    },
-    "lib-enterprise-value": {
-      "guide": [
-        ["One sentence of value and purpose a successor could repeat.", "Test it on someone outside the enterprise."],
-        ["A list of owner-held decisions and relationships, each with a named next holder.", "Hand one of them on this quarter."],
-        ["Documented core operations and three health measures beyond revenue.", "Review the measures every quarter with your leadership team."],
-        ["Recorded IP and a written succession or transition plan.", "Review both each year, and with qualified advisors before any transfer."]
       ]
     }
   }

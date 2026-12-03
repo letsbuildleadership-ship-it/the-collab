@@ -73,7 +73,7 @@ function buildPurchaseEmail(record, session) {
     } else if (e.kind === 'enterprise') {
       const en = record.enterprise || {};
       sections.push({ title: `The Co.LLab™ Enterprise · ${e.tier_label}`, lines: [
-        `Your Enterprise Leadership Infrastructure™ tools are in your portal now, yours to keep.`,
+        `Your .LLab Enterprise Leadership Infrastructure™ tools are in your portal now, yours to keep.`,
         `Your team's access runs ${e.term_months >= 1200 ? 'for the life of the enterprise' : `through ${en.expiresAt ? longDate(en.expiresAt) : 'the end of your term'}`}. Add your people from the Enterprise panel in your portal.`,
         'A separate email with your first steps and kickoff booking link is on its way.',
       ] });

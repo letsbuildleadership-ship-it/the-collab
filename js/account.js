@@ -838,7 +838,7 @@
     if (v.role === 'member') {
       return `<div class="founder-card" style="margin-top:2rem;"><div class="founder-card-badge">The Co.LLab™ Enterprise · ${esc(v.tierLabel)}</div>
         <h3 style="margin:0.75rem 0 0;">Access through your enterprise</h3>
-        <p class="founder-card-copy">${v.sponsorName ? `${esc(v.sponsorName)} added you. ` : ''}Your Enterprise Leadership Infrastructure™ tools are below in your quests, through ${esc(enterpriseDate(v.expiresAt))}.</p></div>`;
+        <p class="founder-card-copy">${v.sponsorName ? `${esc(v.sponsorName)} added you. ` : ''}Your .LLab Enterprise Leadership Infrastructure™ tools are below in your quests, through ${esc(enterpriseDate(v.expiresAt))}.</p></div>`;
     }
     const left = Math.max(0, v.people - v.members.length);
     const members = v.members.map((m) => `<li style="display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:0.5rem 0; border-top:1px solid var(--hairline);"><span>${esc(m.email)}</span><button type="button" class="pill mini" data-ent-remove="${esc(m.email)}">Remove</button></li>`).join('');
@@ -996,7 +996,7 @@
     // Open quests in two groups: The .LLab Enterprise Systems Library™ (established methods inside The IV Phases™), then the rest.
     const openGroups = [
       ['The .LLab Enterprise Systems Library™ · free to start', (data.openQuests || []).filter((q) => q.library), 'enterprise-systems-library.html'],
-      ['Enterprise Leadership Infrastructure™ · free to start', (data.openQuests || []).filter((q) => q.collection === 'eli'), 'enterprise-leadership-infrastructure.html'],
+      ['The .LLab Enterprise Leadership Infrastructure™ · free to start', (data.openQuests || []).filter((q) => q.collection === 'eli'), 'enterprise-leadership-infrastructure.html'],
       ['Open quests, free for every member', (data.openQuests || []).filter((q) => !q.library && q.collection !== 'eli'), null],
     ];
     openGroups.forEach(([title, list, more]) => {

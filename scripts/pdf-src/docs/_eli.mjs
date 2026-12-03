@@ -1,4 +1,4 @@
-// Enterprise Leadership Infrastructure™ product PDFs, built from content/enterprise-leadership.json
+// The .LLab Enterprise Leadership Infrastructure™ product PDFs, built from content/enterprise-leadership.json
 // with the same markup as the Foundations kit (write-in lines, 1–5 score dots, ☐ lists).
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +30,8 @@ export function eliDoc(key) {
   return {
     meta: {
       key, outFile: `${key}.pdf`, docTitle: t.name,
-      cover: { eyebrow: `${pr.phase} — Enterprise Leadership Infrastructure™`, title: `The .LLab ${lead} <strong>${rest.replace('™', '')}</strong>™`, subtitle: e(t.purpose), phase: `${ROMAN[t.phase]} · ${PH[t.phase]}`, price: pr.price_display, footerRight: `Pillar ${t.pillar} · ${pillar.name}` },
+      cover: { eyebrow: `${pr.phase} — The .LLab Enterprise Leadership Infrastructure™`, title: `The .LLab ${lead} <strong>${rest.replace('™', '')}</strong>™`, subtitle: e(t.purpose), phase: `${ROMAN[t.phase]} · ${PH[t.phase]}`, price: pr.price_display, footerRight: `Pillar ${t.pillar} · ${pillar.name}` },
     },
-    contentHtml: foundationsDoc({ title: t.name, tagline: `Enterprise Leadership Infrastructure™ · Pillar ${t.pillar} · ${pillar.name}`, intro: e(t.purpose), steps, principle: e(pillar.question), closing: 'The Co.LLab™ owns this IP; you use it. Use across an enterprise comes with a tier of The Co.LLab™ Enterprise.' }),
+    contentHtml: foundationsDoc({ title: t.name, tagline: `The .LLab Enterprise Leadership Infrastructure™ · Pillar ${t.pillar} · ${pillar.name}`, intro: e(t.purpose), steps, principle: e(pillar.question), closing: 'The Co.LLab™ owns this IP; you use it. Use across an enterprise comes with a tier of The Co.LLab™ Enterprise.' }),
   };
 }

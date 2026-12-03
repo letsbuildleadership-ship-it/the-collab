@@ -68,7 +68,7 @@ const groups = [
   { title: 'Leadership Infrastructure™ · Phase II · Infrastructure Planning & Management', sample: 'all-products.html#phase-ii', items: products.filter((p) => (p.line || 'leadership') === 'leadership' && p.phase_key === 'infrastructure-planning') },
   { title: 'Leadership Infrastructure™ · Phase III · Internal Operating Systems', sample: 'all-products.html#phase-iii', items: products.filter((p) => (p.line || 'leadership') === 'leadership' && p.phase_key === 'operating-systems') },
   { title: 'Leadership Infrastructure™ · Phase IV · Preservation', sample: 'all-products.html#phase-iv', items: products.filter((p) => (p.line || 'leadership') === 'leadership' && p.phase_key === 'preservation') },
-  { title: 'Enterprise Leadership Infrastructure™ · five pillars', sample: 'enterprise-leadership-infrastructure.html', items: products.filter((p) => p.line === 'Enterprise Leadership Infrastructure™') },
+  { title: 'The .LLab Enterprise Leadership Infrastructure™ · five pillars', sample: 'enterprise-leadership-infrastructure.html', items: products.filter((p) => p.line === 'The .LLab Enterprise Leadership Infrastructure™') },
   { title: 'The .LLab Creator Business Build™ · parts and complete collection', sample: 'creator-build.html', items: products.filter((p) => p.line === 'creator-build') },
   { title: 'Partnership IP · one per phase', sample: null, items: reg.partner_ip || [] },
   { title: 'Bonus', sample: null, items: reg.bonus_products },

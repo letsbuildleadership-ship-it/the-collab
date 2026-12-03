@@ -1,4 +1,4 @@
-// Enterprise Leadership Infrastructure™ from one source (content/enterprise-leadership.json):
+// The .LLab Enterprise Leadership Infrastructure™ from one source (content/enterprise-leadership.json):
 //  - content/quests/eli-*.json                       the collection's open quests (free to start, analysed with Membership)
 //  - content/quest-phases.json                       each quest's four-phase build guide (eli-* entries only)
 //  - pages/enterprise-leadership-infrastructure.html  the .LLab™ collection: five pillars × The IV Phases™
@@ -34,7 +34,7 @@ for (const t of eli.tools) {
   if (libTools.has(t.key) || (products.has(t.key) && products.get(t.key).line !== eli.name)) throw new Error(`${t.key}: duplicates existing IP`);
   const quest = {
     key: t.key, open: false, collection: 'eli', title: t.name, phase: PHASES[t.phase], archetype: 'workbook',
-    intro: `A tool from Enterprise Leadership Infrastructure™ (Pillar ${t.pillar} · ${pillars.get(t.pillar).name}). ${t.purpose} It applies ${t.methods.map((k) => methods.get(k).name).join(' and ')} (established, third-party methods) inside The IV Phases™. Method: ${t.methodology} You measure: ${t.measures} A structured self-assessment, not a validated psychometric instrument.`,
+    intro: `A tool from The .LLab Enterprise Leadership Infrastructure™ (Pillar ${t.pillar} · ${pillars.get(t.pillar).name}). ${t.purpose} It applies ${t.methods.map((k) => methods.get(k).name).join(' and ')} (established, third-party methods) inside The IV Phases™. Method: ${t.methodology} You measure: ${t.measures} A structured self-assessment, not a validated psychometric instrument.`,
     pdfTitle: t.name, minAnswered: 0.6, scaleHint: esl.scaleHint,
     methods: t.methods.map((k) => methods.get(k).name), related: t.related, upsell: null, bands: esl.bands,
     nodes: t.nodes.map(([type, phase, prompt], i) => {
@@ -113,7 +113,7 @@ const band = (id, eyebrow, h2, body, sub = '') => `
       ${body}
     </div>
   </section>`;
-const attribution = `<p class="esl-note" id="attribution"><strong>Our IP and established methods are kept separate.</strong> Enterprise Leadership Infrastructure™, The IV Phases™ of Leadership Infrastructure™, Omnidirectional Enterprise™, the Infrastructure Snapshot™, the Infrastructure Analysis™ and every .LLab™ tool are Co.LLab™ intellectual property. Systems Thinking, Agile, ITIL®, COBIT®, Lean, Change Management, DevOps, Six Sigma, OKRs and Knowledge Management belong to their authors and owners and are used as reference practices; The Co.LLab™ is not affiliated with, endorsed by or accredited by any of them and offers no certification. The assessments are structured self-assessments; they have not been scientifically validated.</p>`;
+const attribution = `<p class="esl-note" id="attribution"><strong>Our IP and established methods are kept separate.</strong> The .LLab Enterprise Leadership Infrastructure™, The IV Phases™ of Leadership Infrastructure™, Omnidirectional Enterprise™, the Infrastructure Snapshot™, the Infrastructure Analysis™ and every .LLab™ tool are Co.LLab™ intellectual property. Systems Thinking, Agile, ITIL®, COBIT®, Lean, Change Management, DevOps, Six Sigma, OKRs and Knowledge Management belong to their authors and owners and are used as reference practices; The Co.LLab™ is not affiliated with, endorsed by or accredited by any of them and offers no certification. The assessments are structured self-assessments; they have not been scientifically validated.</p>`;
 
 // ---------- page 1: the .LLab™ collection ----------
 const n = eli.tools.length;
@@ -143,7 +143,7 @@ const toolCards = eli.tools.map((t) => {
 const access = eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('');
 const methodUse = `<ul class="method-chips method-chips--count">${esl.methodologies.map((m) => { const used = eli.tools.filter((t) => t.methods.includes(m.key)).length; return `<li title="${esc(m.contributes)}"><a href="enterprise-systems-library.html#method-${m.key}">${esc(m.name)}</a>${used ? ` <span>${used} tool${used === 1 ? '' : 's'}</span>` : ''}</li>`; }).join('')}</ul>`;
 
-const collectionTitle = 'Enterprise Leadership Infrastructure™';
+const collectionTitle = 'The .LLab Enterprise Leadership Infrastructure™';
 const collectionMain = `<main>${hero('The .LLab™ · IP Collection', `Enterprise Leadership <strong>Infrastructure™.</strong>`,
   `Leadership, talent, teams and organizational development: five pillars, The IV Phases™, ${n} interactive tools.`,
   `<a class="pill pill--solid" href="#tools">See the ${n} tools <span class="arrow">→</span></a><a class="pill" href="#pillars">The five pillars</a><a class="pill" href="#matrix">Pillars × Phases</a><a class="pill" href="enterprise.html">For organizations</a>`)}
@@ -160,7 +160,7 @@ ${band('membership', 'Access', 'Preview, practise, <strong>apply.</strong>', `<d
   </section>
 </main>`;
 fs.writeFileSync(path.join(root, 'pages/enterprise-leadership-infrastructure.html'),
-  `${top('enterprise-leadership-infrastructure', collectionTitle, `Enterprise Leadership Infrastructure™: The Co.LLab™ IP collection for leadership, talent, teams and organizational development, built on five strategic pillars and The IV Phases™, with ${n} interactive tools in The .LLab™.`)}${collectionMain}${foot}`);
+  `${top('enterprise-leadership-infrastructure', collectionTitle, `The .LLab Enterprise Leadership Infrastructure™: The Co.LLab™ IP collection for leadership, talent, teams and organizational development, built on five strategic pillars and The IV Phases™, with ${n} interactive tools in The .LLab™.`)}${collectionMain}${foot}`);
 
 // ---------- page 2: the Enterprise Offering ----------
 const tiers = new Map((pricing.enterprise_tiers || []).map((t) => [t.letter, t]));
@@ -172,15 +172,15 @@ const entMain = `<main>${hero('Strategic Partnership™ · The Co.LLab™ Enterp
   `<a class="pill pill--solid" href="${INQUIRY}">Start an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="#engagements">The four engagements</a><a class="pill" href="#ownership">Ownership &amp; use</a>`)}
 ${band('engagements', 'Four engagement categories', 'Assess. Develop. Lead. <strong>Preserve.</strong>', `<div class="esl-grid4">${engagements}</div>`, esc(eli.pricing._note))}
 ${band('ip', 'The IP behind the work', 'The .LLab™ develops the IP. <strong>Enterprise applies it.</strong>', `<div class="esl-grid5">${eli.pillars.map((p) => `<div class="esl-card"><p class="esl-num">${p.n}</p><h3><a href="enterprise-leadership-infrastructure.html#pillar-${p.n}">${esc(p.name)}</a></h3><p><em>${esc(p.question)}</em></p></div>`).join('')}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill" href="enterprise-leadership-infrastructure.html">Explore the IP collection <span class="arrow">→</span></a><a class="pill" href="enterprise-architecture.html">Strategic Enterprise Architecture</a></div>`, 'The same five pillars, IV Phases™ and tools, applied with your people.')}
-${band('ownership', 'Ownership and use', 'We own it. <strong>You use it.</strong>', `<div class="esl-grid4">${eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('')}</div><p class="esl-note">The Co.LLab™ owns Enterprise Leadership Infrastructure™ and every .LLab™ tool. Your enterprise uses them for the people and term of its tier, under <a href="ip-license.html" style="text-decoration:underline;">The Co.LLab IP™ License &amp; Terms of Use</a>. Ownership never transfers.</p>${attribution}`)}
+${band('ownership', 'Ownership and use', 'We own it. <strong>You use it.</strong>', `<div class="esl-grid4">${eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('')}</div><p class="esl-note">The Co.LLab™ owns The .LLab Enterprise Leadership Infrastructure™ and every .LLab™ tool. Your enterprise uses them for the people and term of its tier, under <a href="ip-license.html" style="text-decoration:underline;">The Co.LLab IP™ License &amp; Terms of Use</a>. Ownership never transfers.</p>${attribution}`)}
 ${band('inquiry', 'Enterprise inquiry', 'Tell us where your <strong>enterprise is going.</strong>', `<div class="esl-grid3"><div class="esl-card"><p class="esl-kick">1 · Order</p><p>Choose a tier. Your tools are in your Member Portal™ the moment payment clears, with an email of first steps and a link to book your kickoff.</p></div><div class="esl-card"><p class="esl-kick">2 · Add your people</p><p>Enter their emails in your portal. Each person is emailed their access and first steps.</p></div><div class="esl-card"><p class="esl-kick">3 · Follow the phases</p><p>Each phase arrives by email when it is due, with the tools, the facilitation format and a working session to book. A written engagement agreement confirms scope and schedule.</p></div></div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="${INQUIRY}">Email an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="contact.html">Contact Us</a></div><p class="esl-note">Enterprise sits beside <a href="partnership.html" style="text-decoration:underline;">Partnership™</a> under Strategic Partnership™: Partnership builds The Co.LLab™ with us; Enterprise builds leadership infrastructure inside your enterprise. Individuals start with <a href="products.html" style="text-decoration:underline;">The .LLab™</a>.</p>`)}
   <section class="next-links" aria-label="Continue">
     <div class="wrap">
       <p class="eyebrow">Continue</p>
-      <div class="next-grid"><a href="enterprise-leadership-infrastructure.html"><span>Enterprise Leadership Infrastructure™</span><em>→</em></a><a href="partnership.html"><span>Partnership™</span><em>→</em></a></div>
+      <div class="next-grid"><a href="enterprise-leadership-infrastructure.html"><span>The .LLab Enterprise Leadership Infrastructure™</span><em>→</em></a><a href="partnership.html"><span>Partnership™</span><em>→</em></a></div>
     </div>
   </section>
 </main>`;
 fs.writeFileSync(path.join(root, 'pages/enterprise.html'),
-  `${top('enterprise', entTitle, 'The Co.LLab™ Enterprise: Enterprise Assessment, Enterprise Development, Leadership & Team Infrastructure and Enterprise Preservation, built on Enterprise Leadership Infrastructure™ and The IV Phases™.')}${entMain}${foot}`);
+  `${top('enterprise', entTitle, 'The Co.LLab™ Enterprise: Enterprise Assessment, Enterprise Development, Leadership & Team Infrastructure and Enterprise Preservation, built on The .LLab Enterprise Leadership Infrastructure™ and The IV Phases™.')}${entMain}${foot}`);
 console.log(`built ${guides.length} eli quests, enterprise-leadership-infrastructure.html and enterprise.html`);
