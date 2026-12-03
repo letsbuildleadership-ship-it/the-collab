@@ -34,7 +34,7 @@ for (const t of eli.tools) {
   if (libTools.has(t.key) || (products.has(t.key) && products.get(t.key).line !== eli.name)) throw new Error(`${t.key}: duplicates existing IP`);
   const quest = {
     key: t.key, open: false, collection: 'eli', title: t.name, phase: PHASES[t.phase], archetype: 'workbook',
-    intro: `A tool from Enterprise Leadership Infrastructure™ (Pillar ${t.pillar} · ${pillars.get(t.pillar).name}). ${t.purpose} It applies ${t.methods.map((k) => methods.get(k).name).join(' and ')} (established, third-party methods) inside The IV Phases™. A structured self-assessment, not a validated psychometric instrument.`,
+    intro: `A tool from Enterprise Leadership Infrastructure™ (Pillar ${t.pillar} · ${pillars.get(t.pillar).name}). ${t.purpose} It applies ${t.methods.map((k) => methods.get(k).name).join(' and ')} (established, third-party methods) inside The IV Phases™. Method: ${t.methodology} You measure: ${t.measures} A structured self-assessment, not a validated psychometric instrument.`,
     pdfTitle: t.name, minAnswered: 0.6, scaleHint: esl.scaleHint,
     methods: t.methods.map((k) => methods.get(k).name), related: t.related, upsell: null, bands: esl.bands,
     nodes: t.nodes.map(([type, phase, prompt], i) => {
@@ -95,7 +95,6 @@ const nameOf = (k) => (products.get(k) || libTools.get(k)).name;
 const hrefOf = (k) => (products.has(k) ? `all-products.html#ip-${k}` : `enterprise-systems-library.html#${k}`);
 const linkOf = (k) => `<a href="${hrefOf(k)}">${esc(nameOf(k).replace(/^The \.LLab /, ''))}</a>`;
 const toolLink = (t) => `<a href="#${t.key}">${esc(t.name.replace(/^The \.LLab /, ''))}</a>`;
-const hierarchy = eli.hierarchy.map(([n, c, h], i) => `<div class="esl-card"><p class="esl-kick">Level ${i + 1}</p><h3><a href="${h}">${esc(n)}</a></h3><p>${esc(c)}</p></div>`).join('');
 const hero = (eyebrow, h1, sub, ctas) => `
   <section class="hero" style="padding-bottom: clamp(1.5rem, 4vw, 2.5rem);">
     <div class="glow"></div>
@@ -120,7 +119,7 @@ const attribution = `<p class="esl-note" id="attribution"><strong>Our IP and est
 const n = eli.tools.length;
 const pillarCards = eli.pillars.map((p) => {
   const mine = eli.tools.filter((t) => t.pillar === p.n);
-  return `<div class="esl-card" id="pillar-${p.n}"><p class="esl-num">${p.n}</p><h3>${esc(p.name)}</h3><p><em>${esc(p.question)}</em></p>${ul(p.focus)}<p style="margin-top:.8rem;"><strong>New in this collection</strong></p><ul>${mine.map((t) => `<li>${toolLink(t)}</li>`).join('')}</ul><p style="margin-top:.8rem;"><strong>Existing .LLab™ IP it connects to</strong></p><ul>${eli.existing[p.n].map((k) => `<li>${linkOf(k)}</li>`).join('')}</ul></div>`;
+  return `<div class="esl-card" id="pillar-${p.n}"><p class="esl-num">${p.n}</p><h3>${esc(p.name)}</h3><p><em>${esc(p.question)}</em></p><p class="esl-kick" style="margin-top:.8rem;">${mine.length} new tool${mine.length === 1 ? '' : 's'} · ${eli.existing[p.n].length} connected</p></div>`;
 }).join('');
 const matrix = `<div class="esl-scroll"><table class="esl-matrix"><thead><tr><th>Pillar</th>${PHASES.map((p) => `<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>${eli.pillars.map((p) => `<tr><th>${p.n} · ${esc(p.name)}</th>${PHASES.map((ph, i) => {
   const items = [...eli.tools.filter((t) => t.pillar === p.n && t.phase === i).map(toolLink), ...eli.existing[p.n].filter((k) => (products.get(k)?.phase || PHASES[libTools.get(k)?.phase]) === ph).map(linkOf)];
@@ -135,22 +134,12 @@ const toolCards = eli.tools.map((t) => {
           <span class="esl-tag">${esc(t.kind)}</span><span class="esl-tag">Co.LLab™ IP</span>
           <p class="eli-purpose">${esc(t.purpose)}</p>
           <p class="eli-who"><b>For</b> ${esc(t.audience)}</p>
-          <details class="cb-more"><summary>How it works</summary>
-          <dl>
-            <dt>Method</dt><dd>${esc(t.methodology)}</dd>
-            <dt>Format</dt><dd>${t.nodes.filter((x) => x[0] === 's').length} ratings and ${t.nodes.filter((x) => x[0] === 't').length} written answers across The IV Phases™, ending with one dated commitment; analyzed in your Member Portal™.</dd>
-            <dt>You measure</dt><dd>${esc(t.measures)}</dd>
-            <dt>Builds on</dt><dd><ul>${t.related.map((k) => `<li>${linkOf(k)} (${esc(products.get(k).price_display)})</li>`).join('')}</ul></dd>
-          </dl>
-          </details>
           <div class="hero-cta-row">
             <a class="pill pill--solid" href="all-products.html#ip-${t.key}">${products.get(t.key).payment_link ? `Buy · ${esc(products.get(t.key).price_display)}` : 'Available soon'} <span class="arrow">→</span></a>
             <a class="pill" href="products.html#compare">Or with Membership</a>
           </div>
         </article>`;
 }).join('');
-const implementation = eli.implementation.map(([ph, when, verb, copy]) => `<div class="esl-card"><p class="esl-kick">${esc(when)}</p><h3>${esc(verb)} · ${esc(ph)}</h3><p>${esc(copy)}</p></div>`).join('');
-const facilitation = eli.facilitation.map(([h, c]) => `<div class="esl-card"><p class="esl-kick">${esc(h)}</p><p>${esc(c)}</p></div>`).join('');
 const access = eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('');
 const methodUse = `<ul class="method-chips method-chips--count">${esl.methodologies.map((m) => { const used = eli.tools.filter((t) => t.methods.includes(m.key)).length; return `<li title="${esc(m.contributes)}"><a href="enterprise-systems-library.html#method-${m.key}">${esc(m.name)}</a>${used ? ` <span>${used} tool${used === 1 ? '' : 's'}</span>` : ''}</li>`; }).join('')}</ul>`;
 
@@ -158,12 +147,9 @@ const collectionTitle = 'Enterprise Leadership Infrastructure™';
 const collectionMain = `<main>${hero('The .LLab™ · IP Collection', `Enterprise Leadership <strong>Infrastructure™.</strong>`,
   `Leadership, talent, teams and organizational development: five pillars, The IV Phases™, ${n} interactive tools.`,
   `<a class="pill pill--solid" href="#tools">See the ${n} tools <span class="arrow">→</span></a><a class="pill" href="#pillars">The five pillars</a><a class="pill" href="#matrix">Pillars × Phases</a><a class="pill" href="enterprise.html">For organizations</a>`)}
-${band('architecture', 'Where it sits', 'Six levels. <strong>One architecture.</strong>', `<div class="esl-grid3">${hierarchy}</div>`, 'Enterprise Leadership Infrastructure™ is Level 3: the IP itself. The .LLab™ is where it is developed, accessed and applied; Enterprise Implementation is where it is brought into organizations.')}
-${band('pillars', 'The five strategic pillars', 'Five dimensions. <strong>Not five products.</strong>', `<div class="esl-grid5">${pillarCards}</div>`, 'Each pillar is a strategic dimension of the same enterprise. The tools below are mapped to a pillar and a phase so you build in order.')}
-${band('matrix', 'The IV Phases™ mapping', 'Every tool, <strong>in its pillar and phase.</strong>', matrix, 'New tools in this collection and existing .LLab™ IP, together. Start in Phase I in the pillar where your enterprise is weakest.')}
-${band('tools', `The collection · ${n} tools`, 'Usable now, <strong>connected to your own answers.</strong>', `<div class="esl-grid2 eli-tools">${toolCards}</div>`, 'Each tool is a guided quest in your Member Portal™, analyzed against The IV Phases™. Retake it to compare.')}
-${band('implementation', 'Organizational implementation guide', 'Twenty-six weeks, <strong>four phases.</strong>', `<div class="esl-grid4">${implementation}</div>`, 'The sequence The Co.LLab™ uses in enterprise engagements. A leadership team can follow it on its own with an Enterprise tier.')}
-${band('facilitation', 'Team facilitation format', 'One hour. <strong>One decision.</strong>', `<div class="esl-grid5">${facilitation}</div>`, 'For any tool used with a team. The facilitator works from the spread of ratings, never the average, and from the enterprise, never the person.')}
+${band('pillars', 'The five strategic pillars', 'Five dimensions. <strong>Not five products.</strong>', `<div class="esl-grid5">${pillarCards}</div>`, 'Five dimensions of one enterprise.')}
+${band('matrix', 'The IV Phases™ mapping', 'Every tool, <strong>in its pillar and phase.</strong>', matrix, 'Start in Phase I, in your weakest pillar.')}
+${band('tools', `The collection · ${n} tools`, 'Usable now, <strong>connected to your own answers.</strong>', `<div class="esl-grid2 eli-tools">${toolCards}</div>`, 'Each tool is a guided quest in your Member Portal™. The method, measures and analysis are inside.')}
 ${band('methodologies', 'Established methodologies', 'Proven methods, <strong>applied inside The IV Phases™.</strong>', `${methodUse}${attribution}`)}
 ${band('membership', 'Access', 'Preview, practise, <strong>apply.</strong>', `<div class="esl-grid4">${access}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="login.html#join">Join free <span class="arrow">→</span></a><a class="pill" href="products.html#compare">Compare Membership and the Library Card</a><a class="pill" href="enterprise.html#engagements">Enterprise tiers</a></div>`)}
   <section class="next-links" aria-label="Continue">
@@ -182,10 +168,10 @@ const termLabel = (m) => (m >= 1200 ? 'Life of the enterprise' : `${m} months`);
 const engagements = eli.engagements.map((e) => { const t = tiers.get(e.letter); return `<div class="esl-card" id="engagement-${e.letter.toLowerCase()}"><p class="esl-kick">Tier ${t.rank} · ${esc(e.phases)}</p><p class="esl-num" style="margin-top:.4rem;">${e.letter}</p><h3>${esc(e.name)}</h3><p class="esl-num" style="font-size:1.8rem;">${esc(t.price_display)}</p><p><strong>${esc(t.people_label || `Up to ${t.people} people`)} · ${esc(termLabel(t.term_months))}</strong></p><p style="margin-top:.6rem;">${esc(e.copy)}</p>${ul(e.includes)}<div class="hero-cta-row" style="margin-top:1rem;"><a class="pill pill--solid" href="${t.payment_link}" target="_blank" rel="noopener">Order <span class="arrow">→</span></a><a class="pill" href="${INQUIRY}">Talk to us first</a></div></div>`; }).join('');
 const entTitle = 'The Co.LLab™ Enterprise';
 const entMain = `<main>${hero('Strategic Partnership™ · The Co.LLab™ Enterprise', `Leadership infrastructure, <strong>built into your organization.</strong>`,
-  `The Co.LLab™ brings Enterprise Leadership Infrastructure™ into organizations to develop leaders, teams, talent and the systems that let an enterprise keep its value through growth and transition.`,
+  `Leaders, teams, talent and systems: built in, so your enterprise keeps its value through every transition.`,
   `<a class="pill pill--solid" href="${INQUIRY}">Start an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="#engagements">The four engagements</a><a class="pill" href="#ownership">Ownership &amp; use</a>`)}
 ${band('engagements', 'Four engagement categories', 'Assess. Develop. Lead. <strong>Preserve.</strong>', `<div class="esl-grid4">${engagements}</div>`, esc(eli.pricing._note))}
-${band('ip', 'The IP behind the work', 'The .LLab™ develops the IP. <strong>Enterprise applies it.</strong>', `<div class="esl-grid5">${eli.pillars.map((p) => `<div class="esl-card"><p class="esl-num">${p.n}</p><h3><a href="enterprise-leadership-infrastructure.html#pillar-${p.n}">${esc(p.name)}</a></h3><p><em>${esc(p.question)}</em></p></div>`).join('')}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill" href="enterprise-leadership-infrastructure.html">Explore the IP collection <span class="arrow">→</span></a><a class="pill" href="enterprise-architecture.html">Strategic Enterprise Architecture</a></div>`, 'Every engagement uses the same five pillars, IV Phases™ and tools members use in The .LLab™, applied by The Co.LLab™ with your executives, leadership teams, managers and employees.')}
+${band('ip', 'The IP behind the work', 'The .LLab™ develops the IP. <strong>Enterprise applies it.</strong>', `<div class="esl-grid5">${eli.pillars.map((p) => `<div class="esl-card"><p class="esl-num">${p.n}</p><h3><a href="enterprise-leadership-infrastructure.html#pillar-${p.n}">${esc(p.name)}</a></h3><p><em>${esc(p.question)}</em></p></div>`).join('')}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill" href="enterprise-leadership-infrastructure.html">Explore the IP collection <span class="arrow">→</span></a><a class="pill" href="enterprise-architecture.html">Strategic Enterprise Architecture</a></div>`, 'The same five pillars, IV Phases™ and tools, applied with your people.')}
 ${band('ownership', 'Ownership and use', 'We own it. <strong>You use it.</strong>', `<div class="esl-grid4">${eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('')}</div><p class="esl-note">The Co.LLab™ owns Enterprise Leadership Infrastructure™ and every .LLab™ tool. Your enterprise uses them for the people and term of its tier, under <a href="ip-license.html" style="text-decoration:underline;">The Co.LLab IP™ License &amp; Terms of Use</a>. Ownership never transfers.</p>${attribution}`)}
 ${band('inquiry', 'Enterprise inquiry', 'Tell us where your <strong>enterprise is going.</strong>', `<div class="esl-grid3"><div class="esl-card"><p class="esl-kick">1 · Order</p><p>Choose a tier. Your tools are in your Member Portal™ the moment payment clears, with an email of first steps and a link to book your kickoff.</p></div><div class="esl-card"><p class="esl-kick">2 · Add your people</p><p>Enter their emails in your portal. Each person is emailed their access and first steps.</p></div><div class="esl-card"><p class="esl-kick">3 · Follow the phases</p><p>Each phase arrives by email when it is due, with the tools, the facilitation format and a working session to book. A written engagement agreement confirms scope and schedule.</p></div></div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="${INQUIRY}">Email an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="contact.html">Contact Us</a></div><p class="esl-note">Enterprise sits beside <a href="partnership.html" style="text-decoration:underline;">Partnership™</a> under Strategic Partnership™: Partnership builds The Co.LLab™ with us; Enterprise builds leadership infrastructure inside your enterprise. Individuals start with <a href="products.html" style="text-decoration:underline;">The .LLab™</a>.</p>`)}
   <section class="next-links" aria-label="Continue">

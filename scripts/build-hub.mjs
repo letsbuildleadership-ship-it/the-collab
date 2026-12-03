@@ -178,8 +178,7 @@ const tile = (o, i) => {
             <p class="fx-line">${esc(o.line)}</p>
             <h3>${esc(o.name)}</h3>
             <p class="fx-tag">${esc(o.tag)}</p>
-            ${o.meta ? `<p class="fx-meta">${esc(o.meta)}</p>` : ''}
-            ${o.peek || ''}
+            ${o.peek ? o.peek.replace('<div class="fx-peek-body">', `<div class="fx-peek-body">${o.meta ? `<p class="fx-meta">${esc(o.meta)}</p>` : ''}`) : (o.meta ? `<p class="fx-meta">${esc(o.meta)}</p>` : '')}
             <div class="fx-buy"><span class="fx-price">${esc(o.price)}</span>${o.buttons}</div>
           </div>
         </article>`;
@@ -249,14 +248,13 @@ ${mapHtml}
     <div class="wrap">
       <p class="eyebrow">How the IP works in The .LLab™</p>
       <h2 class="headline" style="margin-top:1.25rem; max-width:26ch;">The IP is the method. <strong>The .LLab™ is where you work it.</strong></h2>
-      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Each product is a proprietary methodology and tool. The .LLab Membership™ is the platform: it analyzes what you enter and shows you how to strengthen your enterprise, across The IV Phases™.</p>
+      <p class="subhead" style="margin-top:1rem; max-width:62ch;">Membership is the platform: it analyzes what you enter and shows you how to strengthen your enterprise.</p>
       <div class="hub-how-grid">
-        <div><h3>On its own</h3><p>Buy any product to keep: the licensed fillable PDF, its guided quest in your Member Portal and the Infrastructure Analysis™ of your own answers to it.</p></div>
-        <div><h3>Together, inside The .LLab™</h3><p>Every finished quest adds to one private record: Phase Readiness across The IV Phases™, your next step in each phase, your Legacy Statement, 30, 90 and 365-day check-ins, comparisons with your earlier runs, and the mission, vision, purpose and values you already wrote offered back in the next IP that asks for them.</p></div>
-        <div><h3>Included or separate</h3><p><strong>Included with The .LLab Membership™:</strong> The IV Phases™ IP (${fourKeys.size}), ${ELI} (${prods.filter(isEli).length}) and ${BUILD} (${prods.filter(isBuild).length - 1} parts and the complete collection), plus the Infrastructure Analysis™. <strong>Separate purchases:</strong> The .LLab Creators™ and The .LLab Blueprint™ magazine. <strong>Partnership IP:</strong> included with Partnership™ levels, or buy it on its own. <strong>Free tools:</strong> open to everyone.</p></div>
+        <div><h3>On its own</h3><p>Buy to keep: the PDF, its guided quest and the analysis of your answers.</p></div>
+        <div><h3>Together, inside The .LLab™</h3><p>Every quest adds to one private record: Phase Readiness, your next step, check-ins and retake comparisons.</p></div>
+        <div><h3>Included or separate</h3><p>See the <a href="#families" style="text-decoration:underline;">family map</a>: each family shows what opens it.</p></div>
       </div>
-      <p class="fx-peek-note" style="margin-top:1.25rem;"><strong>Not sure where to start?</strong> <a href="enterprise-systems-library.html" style="text-decoration:underline;">The .LLab Enterprise Systems Library™</a> applies established methods inside The IV Phases™ in seven assessments, free to start in your portal, and points you to the products below that build on your own answers.</p>
-      <p class="fx-peek-note" style="margin-top:.75rem;">Every product below has a <strong>Look inside</strong> preview: what it is, where it sits in The IV Phases™, what is inside, two sample prompts and how you get it.</p>
+      <p class="fx-peek-note" style="margin-top:1.25rem;"><strong>Not sure where to start?</strong> Try <a href="enterprise-systems-library.html" style="text-decoration:underline;">The .LLab Enterprise Systems Library™</a>, free.</p>
     </div>
   </section>
 

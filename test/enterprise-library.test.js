@@ -67,12 +67,14 @@ test('third-party methods are attributed and never claimed; no certification is 
   assert.ok(!/\b(certified|accredited partner|official partner|guarantee|roi\b|return on)/i.test(main.replace(/not affiliated with, endorsed by or accredited by/, '')), 'no invented claims');
 });
 
-test('seven tools; each explains purpose, method, inputs, criteria, outputs and guidance on the page', () => {
+test('seven tools; the public card states the purpose, the method, inputs and criteria open inside the tool', () => {
   assert.equal(lib.tools.length, 7);
   for (const t of lib.tools) {
     const card = main.slice(main.indexOf(`id="${t.key}"`), main.indexOf('</article>', main.indexOf(`id="${t.key}"`)));
     assert.ok(card.length > 100, `${t.key} on the page`);
-    for (const dt of ['Purpose', 'Methodology', 'What you bring', 'Assessment criteria', 'What you get', 'Put it to work']) assert.ok(card.includes(`<dt>${dt}</dt>`), `${t.key}: ${dt}`);
+    assert.ok(card.includes('<dt>Purpose</dt>'), `${t.key}: Purpose`);
+    for (const f of ['methodology', 'inputs', 'criteria', 'guidance']) assert.ok(t[f] && t[f].length, `${t.key}: ${f} kept in the source`);
+    if (!t.existing) assert.ok(quests.get(t.key).intro.includes(t.methodology) && quests.get(t.key).intro.includes(t.criteria), `${t.key}: method and criteria inside the tool`);
     for (const k of t.related) assert.ok(keys.has(k), `${t.key}: related ${k} is a real product`);
   }
 });
