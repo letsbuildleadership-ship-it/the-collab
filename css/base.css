@@ -2884,3 +2884,27 @@ main > section.hub-map { padding: clamp(2rem, 5vw, 3.5rem) 0; }
   .hub-fam-facts { flex-direction: column; gap: .1rem; font-size: .8rem; }
   .hub-fam-access { font-size: .7rem; padding: .2rem .5rem; }
 }
+/* Problem → What we do: the one-line positioning pair (replaces the long problem/solution paragraphs) */
+.ps-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: .9rem; margin: 0 0 1.25rem; }
+.ps-card { padding: 1.2rem 1.3rem; border-radius: 16px; border: 1px solid var(--hairline-strong); background: rgba(19,37,25,.7); }
+.ps-card p { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.4; color: #fff; font-weight: 400; }
+.ps-card .ps-k { margin-bottom: .55rem; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+.ps-card--s { border-color: #ff6a2e; background: linear-gradient(150deg, rgba(255,46,18,.22), rgba(255,106,46,.05)); box-shadow: 0 0 24px -8px rgba(255,96,46,.6); }
+.ps-card--s .ps-k { color: #ff6a2e; }
+.ps-arrow { align-self: center; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid #ff6a2e; color: #ff6a2e; font-weight: 700; }
+@media (max-width: 720px) { .ps-pair { grid-template-columns: minmax(0, 1fr); } .ps-arrow { justify-self: center; transform: rotate(90deg); } }
+/* Method tiles and the free-to-enterprise ladder (The .LLab™) */
+.method-chips { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.method-chips li { padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgba(255,106,46,.55); background: rgba(255,46,18,.1); color: #fff; font-weight: 700; font-size: .88rem; }
+.ladder { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; align-items: end; }
+.ladder li { position: relative; display: flex; flex-direction: column; gap: .4rem; padding: 1.1rem 1rem; border-radius: 14px; background: #132519; border: 1px solid rgba(255,96,46,.34); border-top: 4px solid #ff2e12; }
+.ladder li:nth-child(1) { min-height: 11rem; } .ladder li:nth-child(2) { min-height: 12.5rem; } .ladder li:nth-child(3) { min-height: 14rem; } .ladder li:nth-child(4) { min-height: 15.5rem; } .ladder li:nth-child(5) { min-height: 17rem; background: linear-gradient(160deg, rgba(255,46,18,.24), #132519); }
+.ladder-no { font-size: 1.6rem; font-weight: 300; color: #ff6a2e; line-height: 1; }
+.ladder-k { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+.ladder b { font-size: 1.05rem; font-weight: 600; color: #fff; }
+.ladder-d { font-size: .92rem; color: var(--paper); line-height: 1.4; }
+.ladder a { margin-top: auto; font-weight: 700; font-size: .9rem; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.ladder-aside { margin-top: 1rem; font-size: .92rem; font-weight: 600; color: #fff; }
+.ladder-aside span { margin-right: .4rem; padding: .15rem .55rem; border-radius: 999px; border: 1px dashed var(--hairline-strong); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+.ladder-aside a { color: #fff; text-decoration: underline; }
+@media (max-width: 900px) { .ladder { grid-template-columns: minmax(0, 1fr); } .ladder li { min-height: 0 !important; } }
