@@ -81,6 +81,17 @@ export const MENU = [
   ] },
 ];
 
+// Every dropdown section is alphabetical, by the name shown, ignoring a leading "The" and the
+// .LLab / Co.LLab brand prefix (otherwise nearly every item would sort under T).
+const sortKey = (it) => (it[2] || it[1]).replace(/^The\s+/i, '').replace(/^(\.LLab|Co\.LLab\+?)(™)?\s*/i, '').replace(/^The\s+/i, '').toLowerCase();
+for (const g of MENU) {
+  if (!g.items) continue;
+  const out = []; let run = [];
+  const flush = () => { out.push(...run.sort((a, b) => sortKey(a).localeCompare(sortKey(b)))); run = []; };
+  for (const it of g.items) { if (typeof it === 'string') { flush(); out.push(it); } else run.push(it); }
+  flush(); g.items = out;
+}
+
 // Footer: secondary links only (the full site index is the top menu).
 // [page(#hash), label]; a page starting with mailto:/https: is used as-is.
 export const FOOTER = [
