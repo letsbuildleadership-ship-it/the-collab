@@ -40,7 +40,7 @@ function buildIndex() {
     if (p.stripe_price_id) byPriceId.set(p.stripe_price_id, p.key);
   }
 
-  // Partner-only IP (one per phase): granted by Partnership tiers, and sold
+  // Partnership IP (one per phase): granted by Partnership tiers, and sold
   // on its own once it has a Stripe price. Not opened by Membership.
   for (const p of registry.partner_ip || []) {
     byKey.set(p.key, { ...p, kind: 'partner-ip' });

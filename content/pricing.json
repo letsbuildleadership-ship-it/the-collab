@@ -745,7 +745,7 @@
       "description": "The full Blueprint™ magazine series: Welcome + all of The IV Phases™, in one edition."
     }
   ],
-  "_partner_ip_readme": "Partner-only IP for the Omnidirectional Enterprise™ Partnership: one product per phase, granted cumulatively by tier (see each tier's grants). Also sold on its own once a stripe_price_id and payment_link are added. Never opened by The .LLab Membership™.",
+  "_partner_ip_readme": "Partnership IP for the Omnidirectional Enterprise™ Partnership: one product per phase, granted cumulatively by tier (see each tier's grants). Also sold on its own once a stripe_price_id and payment_link are added. Never opened by The .LLab Membership™.",
   "partner_ip": [
     {
       "key": "legacy-foundations-framework",
@@ -855,7 +855,7 @@
       "includes_eligible_releases": true,
       "engagement": null,
       "benefits": [
-        "The .LLab Legacy Foundations Framework™, licensed to keep (1 partner-only product)",
+        "The .LLab Legacy Foundations Framework™, licensed to keep (1 Partnership IP product)",
         "All IV Phases™, licensed to keep",
         "1 year of The .LLab Membership™, The .LLab Library Card™ and The .LLab Journal™, with every new release while you’re a member"
       ],
@@ -930,7 +930,7 @@
       "includes_eligible_releases": true,
       "engagement": null,
       "benefits": [
-        "Everything in Partner, plus The .LLab Legacy Infrastructure Plan™, licensed to keep (1 partner-only product)",
+        "Everything in Partner, plus The .LLab Legacy Infrastructure Plan™, licensed to keep (1 Partnership IP product)",
         "All IV Phases™, licensed to keep",
         "2 years of The .LLab Membership™, The .LLab Library Card™ and The .LLab Journal™, with every new release while you’re a member"
       ],
@@ -1006,7 +1006,7 @@
       "includes_eligible_releases": true,
       "engagement": null,
       "benefits": [
-        "Everything in Strategic, plus The .LLab Legacy Operating Systems Manual™, licensed to keep (1 partner-only product)",
+        "Everything in Strategic, plus The .LLab Legacy Operating Systems Manual™, licensed to keep (1 Partnership IP product)",
         "All IV Phases™, licensed to keep",
         "3 years of The .LLab Membership™, The .LLab Library Card™ and The .LLab Journal™, with every new release while you’re a member"
       ],
@@ -1083,7 +1083,7 @@
       "includes_eligible_releases": true,
       "engagement": null,
       "benefits": [
-        "Everything in Enterprise, plus The .LLab Legacy Preservation Vault™, licensed to keep (1 partner-only product)",
+        "Everything in Enterprise, plus The .LLab Legacy Preservation Vault™, licensed to keep (1 Partnership IP product)",
         "All IV Phases™, licensed to keep",
         "Lifetime of The .LLab Membership™, The .LLab Library Card™ and The .LLab Journal™, with every new release while you’re a member"
       ],

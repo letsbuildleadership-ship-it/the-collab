@@ -218,7 +218,7 @@ ${lb(68, P.tiers[1].price, tl(P.tiers[1]))}
 ${lb(80, P.tiers[2].price, tl(P.tiers[2]))}
 ${lb(96, P.tiers[3].price, `<b>${P.tiers[3].label}</b> · ${P.tiers[3].verb}: ${P.tiers[3].econ.charAt(0).toLowerCase()}${P.tiers[3].econ.slice(1, -1)}`)}
 </div>
-<div class="note" style="margin-top:10px"><b>Partnership™ is the whole ladder in one purchase.</b> Every IV Phases™ product, plus Membership, Library Card and Journal for the term, and a partner-only product. Seats for ${P.tiers.map((t) => t.seats).join(', ')}. Internal-use license; results depend on how you apply it.</div>`);
+<div class="note" style="margin-top:10px"><b>Partnership™ is the whole ladder in one purchase.</b> Every IV Phases™ product, plus Membership, Library Card and Journal for the term, and a Partnership IP product. Seats for ${P.tiers.map((t) => t.seats).join(', ')}. Internal-use license; results depend on how you apply it.</div>`);
 
 const T = P.tiers;
 const tc = (tn, pr, term, hl, items) => `<div class="tc"><div class="hd"><span class="tn2">${tn}</span><span class="pill">${term}</span></div><div class="pr">${pr}</div><div class="hl">${hl}</div><ul>${items.map((i) => `<li><span>${i}</span></li>`).join('')}</ul></div>`;
@@ -228,18 +228,18 @@ const all9 = '<b>Every IV Phases™ product</b>, licensed to keep';
 const p7 = () => pg(K('Partnership'), 'Four levels. <b>One legacy.</b>', `
 <p class="lead" style="margin-bottom:10px">One purchase, with seats for your team. Each level includes everything in the level before it.</p>
 <div class="stps grow" style="gap:10px">
-${tc(T[0].label, T[0].price, T[0].term, T[0].line, [`<b>${T[0].partnerIp}</b>, partner-only, licensed to keep`, all9, 'The .LLab Infrastructure Roadmap™, a bonus product', mem(T[0].termShort), rel(T[0].termShort)])}
-${tc(T[1].label, T[1].price, T[1].term, T[1].line, [`Everything in ${T[0].label}, plus <b>${T[1].partnerIp}</b>, partner-only, licensed to keep`, all9, mem(T[1].termShort), rel(T[1].termShort), `${T[1].seats} individual access seats`])}
+${tc(T[0].label, T[0].price, T[0].term, T[0].line, [`<b>${T[0].partnerIp}</b>, Partnership IP, licensed to keep`, all9, 'The .LLab Infrastructure Roadmap™, a bonus product', mem(T[0].termShort), rel(T[0].termShort)])}
+${tc(T[1].label, T[1].price, T[1].term, T[1].line, [`Everything in ${T[0].label}, plus <b>${T[1].partnerIp}</b>, Partnership IP, licensed to keep`, all9, mem(T[1].termShort), rel(T[1].termShort), `${T[1].seats} individual access seats`])}
 </div>`);
 const p7a = () => pg(K('Partnership'), 'Four levels. <b>One legacy.</b>', `
 <div class="stps grow" style="gap:10px">
-${tc(T[2].label, T[2].price, T[2].term, T[2].line, [`Everything in ${T[1].label}, plus <b>${T[2].partnerIp}</b>, partner-only, licensed to keep`, all9, mem(T[2].termShort), rel(T[2].termShort), `${T[2].seats} individual access seats`])}
-${tc(T[3].label, T[3].price, T[3].term, T[3].line, [`Everything in ${T[2].label}, plus <b>${T[3].partnerIp}</b>, partner-only, licensed to keep`, all9, mem('life, never expiring'), rel('life'), `${T[3].seats} individual access seats`, `Recognition in your account as an ${T[3].label} Partner™`])}
+${tc(T[2].label, T[2].price, T[2].term, T[2].line, [`Everything in ${T[1].label}, plus <b>${T[2].partnerIp}</b>, Partnership IP, licensed to keep`, all9, mem(T[2].termShort), rel(T[2].termShort), `${T[2].seats} individual access seats`])}
+${tc(T[3].label, T[3].price, T[3].term, T[3].line, [`Everything in ${T[2].label}, plus <b>${T[3].partnerIp}</b>, Partnership IP, licensed to keep`, all9, mem('life, never expiring'), rel('life'), `${T[3].seats} individual access seats`, `Recognition in your account as an ${T[3].label} Partner™`])}
 </div>`);
 const p7b = () => pg(K('Partnership'), 'Included in <b>every level.</b>', `
 <div class="stps grow">
 <div class="sp"><div class="no">1</div><div><b>Every IV Phases™ IP</b><span>Every IV Phases™ product, licensed to keep.</span></div></div>
-<div class="sp"><div class="no">2</div><div><b>A partner-only framework</b><span>One for your level, found nowhere else.</span></div></div>
+<div class="sp"><div class="no">2</div><div><b>A Partnership IP framework</b><span>One for your level, licensed to keep.</span></div></div>
 <div class="sp"><div class="no">3</div><div><b>The .LLab Membership™, The .LLab Library Card™ and The .LLab Journal™</b><span>For the term, with every new release while you are a member.</span></div></div>
 </div>
 <div class="note" style="margin-top:12px"><b>One-time purchase.</b> No subscription and no automatic charges. A license for internal enterprise use. Results depend on how each enterprise applies it.</div>
