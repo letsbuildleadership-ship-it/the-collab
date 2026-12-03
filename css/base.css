@@ -2662,6 +2662,13 @@ font font { background: none !important; box-shadow: none !important; }
   .site-header .nav-links { gap: clamp(0.55rem, 0.8vw, 1.4rem); }
   .site-header .nav-links > li > a, .site-header .nav-links > li > .nav-more-toggle { letter-spacing: 0.02em; }
 }
+/* 1380-1599px: the full desktop menu was ~27px wider than the room beside the wordmark (page scrolled sideways); tighten it there */
+@media (min-width: 1380px) and (max-width: 1599px) {
+  .site-header .wrap { max-width: none; padding-left: 1.25rem; padding-right: 1.25rem; gap: 1rem; }
+  .site-header .nav-links { gap: 0.5rem; }
+  .site-header .nav-links > li > a, .site-header .nav-links > li > .nav-more-toggle { letter-spacing: 0; font-size: 0.78rem; }
+  .site-header .nav-signin a { padding: 0.5em 0.9em; }
+}
 .fx-card[id^="ip-"] { scroll-margin-top: 9.5rem; }
 
 /* The Co.LLab™ Strategic Enterprise Architecture (pages/enterprise-architecture.html) */
