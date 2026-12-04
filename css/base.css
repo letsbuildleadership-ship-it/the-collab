@@ -2950,3 +2950,9 @@ main > section.hub-map { padding: clamp(2rem, 5vw, 3.5rem) 0; }
     calc(var(--grid-cell) * 4) calc(var(--grid-cell) * 4);
   background-position: center top;
 }
+
+/* Enterprise Creators cards: teaser + Coming Soon */
+.creator-cat { display:flex; flex-direction:column; }
+.creator-cat .creator-teaser { margin-top:.75rem; color:#fff; }
+.creator-cat .shop-soon { margin-top:auto; align-self:flex-start; }
+.creator-cat .creator-teaser + .shop-soon { margin-top:1rem; }
