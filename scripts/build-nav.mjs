@@ -138,6 +138,7 @@ export const FOOTER = [
     ['https://www.instagram.com/theco.llab_/', 'Instagram · @theco.llab_'],
     ['https://www.youtube.com/@wearethellab', 'YouTube · @wearethellab'],
     ['https://www.tiktok.com/@thec0.llab', 'TikTok · @thec0.llab'],
+    ['https://www.facebook.com/1430392103492249', 'Facebook · The Co.LLab™'],
   ] },
 ];
 
