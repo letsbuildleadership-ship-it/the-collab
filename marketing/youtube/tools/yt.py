@@ -38,10 +38,10 @@ out = f"{D}/{ITEM}.mp4"
 ff = subprocess.Popen([FFM, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
     "-i", f"{D}/{ITEM}.mp3", "-i", wav, "-filter_complex", "[1:a]volume=1.0,apad[v];[2:a]volume=0.16[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]",
     "-map", "0:v", "-map", "[a]", "-t", f"{end:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-threads", "1", "-preset", "veryfast",
-    "-x264-params", "rc-lookahead=10", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    "-x264-params", "rc-lookahead=10:ref=1:bframes=0", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 prev = None
 for i, b in enumerate(p["scenes"]):
-    big = cover(b["photo"], W, H, Z); layers, panel = layout(W, H, b)
+    big = cover(b["photo"], W, H, Z); _cache.clear(); import gc; gc.collect(); layers, panel = layout(W, H, b)
     nf = int(round((starts[i + 1] - starts[i]) * FPS)); dirx = 1 if i % 2 == 0 else -1
     for f in range(nf):
         t = f / nf; vw, vh = int(W * Z / (1 + 0.10 * t)), int(H * Z / (1 + 0.10 * t))

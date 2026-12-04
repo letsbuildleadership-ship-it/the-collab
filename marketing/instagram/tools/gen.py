@@ -79,12 +79,12 @@ def cover(slug, W, H, extra=1.0):
     a = np.clip((a - .5) * 1.15 + .5, 0, 1) * 0.95
     a = a * np.array([1.03, 1.0, .92])                          # warm, matches site grade
     # CINEMATIC v1: filmic S-curve, teal shadows / amber highlights, vignette
-    a = np.clip(a, 0, 1); a = a * a * (3 - 2 * a) * .55 + a * .45
+    a = np.clip(a, 0, 1).astype(np.float32); a = a * a * (3 - 2 * a) * .55 + a * .45
     lum = a.mean(axis=2, keepdims=True)
-    a = a + (1 - lum) * np.array([-.04, -.012, .05]) * 1.2 + lum * np.array([.065, .012, -.065])
-    h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]
-    v = 1 - .55 * (((xx / w - .5) ** 2 + (yy / h - .5) ** 2) * 2.2) ** 1.3
-    a = a * np.clip(v, .35, 1)[..., None]
+    a += (1 - lum) * np.array([-.048, -.0144, .06], np.float32) + lum * np.array([.065, .012, -.065], np.float32)
+    h, w = a.shape[:2]; yy, xx = np.ogrid[0:h, 0:w]; yy = (yy / h - .5).astype(np.float32); xx = (xx / w - .5).astype(np.float32)
+    v = 1 - .55 * ((xx ** 2 + yy ** 2) * 2.2) ** 1.3
+    a *= np.clip(v, .35, 1)[..., None]
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 _GRAIN = {}
@@ -250,11 +250,11 @@ def reel(item):
     mp4 = os.path.join(OUT, f"{rid}.mp4")
     ff = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
                            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "22", "-threads", "1", "-preset", "veryfast",
-                           "-x264-params", "rc-lookahead=10", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", mp4],
+                           "-x264-params", "rc-lookahead=10:ref=1:bframes=0", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", mp4],
                           stdin=subprocess.PIPE)
     prev = None
     for i, b in enumerate(beats):
-        big = cover(b.get("photo") or pick(item, i), W, H, Z)
+        big = cover(b.get("photo") or pick(item, i), W, H, Z); _cache.clear()
         layers, panel = layout(W, H, b)
         nf = int(durs[i] * FPS); dirx = 1 if i % 2 == 0 else -1
         for f in range(nf):
