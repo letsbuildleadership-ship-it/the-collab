@@ -1,0 +1,29 @@
+{
+  "notes": "Faceless YouTube Shorts with voiceover (stock ElevenLabs British narrator 'George'). Upload each once when YouTube is connected.",
+  "posts": [
+    {
+      "id": "yt01",
+      "title": "Every enterprise starts with a vision. Most lose it. #Shorts",
+      "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt01.mp4",
+      "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt01_thumb.jpg",
+      "status": "queued",
+      "yt_video_id": null
+    },
+    {
+      "id": "yt02",
+      "title": "What happens to your business the day you step away? #Shorts",
+      "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt02.mp4",
+      "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt02_thumb.jpg",
+      "status": "queued",
+      "yt_video_id": null
+    },
+    {
+      "id": "yt03",
+      "title": "If you run a small business, you are the system. #Shorts",
+      "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt03.mp4",
+      "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt03_thumb.jpg",
+      "status": "queued",
+      "yt_video_id": null
+    }
+  ]
+}

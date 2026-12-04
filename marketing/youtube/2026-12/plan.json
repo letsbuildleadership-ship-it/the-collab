@@ -1,0 +1,202 @@
+[
+  {
+    "id": "yt01",
+    "title": "Every enterprise starts with a vision. Most lose it.",
+    "audio": "https://assets.vidiq.com/voiceovers/c0055145-1a03-4e97-ae69-a5eaf0b51a65/56ba3dbc-895a-4f14-8a6f-bdab50891561.mp3",
+    "dur": 43.572,
+    "starts": [
+      0,
+      2.769,
+      4.18,
+      8.229,
+      13.793,
+      17.659,
+      23.223,
+      27.977,
+      33.541,
+      35.892,
+      40.647
+    ],
+    "scenes": [
+      {
+        "tag": "The Co.LLab™",
+        "h": "Every enterprise starts with a vision.",
+        "photo": "storefront-neon"
+      },
+      {
+        "h": "Most lose it.",
+        "big": true,
+        "photo": "the-path"
+      },
+      {
+        "h": "Not to a rival. Not to the market. To time.",
+        "photo": "track"
+      },
+      {
+        "h": "The founder carries it in their head. And heads don't scale.",
+        "photo": "in-the-dark"
+      },
+      {
+        "h": "So write it down. Build it into the place itself.",
+        "photo": "scaffolding"
+      },
+      {
+        "tag": "Phase I · Foundations",
+        "h": "Define it.",
+        "big": true,
+        "s": "Your mission, your values, your roles.",
+        "photo": "craft"
+      },
+      {
+        "tag": "Phase II · Planning & Management",
+        "h": "Plan it.",
+        "big": true,
+        "s": "The infrastructure that holds it all up.",
+        "photo": "infrastructure"
+      },
+      {
+        "tag": "Phase III · Operating Systems",
+        "h": "Live it.",
+        "big": true,
+        "s": "The systems your team runs every single day.",
+        "photo": "racks"
+      },
+      {
+        "tag": "Phase IV · Preservation",
+        "h": "Pass it on.",
+        "big": true,
+        "photo": "gateway"
+      },
+      {
+        "tag": "The IV Phases™",
+        "h": "Leadership infrastructure, from The Co.LLab™.",
+        "photo": "storefront"
+      },
+      {
+        "h": "Start free.",
+        "big": true,
+        "cta": "wearethellab.com",
+        "photo": "brand-mark"
+      }
+    ]
+  },
+  {
+    "id": "yt02",
+    "title": "What happens to your business the day you step away?",
+    "audio": "https://assets.vidiq.com/voiceovers/c0055145-1a03-4e97-ae69-a5eaf0b51a65/1bb0f0ba-c382-43ad-8f0b-83047c095e43.mp3",
+    "dur": 41.169,
+    "starts": [
+      0,
+      3.396,
+      6.478,
+      11.964,
+      17.215,
+      22.779,
+      26.828,
+      30.694,
+      36.336
+    ],
+    "scenes": [
+      {
+        "h": "Here is a question most owners would rather avoid.",
+        "photo": "in-the-dark"
+      },
+      {
+        "h": "What happens to your business the day you step away?",
+        "big": true,
+        "photo": "the-path"
+      },
+      {
+        "h": "If the honest answer is “I'm not quite sure,” the business isn't finished yet.",
+        "photo": "scaffolding"
+      },
+      {
+        "tag": "The Co.LLab™",
+        "h": "Leadership infrastructure, licensed as intellectual property.",
+        "photo": "storefront"
+      },
+      {
+        "tag": "The IV Phases™",
+        "h": "Define it. Plan it. Live it. Pass it on.",
+        "photo": "infrastructure"
+      },
+      {
+        "tag": "Omnidirectional Enterprise™ Partnership",
+        "h": "$5,000 to $50,000.",
+        "big": true,
+        "photo": "arch"
+      },
+      {
+        "h": "One payment. Licensed to keep. No subscription.",
+        "photo": "track"
+      },
+      {
+        "h": "A license for internal business use.",
+        "s": "Results depend on how each business applies it.",
+        "photo": "reliable-systems"
+      },
+      {
+        "h": "Your legacy. Your whole team.",
+        "big": true,
+        "cta": "wearethellab.com",
+        "photo": "gateway"
+      }
+    ]
+  },
+  {
+    "id": "yt03",
+    "title": "If you run a small business, you are the system.",
+    "audio": "https://assets.vidiq.com/voiceovers/c0055145-1a03-4e97-ae69-a5eaf0b51a65/8fd40332-2451-4a86-ab21-1dd8a7bdd3aa.mp3",
+    "dur": 31.556,
+    "starts": [
+      0,
+      3.553,
+      8.62,
+      12.408,
+      15.804,
+      20.48,
+      24.686,
+      27.272
+    ],
+    "scenes": [
+      {
+        "tag": "For small business owners",
+        "h": "If you run a small business, you are the system.",
+        "photo": "booth"
+      },
+      {
+        "h": "Every decision, every answer, every hand-off runs straight through you.",
+        "photo": "scaffolding"
+      },
+      {
+        "h": "That works perfectly well. Until the day it doesn't.",
+        "photo": "in-the-dark"
+      },
+      {
+        "tag": "The .LLab™",
+        "h": "A library of leadership infrastructure.",
+        "photo": "racks"
+      },
+      {
+        "h": "Workbooks, assessments, operating systems and succession plans.",
+        "photo": "craft"
+      },
+      {
+        "h": "16 tools are free. The rest begin at $20.",
+        "big": true,
+        "photo": "amber"
+      },
+      {
+        "h": "Start with one. Build from there.",
+        "photo": "the-path"
+      },
+      {
+        "tag": "The .LLab™ from The Co.LLab™",
+        "h": "Start free.",
+        "big": true,
+        "cta": "wearethellab.com",
+        "photo": "storefront-neon"
+      }
+    ]
+  }
+]
