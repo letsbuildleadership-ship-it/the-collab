@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # v2: every text slide/scene sits on a site photo (frosted panel for the text). A slide may set "photo": "<slug>".
 RAW = "https://raw.githubusercontent.com/letsbuildleadership-ship-it/the-collab/main/"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+# Owner rule: never use assets/img/brand/storefront-neon.jpg (orange neon sign) or stage.jpg.
 PHOTOS = {  # slug -> (path, focus x, focus y); stage.jpg excluded (people photo, needs consent for ads)
     "scaffolding": ("assets/img/editorial/scaffolding.jpg", .5, .4), "storefront": ("assets/img/editorial/storefront.jpg", .5, .45),
     "track": ("assets/img/editorial/track.jpg", .5, .56), "racks": ("assets/img/editorial/racks.jpg", .4, .62),
@@ -15,10 +16,9 @@ PHOTOS = {  # slug -> (path, focus x, focus y); stage.jpg excluded (people photo
     "craft": ("assets/img/photography/craft.jpg", .5, .5), "gateway": ("assets/img/photography/gateway.jpg", .5, .5),
     "resilience": ("assets/img/photography/resilience.jpg", .5, .5), "brand-mark": ("assets/img/photography/brand-mark.jpg", .5, .5),
     "the-path": ("assets/img/photography/the-path.jpg", .55, .5), "infrastructure": ("assets/img/photography/infrastructure.jpg", .5, .5),
-    "ascension": ("assets/img/photography/ascension.jpg", .5, .5), "reliable-systems": ("assets/img/photography/reliable-systems.jpg", .5, .5),
-    "storefront-neon": ("assets/img/brand/storefront-neon.jpg", .5, .5), "storefront-green": ("assets/img/brand/storefront-green.jpg", .5, .5),
+    "ascension": ("assets/img/photography/ascension.jpg", .5, .5), "reliable-systems": ("assets/img/photography/reliable-systems.jpg", .5, .5), "storefront-green": ("assets/img/brand/storefront-green.jpg", .5, .5),
 }
-ROTATION = ["scaffolding", "track", "storefront-neon", "gateway", "racks", "infrastructure", "the-path", "craft",
+ROTATION = ["scaffolding", "track", "gateway", "racks", "infrastructure", "the-path", "craft",
             "arch", "storefront", "ascension", "booth", "reliable-systems", "storefront-green", "resilience", "amber", "lake", "brand-mark"]
 ORANGE = (255, 89, 37); INK = (15, 29, 19)
 _img = {}

@@ -19,6 +19,7 @@ RAW = "https://raw.githubusercontent.com/letsbuildleadership-ship-it/the-collab/
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
+# Owner rule: never use assets/img/brand/storefront-neon.jpg (orange neon sign) or stage.jpg.
 # slug -> (path, focus x, focus y). stage.jpg is excluded: people photo, needs performer consent for ads.
 PHOTOS = {
     "scaffolding": ("assets/img/editorial/scaffolding.jpg", .5, .4), "storefront": ("assets/img/editorial/storefront.jpg", .5, .45),
@@ -30,12 +31,11 @@ PHOTOS = {
     "resilience": ("assets/img/photography/resilience.jpg", .5, .5), "brand-mark": ("assets/img/photography/brand-mark.jpg", .5, .5),
     "the-path": ("assets/img/photography/the-path.jpg", .55, .5), "infrastructure": ("assets/img/photography/infrastructure.jpg", .5, .5),
     "ascension": ("assets/img/photography/ascension.jpg", .5, .5), "reliable-systems": ("assets/img/photography/reliable-systems.jpg", .5, .5),
-    "in-the-dark": ("assets/img/photography/in-the-dark.jpg", .3, .7),
-    "storefront-neon": ("assets/img/brand/storefront-neon.jpg", .5, .5), "storefront-green": ("assets/img/brand/storefront-green.jpg", .5, .5),
+    "in-the-dark": ("assets/img/photography/in-the-dark.jpg", .3, .7), "storefront-green": ("assets/img/brand/storefront-green.jpg", .5, .5),
 }
 POOLS = {
     "Proprietary IP": ["craft", "racks", "storefront", "amber", "in-the-dark", "brand-mark"],
-    "Omnidirectional Enterprise": ["scaffolding", "storefront-neon", "infrastructure", "arch", "storefront-green", "reliable-systems"],
+    "Omnidirectional Enterprise": ["scaffolding", "infrastructure", "arch", "storefront-green", "reliable-systems"],
     "Leadership infrastructure": ["infrastructure", "ascension", "scaffolding", "resilience", "gateway", "track"],
     "Partnership": ["track", "gateway", "the-path", "arch", "scaffolding", "storefront"],
     "Free door": ["gateway", "the-path", "lake", "track"],

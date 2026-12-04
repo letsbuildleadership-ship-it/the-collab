@@ -21,7 +21,7 @@
       {
         "tag": "The Co.LLab™",
         "h": "Every enterprise starts with a vision.",
-        "photo": "storefront-neon"
+        "photo": "track"
       },
       {
         "h": "Most lose it.",
@@ -195,7 +195,7 @@
         "h": "Start free.",
         "big": true,
         "cta": "wearethellab.com",
-        "photo": "storefront-neon"
+        "photo": "infrastructure"
       }
     ]
   }
