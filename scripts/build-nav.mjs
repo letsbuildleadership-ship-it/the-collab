@@ -173,12 +173,17 @@ export function navHtml(here, isRoot) {
       out.push(`        <li class="${m.cls}">`);
       out.push(`          <button type="button" class="nav-more-toggle" aria-expanded="false" aria-controls="${m.id}"${inGroup ? ' data-current' : ''}>${esc(m.label)}</button>`);
       out.push(`          <ul class="nav-more-menu" id="${m.id}">`);
-      // Colour fade (orange to gold) restarts in every section, so long sections stay even.
+      // Colour fade (orange to gold): in The .LLab™ menu it restarts in every section so its long
+      // sections stay even; the other menus fade once from top to bottom.
       const sections = []; let cur = [];
       for (const it of m.items) { if (typeof it === 'string') { if (cur.length) sections.push(cur); cur = []; } else cur.push(it); }
       if (cur.length) sections.push(cur);
       const tone = new Map();
-      for (const sec of sections) sec.forEach((it, i) => tone.set(it, sec.length > 1 ? Math.round((i / (sec.length - 1)) * 100) : 0));
+      if (m.id === 'nav-more-menu') {
+        for (const sec of sections) sec.forEach((it, i) => tone.set(it, sec.length > 1 ? Math.round((i / (sec.length - 1)) * 100) : 0));
+      } else {
+        m.items.forEach((it, i) => { if (typeof it !== 'string') tone.set(it, Math.round(i * 7.5 * 10) / 10); });
+      }
       for (const it of m.items) {
         if (typeof it === 'string') { out.push(`            <li class="nav-more-head" aria-hidden="true">${esc(it)}</li>`); continue; }
         const [p, l, short] = it;
