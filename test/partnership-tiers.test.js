@@ -245,7 +245,7 @@ test("seat memberships end with the purchaser's term", async () => {
 
 const fs = require('fs');
 const path = require('path');
-const page = fs.readFileSync(path.join(__dirname, '..', 'pages', 'partnership.html'), 'utf8');
+const page = ['partnership.html', 'partnership-included.html'].map((f) => fs.readFileSync(path.join(__dirname, '..', 'pages', f), 'utf8')).join('\n');
 
 test('partnership page: one card per tier with the right price, payment link, seats, and session', () => {
   for (const t of pricing.registry.partnerships) {

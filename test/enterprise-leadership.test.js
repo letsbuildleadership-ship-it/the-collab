@@ -7,7 +7,7 @@ const pricing = require('../content/pricing.json');
 const { quests } = require('../netlify/functions/lib/quests.js');
 
 const page = fs.readFileSync('pages/enterprise-leadership-infrastructure.html', 'utf8');
-const ent = fs.readFileSync('pages/enterprise.html', 'utf8');
+const ent = ['enterprise', 'partnership-tiers', 'partnership-ownership'].map((f) => fs.readFileSync(`pages/${f}.html`, 'utf8')).join('\n');
 const productKeys = new Set(pricing.products.map((p) => p.key));
 
 test('five pillars with the exact names, and every tool mapped to a pillar and a phase', () => {
@@ -49,7 +49,7 @@ test('individual membership is not enterprise use; The Co.LLab™ owns the IP; E
   for (const html of [page, ent]) assert.doesNotMatch(html, /Enterprise License/);
   for (const e of ['Enterprise Assessment', 'Enterprise Development', 'Leadership &amp; Team Infrastructure', 'Enterprise Preservation']) assert.ok(ent.includes(e), e);
   const nav = fs.readFileSync('scripts/build-nav.mjs', 'utf8');
-  assert.match(nav, /label: 'Strategic Partnership™', id: 'nav-menu-partnership'[\s\S]*\['partnership', 'Partnership™', 'The \.LLab Partnership™'\][\s\S]*\['enterprise', 'The Co.LLab™ Enterprise'/);
+  assert.match(nav, /label: 'Strategic Partnership™', id: 'nav-menu-partnership'[\s\S]*\['partnership', 'The \.LLab Partnership™'\][\s\S]*\['enterprise', 'The Co.LLab™ Enterprise'/);
   assert.doesNotMatch(nav, /nav-menu-enterprise/);
   assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /pages\/enterprise\.html/);
 });
