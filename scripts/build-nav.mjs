@@ -136,6 +136,7 @@ export const FOOTER = [
   ] },
   { label: 'Follow', items: [
     ['https://www.instagram.com/theco.llab_/', 'Instagram · @theco.llab_'],
+    ['https://www.youtube.com/@wearethellab', 'YouTube · @wearethellab'],
   ] },
 ];
 
