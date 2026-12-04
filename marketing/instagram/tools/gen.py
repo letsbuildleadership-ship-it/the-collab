@@ -166,7 +166,8 @@ def layout(W, H, b, last_is_orange=True):
 
 def frost(bg, panel):
     x0, y0, x1, y1 = [int(v) for v in panel]
-    reg = bg.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(28))
+    reg = bg.crop((x0, y0, x1, y1)); sz = reg.size                 # blur at 1/4 res: same look, much faster
+    reg = reg.resize((sz[0] // 4, sz[1] // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(7)).resize(sz, Image.BILINEAR)
     reg = Image.blend(reg, Image.new("RGB", reg.size, INK), .58)
     mask = Image.new("L", reg.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, reg.width - 1, reg.height - 1), radius=34, fill=255)
     out = bg.copy(); out.paste(reg, (x0, y0), mask)
