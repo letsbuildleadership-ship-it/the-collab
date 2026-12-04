@@ -78,7 +78,27 @@ def cover(slug, W, H, extra=1.0):
     a = np.clip((a - lo) / max(hi - lo, 1e-3), 0, 1)
     a = np.clip((a - .5) * 1.15 + .5, 0, 1) * 0.95
     a = a * np.array([1.03, 1.0, .92])                          # warm, matches site grade
+    # CINEMATIC v1: filmic S-curve, teal shadows / amber highlights, vignette
+    a = np.clip(a, 0, 1); a = a * a * (3 - 2 * a) * .55 + a * .45
+    lum = a.mean(axis=2, keepdims=True)
+    a = a + (1 - lum) * np.array([-.04, -.012, .05]) * 1.2 + lum * np.array([.065, .012, -.065])
+    h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]
+    v = 1 - .55 * (((xx / w - .5) ** 2 + (yy / h - .5) ** 2) * 2.2) ** 1.3
+    a = a * np.clip(v, .35, 1)[..., None]
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+_GRAIN = {}
+def cine(im, k=0):
+    """Film grain + letterbox bars on a finished frame (cinematic look)."""
+    W, H = im.size
+    if (W, H) not in _GRAIN:
+        rng = np.random.default_rng(3)
+        _GRAIN[(W, H)] = [(rng.standard_normal((H // 2, W // 2)) * 9).astype(np.int16) for _ in range(4)]
+    g = _GRAIN[(W, H)][k % 4].repeat(2, 0).repeat(2, 1)[:H, :W, None]
+    a = np.clip(np.asarray(im).astype(np.int16) + g, 0, 255).astype(np.uint8)
+    bar = 70 if H == 1920 else 0
+    if bar: a[:bar] = 0; a[H - bar:] = 0
+    return Image.fromarray(a)
 
 def wrap(d, text, f, maxw):
     out = []
@@ -176,7 +196,7 @@ def frost(bg, panel):
 
 def chrome(im, W, H, right, progress=None):
     d = ImageDraw.Draw(im)
-    m = 72; top = 120 if H == 1920 else 64
+    m = 72; top = 150 if H == 1920 else 64
     if progress is not None:   # story-style segment bars
         n, i, f = progress; gap = 10; sw = (W - 2 * m - gap * (n - 1)) / n
         for j in range(n):
@@ -245,15 +265,15 @@ def reel(item):
             bg = frost(scrim(bg), panel)
             # hook readable on frame one; later beats animate in
             fr = compose(bg, layers, 9 if i == 0 else f / FPS, W, H, ("@theco.llab_", (n, i, t)))
-            if prev is not None and f < 9: fr = Image.blend(prev, fr, (f + 1) / 10)
+            if prev is not None and f < 14: fr = Image.blend(prev, fr, (f + 1) / 15)
             if f == nf - 1: prev = fr
-            ff.stdin.write(fr.tobytes())
+            ff.stdin.write(cine(fr, f).tobytes())
     ff.stdin.close(); ff.wait(); os.remove(wav)
     if ff.returncode: raise SystemExit(f"ffmpeg failed for {rid}")
     # cover: first beat fully revealed, no progress bars
     b0 = beats[0]; bg = cover(b0.get("photo") or pick(item, 0), W, H, 1.0)
     layers, panel = layout(W, H, b0)
-    compose(frost(scrim(bg), panel), layers, 9, W, H, ("@theco.llab_", None)).save(os.path.join(OUT, f"{rid}_cover.jpg"), quality=90)
+    cine(compose(frost(scrim(bg), panel), layers, 9, W, H, ("@theco.llab_", None))).save(os.path.join(OUT, f"{rid}_cover.jpg"), quality=90)
     return round(secs, 1)
 
 def carousel(item):
@@ -262,7 +282,7 @@ def carousel(item):
         bg = cover(s.get("photo") or pick(item, i - 1), W, H)
         layers, panel = layout(W, H, s)
         right = "Swipe →" if i == 1 else ("Link in bio" if i == len(slides) else f"{i:02d} / {len(slides):02d}")
-        im = compose(frost(scrim(bg), panel), layers, 9, W, H, (right, None))
+        im = cine(compose(frost(scrim(bg), panel), layers, 9, W, H, (right, None)))
         d = ImageDraw.Draw(im); d.text((72, H - 70), "wearethellab.com", font=font(28, "Bold"), fill=WHITE, anchor="ls")
         fn = f"{cid}_{i:02d}.jpg"; im.save(os.path.join(OUT, fn), quality=90); names.append(fn)
     return names
