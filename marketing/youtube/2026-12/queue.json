@@ -37,8 +37,10 @@
       "voice": "George",
       "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt04.mp4",
       "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt04_thumb.jpg",
-      "status": "queued",
-      "yt_video_id": null
+      "status": "published",
+      "yt_video_id": "6TEViq0_pQM",
+      "yt_url": "https://youtube.com/shorts/6TEViq0_pQM",
+      "published_at": "2026-12-04"
     },
     {
       "id": "yt05",
