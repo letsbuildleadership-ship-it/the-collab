@@ -6,24 +6,30 @@
       "title": "Every enterprise starts with a vision. Most lose it. #Shorts",
       "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt01.mp4",
       "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt01_thumb.jpg",
-      "status": "queued",
-      "yt_video_id": null
+      "status": "published",
+      "yt_video_id": "Ffe7uwI30q0",
+      "published_at": "2026-12-04",
+      "yt_url": "https://youtube.com/shorts/Ffe7uwI30q0"
     },
     {
       "id": "yt02",
       "title": "What happens to your business the day you step away? #Shorts",
       "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt02.mp4",
       "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt02_thumb.jpg",
-      "status": "queued",
-      "yt_video_id": null
+      "status": "published",
+      "yt_video_id": "dnin6R1bzpg",
+      "published_at": "2026-12-04",
+      "yt_url": "https://youtube.com/shorts/dnin6R1bzpg"
     },
     {
       "id": "yt03",
       "title": "If you run a small business, you are the system. #Shorts",
       "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt03.mp4",
       "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt03_thumb.jpg",
-      "status": "queued",
-      "yt_video_id": null
+      "status": "published",
+      "yt_video_id": "3vH98CgcNO0",
+      "published_at": "2026-12-04",
+      "yt_url": "https://youtube.com/shorts/3vH98CgcNO0"
     }
   ]
 }
