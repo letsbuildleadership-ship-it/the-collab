@@ -37,8 +37,8 @@ wav = f"{D}/{ITEM}_m.wav"; (upbeat if p.get("mood") == "upbeat" else music)(wav,
 out = f"{D}/{ITEM}.mp4"
 ff = subprocess.Popen([FFM, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
     "-i", f"{D}/{ITEM}.mp3", "-i", wav, "-filter_complex", "[1:a]volume=1.0,apad[v];[2:a]volume=0.16[m];[v][m]amix=inputs=2:duration=shortest:normalize=0[a]",
-    "-map", "0:v", "-map", "[a]", "-t", f"{end:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-threads", "1", "-preset", "veryfast",
-    "-x264-params", "rc-lookahead=10:ref=1:bframes=0", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    "-map", "0:v", "-map", "[a]", "-t", f"{end:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-maxrate", "560k", "-bufsize", "1120k", "-threads", "1", "-preset", "veryfast",
+    "-x264-params", "rc-lookahead=10:ref=1:bframes=0", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 prev = None
 for i, b in enumerate(p["scenes"]):
     big = cover(b["photo"], W, H, Z); _cache.clear(); import gc; gc.collect(); layers, panel = layout(W, H, b)
@@ -50,7 +50,7 @@ for i, b in enumerate(p["scenes"]):
         fr = compose(bg, layers, 9 if i == 0 else f / FPS, W, H, ("@theco.llab_", (n, i, t)))
         if prev is not None and f < 14: fr = Image.blend(prev, fr, (f + 1) / 15)
         if f == nf - 1: prev = fr
-        ff.stdin.write(cine(fr, f).tobytes())
+        ff.stdin.write(cine(fr, 0).tobytes())
 ff.stdin.close(); ff.wait(); os.remove(wav)
 b0 = p["scenes"][0]; layers, panel = layout(W, H, b0)
 cine(compose(frost(scrim(cover(b0["photo"], W, H)), panel), layers, 9, W, H, ("@theco.llab_", None))).save(f"{D}/{ITEM}_thumb.jpg", quality=90)

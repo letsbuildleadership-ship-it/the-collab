@@ -93,7 +93,7 @@ def cine(im, k=0):
     W, H = im.size
     if (W, H) not in _GRAIN:
         rng = np.random.default_rng(3)
-        _GRAIN[(W, H)] = [(rng.standard_normal((H // 2, W // 2)) * 9).astype(np.int16) for _ in range(4)]
+        _GRAIN[(W, H)] = [(rng.standard_normal((H // 2, W // 2)) * 4).astype(np.int16) for _ in range(4)]
     g = _GRAIN[(W, H)][k % 4].repeat(2, 0).repeat(2, 1)[:H, :W, None]
     a = np.clip(np.asarray(im).astype(np.int16) + g, 0, 255).astype(np.uint8)
     bar = 70 if H == 1920 else 0
@@ -249,7 +249,7 @@ def reel(item):
     wav = os.path.join(OUT, f"_{rid}.wav"); music(wav, secs, seed)
     mp4 = os.path.join(OUT, f"{rid}.mp4")
     ff = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "22", "-threads", "1", "-preset", "veryfast",
+                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-crf", "22", "-maxrate", "2400k", "-bufsize", "4800k", "-threads", "1", "-preset", "veryfast",
                            "-x264-params", "rc-lookahead=10:ref=1:bframes=0", "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", mp4],
                           stdin=subprocess.PIPE)
     prev = None
@@ -267,7 +267,7 @@ def reel(item):
             fr = compose(bg, layers, 9 if i == 0 else f / FPS, W, H, ("@theco.llab_", (n, i, t)))
             if prev is not None and f < 14: fr = Image.blend(prev, fr, (f + 1) / 15)
             if f == nf - 1: prev = fr
-            ff.stdin.write(cine(fr, f).tobytes())
+            ff.stdin.write(cine(fr, 0).tobytes())
     ff.stdin.close(); ff.wait(); os.remove(wav)
     if ff.returncode: raise SystemExit(f"ffmpeg failed for {rid}")
     # cover: first beat fully revealed, no progress bars

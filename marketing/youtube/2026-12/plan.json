@@ -198,5 +198,121 @@
         "photo": "infrastructure"
       }
     ]
+  },
+  {
+    "id": "yt04",
+    "mood": "upbeat",
+    "voice": "George",
+    "title": "Nobody builds alone.",
+    "audio": "https://assets.vidiq.com/voiceovers/c0055145-1a03-4e97-ae69-a5eaf0b51a65/1c2d19d8-0437-4be1-8015-40052f3d542c.mp3",
+    "dur": 34.168,
+    "starts": [
+      0,
+      4.441,
+      6.87,
+      12.826,
+      15.673,
+      20.193,
+      24.32,
+      28.447
+    ],
+    "scenes": [
+      {
+        "h": "Every great enterprise began as one person with an idea.",
+        "photo": "track"
+      },
+      {
+        "h": "But not one of them was built alone.",
+        "big": true,
+        "photo": "scaffolding"
+      },
+      {
+        "h": "Behind every founder: a team, a plan, and principles worth keeping.",
+        "photo": "infrastructure"
+      },
+      {
+        "tag": "The Co.LLab™",
+        "h": "That is leadership infrastructure.",
+        "photo": "arch"
+      },
+      {
+        "h": "Your thinking, written down, so others can carry it further.",
+        "photo": "the-path"
+      },
+      {
+        "tag": "The IV Phases™",
+        "h": "Define it. Plan it. Live it. Pass it on.",
+        "photo": "ascension"
+      },
+      {
+        "h": "Your vision deserves to outlive the day you started it.",
+        "big": true,
+        "photo": "gateway"
+      },
+      {
+        "h": "Nobody builds alone.",
+        "big": true,
+        "cta": "wearethellab.com",
+        "photo": "storefront"
+      }
+    ]
+  },
+  {
+    "id": "yt05",
+    "mood": "upbeat",
+    "voice": "Eric",
+    "title": "The best leaders make themselves optional.",
+    "audio": "https://assets.vidiq.com/voiceovers/c0055145-1a03-4e97-ae69-a5eaf0b51a65/77b1b9d6-59d0-43fc-85b8-4a1a6ed82563.mp3",
+    "dur": 33.411,
+    "starts": [
+      0,
+      2.586,
+      4.389,
+      6.896,
+      12.931,
+      17.058,
+      21.969,
+      27.22
+    ],
+    "scenes": [
+      {
+        "tag": "For leaders",
+        "h": "Here's a goal most leaders never set.",
+        "photo": "racks"
+      },
+      {
+        "h": "Make yourself optional.",
+        "big": true,
+        "photo": "infrastructure"
+      },
+      {
+        "h": "Not unimportant. Optional.",
+        "photo": "scaffolding"
+      },
+      {
+        "h": "Decisions, values and systems written down, so your team moves without waiting on you.",
+        "photo": "reliable-systems"
+      },
+      {
+        "h": "That's not losing control. That's building something that lasts.",
+        "photo": "track"
+      },
+      {
+        "tag": "The Co.LLab™",
+        "h": "How you lead, turned into infrastructure your enterprise runs on.",
+        "photo": "storefront"
+      },
+      {
+        "tag": "The IV Phases™",
+        "h": "Define it. Plan it. Live it. Pass it on.",
+        "photo": "ascension"
+      },
+      {
+        "h": "Build the business that runs beautifully, even on your day off.",
+        "big": true,
+        "cta": "wearethellab.com",
+        "photo": "the-path"
+      }
+    ]
   }
 ]
