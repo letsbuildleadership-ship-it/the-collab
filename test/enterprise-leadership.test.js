@@ -49,7 +49,7 @@ test('individual membership is not enterprise use; The Co.LLab™ owns the IP; E
   for (const html of [page, ent]) assert.doesNotMatch(html, /Enterprise License/);
   for (const e of ['Enterprise Assessment', 'Enterprise Development', 'Leadership &amp; Team Infrastructure', 'Enterprise Preservation']) assert.ok(ent.includes(e), e);
   const nav = fs.readFileSync('scripts/build-nav.mjs', 'utf8');
-  assert.match(nav, /label: 'Strategic Partnership™', id: 'nav-menu-partnership'[\s\S]*\['partnership', 'Partnership™'\][\s\S]*\['enterprise', 'The Co.LLab™ Enterprise'/);
+  assert.match(nav, /label: 'Strategic Partnership™', id: 'nav-menu-partnership'[\s\S]*\['partnership', 'Partnership™', 'The \.LLab Partnership™'\][\s\S]*\['enterprise', 'The Co.LLab™ Enterprise'/);
   assert.doesNotMatch(nav, /nav-menu-enterprise/);
   assert.match(fs.readFileSync('sitemap.xml', 'utf8'), /pages\/enterprise\.html/);
 });
