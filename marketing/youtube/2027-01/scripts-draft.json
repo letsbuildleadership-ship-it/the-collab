@@ -1,0 +1,182 @@
+{
+  "status": "draft: voiceovers not generated (vidIQ credits exhausted 2026-12-04). Next run: generate George voiceovers from 'say' lines (one scriptLines entry per scene), set audio/dur/starts, move into plan.json, render with yt.py, add to queue.",
+  "items": [
+    {
+      "id": "yt06",
+      "title": "Every enterprise starts with a vision. Most lose it.",
+      "voice": "George",
+      "mood": "upbeat",
+      "scenes": [
+        {
+          "h": "Every enterprise starts with a vision.",
+          "say": "Every enterprise starts with a vision.",
+          "photo": "track"
+        },
+        {
+          "h": "Most lose it.",
+          "big": true,
+          "say": "Most lose it.",
+          "photo": "in-the-dark"
+        },
+        {
+          "h": "Not to competitors. To the day the founder steps away.",
+          "say": "Not to competitors. To the day the founder steps away.",
+          "photo": "road"
+        },
+        {
+          "h": "When the thinking lives in one head, it leaves with that head.",
+          "say": "When the thinking lives in one head, it leaves with that head.",
+          "photo": "scaffolding"
+        },
+        {
+          "tag": "The Co.LLab™",
+          "h": "We call the fix leadership infrastructure.",
+          "say": "At The Co-Lab, we call the fix leadership infrastructure.",
+          "photo": "infrastructure"
+        },
+        {
+          "h": "Your vision, values and decisions, written down and built to be passed on.",
+          "say": "Your vision, values and decisions, written down and built to be passed on.",
+          "photo": "the-path"
+        },
+        {
+          "tag": "The IV Phases™",
+          "h": "Define it. Plan it. Live it. Pass it on.",
+          "say": "The Four Phases: Define it. Plan it. Live it. Pass it on.",
+          "photo": "ascension"
+        },
+        {
+          "h": "Keep the vision. Build what outlasts you.",
+          "big": true,
+          "say": "Keep the vision. Build what outlasts you.",
+          "photo": "gateway"
+        },
+        {
+          "h": "Start free.",
+          "big": true,
+          "cta": "wearethellab.com",
+          "say": "Start free at wearethellab dot com.",
+          "photo": "arch"
+        }
+      ]
+    },
+    {
+      "id": "yt07",
+      "title": "Count the questions only you can answer.",
+      "voice": "George",
+      "mood": "upbeat",
+      "scenes": [
+        {
+          "h": "Count the questions only you can answer.",
+          "say": "Count the questions only you can answer.",
+          "photo": "racks"
+        },
+        {
+          "h": "Every one of them is a bottleneck.",
+          "big": true,
+          "say": "Every one of them is a bottleneck.",
+          "photo": "booth"
+        },
+        {
+          "h": "Not because your team can't lead. Because the answers were never written down.",
+          "say": "Not because your team can't lead. Because the answers were never written down.",
+          "photo": "craft"
+        },
+        {
+          "tag": "The Co.LLab™",
+          "h": "That's what leadership infrastructure fixes.",
+          "say": "That's what leadership infrastructure fixes.",
+          "photo": "infrastructure"
+        },
+        {
+          "h": "Your principles, priorities and decisions, documented so your team can act on them.",
+          "say": "Your principles, priorities and decisions, documented so your team can act on them.",
+          "photo": "reliable-systems"
+        },
+        {
+          "tag": "The IV Phases™",
+          "h": "Define it. Plan it. Live it. Pass it on.",
+          "say": "The Four Phases: Define it. Plan it. Live it. Pass it on.",
+          "photo": "ascension"
+        },
+        {
+          "h": "Fewer questions waiting on you. More leaders around you.",
+          "say": "Fewer questions waiting on you. More leaders around you.",
+          "photo": "the-path"
+        },
+        {
+          "h": "Nobody builds alone.",
+          "big": true,
+          "say": "Nobody builds alone. That's The Co-Lab.",
+          "photo": "scaffolding"
+        },
+        {
+          "h": "Start free.",
+          "big": true,
+          "cta": "wearethellab.com",
+          "say": "Start free at wearethellab dot com.",
+          "photo": "arch"
+        }
+      ]
+    },
+    {
+      "id": "yt08",
+      "title": "What will your successor inherit?",
+      "voice": "George",
+      "mood": "upbeat",
+      "scenes": [
+        {
+          "h": "One day, someone else will lead what you built.",
+          "say": "One day, someone else will lead what you built.",
+          "photo": "road"
+        },
+        {
+          "h": "The question is what they'll inherit.",
+          "big": true,
+          "say": "The question is what they'll inherit.",
+          "photo": "gateway"
+        },
+        {
+          "h": "A title and a set of keys? Or the thinking behind every decision?",
+          "say": "A title and a set of keys? Or the thinking behind every decision?",
+          "photo": "craft"
+        },
+        {
+          "h": "Succession isn't a moment. It's infrastructure you build now.",
+          "say": "Succession isn't a moment. It's infrastructure you build now.",
+          "photo": "scaffolding"
+        },
+        {
+          "tag": "The Co.LLab™",
+          "h": "Write down how you lead.",
+          "say": "The Co-Lab helps founders write down how they lead.",
+          "photo": "infrastructure"
+        },
+        {
+          "tag": "The IV Phases™",
+          "h": "Define it. Plan it. Live it. Pass it on.",
+          "say": "The Four Phases: Define it. Plan it. Live it. Pass it on.",
+          "photo": "ascension"
+        },
+        {
+          "h": "So your vision outlives the day you started it.",
+          "say": "So your vision outlives the day you started it.",
+          "photo": "the-path"
+        },
+        {
+          "h": "Pass it on.",
+          "big": true,
+          "say": "Pass it on.",
+          "photo": "lake"
+        },
+        {
+          "h": "Start free.",
+          "big": true,
+          "cta": "wearethellab.com",
+          "say": "Start free at wearethellab dot com.",
+          "photo": "arch"
+        }
+      ]
+    }
+  ]
+}
