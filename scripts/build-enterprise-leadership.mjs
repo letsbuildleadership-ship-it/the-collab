@@ -151,7 +151,7 @@ ${band('pillars', 'The five strategic pillars', 'Five dimensions. <strong>Not fi
 ${band('matrix', 'The IV Phases™ mapping', 'Every tool, <strong>in its pillar and phase.</strong>', matrix, 'Start in Phase I, in your weakest pillar.')}
 ${band('tools', `The collection · ${n} tools`, 'Usable now, <strong>connected to your own answers.</strong>', `<div class="esl-grid2 eli-tools">${toolCards}</div>`, 'Each tool is a guided quest in your Member Portal™. The method, measures and analysis are inside.')}
 ${band('methodologies', 'Established methodologies', 'Proven methods, <strong>applied inside The IV Phases™.</strong>', `${methodUse}${attribution}`)}
-${band('membership', 'Access', 'Preview, practise, <strong>apply.</strong>', `<div class="esl-grid4">${access}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="login.html#join">Join free <span class="arrow">→</span></a><a class="pill" href="products.html#compare">Compare Membership and the Library Card</a><a class="pill" href="enterprise.html#engagements">Enterprise tiers</a></div>`)}
+${band('membership', 'Access', 'Preview, practise, <strong>apply.</strong>', `<div class="esl-grid4">${access}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="login.html#join">Join free <span class="arrow">→</span></a><a class="pill" href="products.html#compare">Compare Membership and the Library Card</a><a class="pill" href="partnership-tiers.html">The .LLab Partnership™ · The Four Tiers</a></div>`)}
   <section class="next-links" aria-label="Continue">
     <div class="wrap">
       <p class="eyebrow">Continue</p>
@@ -169,18 +169,39 @@ const engagements = eli.engagements.map((e) => { const t = tiers.get(e.letter); 
 const entTitle = 'The Co.LLab™ Enterprise';
 const entMain = `<main>${hero('Strategic Partnership™ · The Co.LLab™ Enterprise', `Leadership infrastructure, <strong>built into your organization.</strong>`,
   `Leaders, teams, talent and systems: built in, so your enterprise keeps its value through every transition.`,
-  `<a class="pill pill--solid" href="${INQUIRY}">Start an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="#engagements">The four engagements</a><a class="pill" href="#ownership">Ownership &amp; use</a>`)}
-${band('engagements', 'Four engagement categories', 'Assess. Develop. Lead. <strong>Preserve.</strong>', `<div class="esl-grid4">${engagements}</div>`, esc(eli.pricing._note))}
+  `<a class="pill pill--solid" href="${INQUIRY}">Start an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="partnership-tiers.html">The Four Tiers</a><a class="pill" href="partnership-ownership.html">Ownership &amp; Use</a>`)}
 ${band('ip', 'The IP behind the work', 'The .LLab™ develops the IP. <strong>Enterprise applies it.</strong>', `<div class="esl-grid5">${eli.pillars.map((p) => `<div class="esl-card"><p class="esl-num">${p.n}</p><h3><a href="enterprise-leadership-infrastructure.html#pillar-${p.n}">${esc(p.name)}</a></h3><p><em>${esc(p.question)}</em></p></div>`).join('')}</div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill" href="enterprise-leadership-infrastructure.html">Explore the IP collection <span class="arrow">→</span></a><a class="pill" href="enterprise-architecture.html">Strategic Enterprise Architecture</a></div>`, 'The same five pillars, IV Phases™ and tools, applied with your people.')}
-${band('ownership', 'Ownership and use', 'We own it. <strong>You use it.</strong>', `<div class="esl-grid4">${eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('')}</div><p class="esl-note">The Co.LLab™ owns The .LLab Enterprise Leadership Infrastructure™ and every .LLab™ tool. Your enterprise uses them for the people and term of its tier, under <a href="ip-license.html" style="text-decoration:underline;">The Co.LLab IP™ License &amp; Terms of Use</a>. Ownership never transfers.</p>${attribution}`)}
 ${band('inquiry', 'Enterprise inquiry', 'Tell us where your <strong>enterprise is going.</strong>', `<div class="esl-grid3"><div class="esl-card"><p class="esl-kick">1 · Order</p><p>Choose a tier. Your tools are in your Member Portal™ the moment payment clears, with an email of first steps and a link to book your kickoff.</p></div><div class="esl-card"><p class="esl-kick">2 · Add your people</p><p>Enter their emails in your portal. Each person is emailed their access and first steps.</p></div><div class="esl-card"><p class="esl-kick">3 · Follow the phases</p><p>Each phase arrives by email when it is due, with the tools, the facilitation format and a working session to book. A written engagement agreement confirms scope and schedule.</p></div></div><div class="hero-cta-row" style="margin-top:2rem;"><a class="pill pill--solid" href="${INQUIRY}">Email an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="contact.html">Contact Us</a></div><p class="esl-note">Enterprise sits beside <a href="partnership.html" style="text-decoration:underline;">Partnership™</a> under Strategic Partnership™: Partnership builds The Co.LLab™ with us; Enterprise builds leadership infrastructure inside your enterprise. Individuals start with <a href="products.html" style="text-decoration:underline;">The .LLab™</a>.</p>`)}
   <section class="next-links" aria-label="Continue">
     <div class="wrap">
       <p class="eyebrow">Continue</p>
-      <div class="next-grid"><a href="enterprise-leadership-infrastructure.html"><span>The .LLab Enterprise Leadership Infrastructure™</span><em>→</em></a><a href="partnership.html"><span>Partnership™</span><em>→</em></a></div>
+      <div class="next-grid"><a href="enterprise-leadership-infrastructure.html"><span>The .LLab Enterprise Leadership Infrastructure™</span><em>→</em></a><a href="partnership.html"><span>The .LLab Partnership™</span><em>→</em></a></div>
     </div>
   </section>
 </main>`;
 fs.writeFileSync(path.join(root, 'pages/enterprise.html'),
   `${top('enterprise', entTitle, 'The Co.LLab™ Enterprise: Enterprise Assessment, Enterprise Development, Leadership & Team Infrastructure and Enterprise Preservation, built on The .LLab Enterprise Leadership Infrastructure™ and The IV Phases™.')}${entMain}${foot}`);
 console.log(`built ${guides.length} eli quests, enterprise-leadership-infrastructure.html and enterprise.html`);
+
+// ---------- The .LLab Partnership™ subpages generated here: The Four Tiers, Ownership & Use ----------
+const P = 'The .LLab Partnership™';
+const subNext = (a, b) => `
+  <section class="next-links" aria-label="Continue">
+    <div class="wrap">
+      <p class="eyebrow">Continue</p>
+      <div class="next-grid"><a href="${a[0]}"><span>${a[1]}</span><em>→</em></a><a href="${b[0]}"><span>${b[1]}</span><em>→</em></a></div>
+    </div>
+  </section>`;
+const partnershipSub = (slug, part, h1, sub, ctas, body, next, desc) => fs.writeFileSync(path.join(root, `pages/${slug}.html`),
+  `${top(slug, `${P} · ${part}`, desc)}<main>${hero(`${P} · ${part}`, h1, sub, ctas)}\n${body}${next}\n</main>${foot}`);
+partnershipSub('partnership-tiers', 'The Four Tiers', `Assess. Develop. Lead. <strong>Preserve.</strong>`,
+  'Four ranked tiers. Each keeps everything in the tier below it.',
+  `<a class="pill pill--solid" href="${INQUIRY}">Start an enterprise inquiry <span class="arrow">→</span></a><a class="pill" href="partnership.html">${P}</a>`,
+  band('engagements', 'Four engagement categories', 'Assess. Develop. Lead. <strong>Preserve.</strong>', `<div class="esl-grid4">${engagements}</div>`, esc(eli.pricing._note)), subNext(['partnership-ownership.html', `${P} · Ownership &amp; Use`], ['partnership.html', P]),
+  'The .LLab Partnership™ · The Four Tiers: Enterprise Assessment, Enterprise Development, Leadership & Team Infrastructure and Enterprise Preservation.');
+partnershipSub('partnership-ownership', 'Ownership & Use', `We own it. <strong>You use it.</strong>`,
+  'The Co.LLab™ owns the IP. Your enterprise uses it for the people and term of its tier.',
+  `<a class="pill pill--solid" href="partnership-tiers.html">${P} · The Four Tiers <span class="arrow">→</span></a><a class="pill" href="partnership.html">${P}</a>`,
+  band('ownership', 'Ownership and use', 'We own it. <strong>You use it.</strong>', `<div class="esl-grid4">${eli.access.map(([h, k, c]) => `<div class="esl-card"><p class="esl-kick">${esc(k)}</p><h3>${esc(h)}</h3><p>${esc(c)}</p></div>`).join('')}</div><p class="esl-note">The Co.LLab™ owns The .LLab Enterprise Leadership Infrastructure™ and every .LLab™ tool. Your enterprise uses them for the people and term of its tier, under <a href="ip-license.html" style="text-decoration:underline;">The Co.LLab IP™ License &amp; Terms of Use</a>. Ownership never transfers.</p>${attribution}`), subNext(['partnership-tiers.html', `${P} · The Four Tiers`], ['partnership.html', P]),
+  'The .LLab Partnership™ · Ownership & Use: The Co.LLab™ owns the IP; your enterprise uses it for the people and term of its tier.');
+console.log('built partnership-tiers.html and partnership-ownership.html');

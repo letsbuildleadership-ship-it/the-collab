@@ -119,7 +119,8 @@ function inject(html, name, content) {
 const file = path.join(root, 'pages/partnership.html');
 let html = fs.readFileSync(file, 'utf8');
 html = inject(html, 'TIERS', tierCards);
-html = inject(html, 'INCLUDED', included);
 html = inject(html, 'SESSIONS', sessionTerm);
 fs.writeFileSync(file, html);
-console.log('updated pages/partnership.html');
+const incFile = path.join(root, 'pages/partnership-included.html');
+fs.writeFileSync(incFile, inject(fs.readFileSync(incFile, 'utf8'), 'INCLUDED', included));
+console.log('updated pages/partnership.html and pages/partnership-included.html');
