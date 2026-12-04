@@ -1,5 +1,5 @@
 {
-  "notes": "Faceless YouTube Shorts with voiceover (stock ElevenLabs British narrator 'George'). Upload each once when YouTube is connected.",
+  "notes": "Faceless voiceover Shorts. Style: cinematic, upbeat, empowering; speak to owners as builders of an enterprise (never 'just a small business'). Voices: George JBFqnCBsd6RMkjVDRZzb (older British), Eric cjVigY5qzO86Huf0OWal (executive), Charlie IKne3meq5aSn9XLyUdCD (Australian), Jessica cgSgspJ2msm6clMCkdW9 (bright, upbeat female). Set \"mood\":\"upbeat\" in plan items. Never use the storefront-neon photo. Upload each once.",
   "posts": [
     {
       "id": "yt01",
@@ -30,6 +30,24 @@
       "yt_video_id": "3vH98CgcNO0",
       "published_at": "2026-12-04",
       "yt_url": "https://youtube.com/shorts/3vH98CgcNO0"
+    },
+    {
+      "id": "yt04",
+      "title": "Nobody builds alone. #Shorts",
+      "voice": "George",
+      "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt04.mp4",
+      "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt04_thumb.jpg",
+      "status": "queued",
+      "yt_video_id": null
+    },
+    {
+      "id": "yt05",
+      "title": "The best leaders make themselves optional. #Shorts",
+      "voice": "Eric",
+      "video_url": "https://wearethellab.com/marketing/youtube/2026-12/yt05.mp4",
+      "thumb_url": "https://wearethellab.com/marketing/youtube/2026-12/yt05_thumb.jpg",
+      "status": "queued",
+      "yt_video_id": null
     }
   ]
 }
