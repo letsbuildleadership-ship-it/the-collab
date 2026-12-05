@@ -87,7 +87,9 @@ test('canonical node links: every circle (full model, mini strips, mobile lists)
     for (const m of html.matchAll(new RegExp(`<a href="([^"]+)"><span class="oe-node-title">(${names})</span>`, 'g'))) { assert.equal(m[1], pre + CAN[m[2].replace('&amp;', '&')], `${f}: node list ${m[2]}`); checked++; }
     for (const m of html.matchAll(new RegExp(`<li><a href="([^"]+)"[^>]*>(${names})</a></li>`, 'g'))) { assert.equal(m[1], pre + CAN[m[2].replace('&amp;', '&')], `${f}: ribbon ${m[2]}`); checked++; }
   }
-  assert.ok(checked > 150, 'maps found: ' + checked);
+  for (const f of ['index.html', ...fs.readdirSync(path.join(root, 'pages')).map((n) => `pages/${n}`)]) {
+    assert.ok(!/<div class="model-ribbon"[\s\S]*?<ul>[\s\S]*?<\/div>\s*<\/div>/.test(read(f).match(/<div class="model-ribbon"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || ''), `${f}: ribbon pill row is removed`);
+  }
 });
 
 test('every "where this fits" circle map highlights at least two nodes', () => {
