@@ -289,5 +289,32 @@
    "id": "1430392103492249_122114435511547307"
   },
   "source": "daily"
+ },
+ {
+  "date": "2026-12-05",
+  "slot": "MORNING",
+  "type": "reel",
+  "theme": "9 Leadership insight: vision fades without system, The IV Phases (founders)",
+  "audience": "founders",
+  "hook_style": "question",
+  "url": "https://www.instagram.com/reel/DgkX99EsQoC/",
+  "facebook": {
+   "ok": true,
+   "id": "1627643381932304"
+  },
+  "youtube": {
+   "ok": true,
+   "id": "ELatRS5oJpo",
+   "url": "https://youtube.com/shorts/ELatRS5oJpo"
+  },
+  "tiktok": {
+   "ok": false,
+   "error": "TikTok requires the creator to choose privacy level, comment setting and music usage confirmation; not set in the task, so not published (vidIQ draft 8b4e77c2-35bb-4319-8f3a-0aca5cc51f59)"
+  },
+  "linkedin": {
+   "ok": false,
+   "error": "not connected"
+  },
+  "source": "daily"
  }
 ]
